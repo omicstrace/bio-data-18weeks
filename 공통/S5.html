@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S5. 표본 이름과 행 번호로 측정표 읽기</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>S5. 표본 이름과 행 번호로 측정표 읽기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S5_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보충 5강. 표본 이름과 줄 번호로 측정값 찾기</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>보충 5강. 표본 이름과 줄 번호로 측정값 찾기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S5_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p>
+<p><strong>배우는 말</strong> · pandas</p>
 <table>
 <thead>
 <tr>
@@ -9,11 +10,11 @@
 <tbody>
 <tr>
 <td>모듈·순서</td>
-<td>시즌 2 선택 보충 5/6</td>
+<td>선택 보충 5/6</td>
 </tr>
 <tr>
 <td>먼저 볼 강의</td>
-<td>P1 직전 · M2-L2a 이후</td>
+<td>7주 4강 직전 · 6주 2강 이후</td>
 </tr>
 <tr>
 <td>난이도·시간</td>
@@ -33,23 +34,23 @@
 </tr>
 </tbody>
 </table>
-<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S5_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습판</a></p>
-<h2>핵심 질문</h2>
+<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S5_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습 노트북</a></p>
+<h2>오늘의 질문</h2>
 <p>정렬을 바꿔도 같은 시료를 고르고 같은 평균을 얻을 수 있을까?</p>
-<h2>오늘 배우는 것</h2>
+<h2>오늘의 목표</h2>
 <ul>
 <li>열 하나와 표 하나</li>
 <li>이름과 위치로 찾기</li>
 <li>결측 처리와 결합 검증</li>
 <li>선택 · Excel로 왕복하기</li>
 </ul>
-<h2>생물학 장면에서 시작하기</h2>
+<h2>연구하다 이런 일이 있다면</h2>
 <p>시료 003의 측정 한 번이 누락됐다.<br />
 동료가 보낸 표는 날짜 순으로 정렬되어 있다.<br />
 첫 행을 시료 003이라고 가정하면 다른 시료가 선택된다.<br />
 반복 측정에는 행마다 고유한 번호도 있다.<br />
 이 번호와 시료 이름을 따로 보존한다.</p>
-<h2>쉬운 설명</h2>
+<h2>하나씩 알아보기</h2>
 <h3>1. 열 하나와 표 하나</h3>
 <p>시리즈(Series)는 인덱스가 있는 한 줄의 값이다. 데이터프레임(DataFrame)은 행과 열로 이루어진 표다. 반복되는 시료 ID와 행마다 유일한 run을 구별한다.</p>
 <h3>2. 이름과 위치로 찾기</h3>
@@ -58,7 +59,7 @@
 <p>관측 횟수와 계획된 측정 횟수를 함께 제시한다. 한 시료에 결과가 여러 행이어도 시료 정보표에는 ID당 한 행만 있어야 한다.</p>
 <h3>4. 선택 · Excel로 왕복하기</h3>
 <p>업로드할 파일 없이 메모리에 통합 문서를 만든다. 선택 패키지가 없으면 별도 셀에서 %pip install "openpyxl&gt;=3.1.5"를 실행하고 커널을 다시 시작한다.</p>
-<h2>그림·표로 보기</h2>
+<h2>그림과 표로 보기</h2>
 <table>
 <thead>
 <tr>
@@ -81,7 +82,7 @@
 </tr>
 </tbody>
 </table>
-<h2>네 질문으로 정리</h2>
+<h2>네 가지 질문으로 코드 읽기</h2>
 <table>
 <thead>
 <tr>
@@ -91,24 +92,24 @@
 </thead>
 <tbody>
 <tr>
-<td>state</td>
+<td>바뀌는 값(state)</td>
 <td>행 인덱스와 시료 키</td>
 </tr>
 <tr>
-<td>shape</td>
+<td>데이터의 모양(shape)</td>
 <td>4행 3열에서 두 시료로 집계</td>
 </tr>
 <tr>
-<td>component 입출력</td>
+<td>넣는 것과 나오는 것</td>
 <td>merge는 공통 키를 기준으로 열을 붙인다</td>
 </tr>
 <tr>
-<td>내 문제에 맞게 바꿀 곳</td>
+<td>내 연구에 맞게 바꿀 곳</td>
 <td>반복 단위와 키의 중복 허용 여부</td>
 </tr>
 </tbody>
 </table>
-<h2>따라 하기</h2>
+<h2>따라 해 보기</h2>
 <p>위에서부터 같은 커널에서 실행한다. 아래 출력은 로컬에서 확인했다.</p>
 <h3>1. 열 하나와 표 하나</h3>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -215,15 +216,15 @@ id
 <li>정렬 뒤 df.iloc[0]에 의존한 선택을 고쳐 40번을 찾아라.</li>
 <li>시료별 누락 비율을 구하라.</li>
 </ol>
-<h2>한 장 요약</h2>
+<h2>오늘 배운 것 정리</h2>
 <ul>
 <li>한 열을 대괄호 한 쌍으로 선택하면 1차원이다.</li>
 <li>정렬 뒤 첫 행은 10번이다.</li>
 <li>size는 누락된 행까지 센다.</li>
 <li>읽을 시트와 ID 자료형을 명시한다.</li>
-<li>다음 강의 · P1에서 실제 표본 키를 검증한다.</li>
+<li>다음 강의 · 7주 4강에서 실제 표본 키를 검증한다.</li>
 </ul>
-<h2>공개 참고자료</h2>
+<h2>더 읽어 보기</h2>
 <ul>
 <li><a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> · 행 선택과 그룹 연산</li>
 <li><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html">read_excel</a> · 시트와 열 자료형</li>
@@ -231,4 +232,4 @@ id
 <li><a href="https://pandas.pydata.org/community/blog/pandas-3.0.html">pandas 3 변경 안내</a> · 문자열 추론과 Copy-on-Write를 확인한다. 구판에서 연쇄 대입을 본다면 .loc로 다시 쓴다.</li>
 </ul>
 <h2>출처</h2>
-<p>시즌 2 사전 안내 2.2의 학습 범위와 위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
+<p>시즌 2 사전 안내 2.2의 학습 범위와 위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

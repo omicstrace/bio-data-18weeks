@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M0-L4a. for와 목록 — 하나씩 꺼내 같은 일을 되풀이한다</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>M0-L4a. for와 목록 — 하나씩 꺼내 같은 일을 되풀이한다</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누른다. 받은 week01.zip을 압축을 풀지 않은 채 고른다. 내 컴퓨터에서 실습할 때도 이 ZIP을 쓴다.</p></details>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주 5강. 같은 일을 여러 서열에 되풀이하기</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>1주 5강. 같은 일을 여러 서열에 되풀이하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누르세요. 받은 week01.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
+<p><strong>배우는 말</strong> · for, 목록(list)</p>
 <table>
 <thead>
 <tr>
@@ -8,12 +9,12 @@
 </thead>
 <tbody>
 <tr>
-<td>모듈·순서</td>
-<td>M0 시작하기 · 4a</td>
+<td>묶음</td>
+<td>파이썬 첫걸음</td>
 </tr>
 <tr>
 <td>먼저 볼 강의</td>
-<td>M0-L3b</td>
+<td>1주 4강</td>
 </tr>
 <tr>
 <td>난이도·시간</td>
@@ -21,40 +22,41 @@
 </tr>
 <tr>
 <td>필요한 패키지</td>
-<td>없음 (Python에 처음부터 들어 있는 것만 쓴다)</td>
+<td>없음 (파이썬에 처음부터 들어 있는 것만 씁니다)</td>
 </tr>
 <tr>
 <td>실습 파일</td>
-<td><code>M0_L4a_for와_목록_실습.ipynb</code>(학습판)</td>
+<td><code>M0_L4a_for와_목록_실습.ipynb</code>(실습 노트북)</td>
 </tr>
 </tbody>
 </table>
-<h2>시작 전 점검</h2>
-<p>M0-L3a·L3b에서 배운 것이다. 답을 가리고 먼저 답해 본다.</p>
+<h2>시작하기 전에 확인하기</h2>
+<p>1주 3강·4강에서 배운 것입니다. 답을 가리고 먼저 답해 보세요.</p>
 <ol>
 <li><code>seq = "ATGC"</code>일 때 <code>seq[0]</code>과 <code>len(seq)</code>는?</li>
 <li><code>"ATGGC".count("G")</code>는?</li>
 <li><code>n = 3</code> 다음에 <code>n = n + 1</code>을 하면 <code>n</code>은?</li>
 </ol>
 <p>답: ① <code>"A"</code>, <code>4</code> ② <code>2</code> ③ <code>4</code>
-하나라도 막히면 M0-L3a·L3b를 다시 본다.</p>
-<h2>핵심 질문</h2>
-<p>같은 일을 글자마다, 서열마다 되풀이하게 하려면 어떻게 쓰는가?</p>
-<h2>오늘 배우는 것</h2>
+하나라도 막히면 1주 3강·4강을 다시 보세요.</p>
+<h2>오늘의 질문</h2>
+<p>같은 일을 글자마다, 서열마다 되풀이하게 하려면 어떻게 쓸까요?</p>
+<h2>오늘의 목표</h2>
+<p>이 강의를 마치면 다음을 할 수 있습니다.</p>
 <ul>
-<li><code>for</code>로 문자열의 글자를 하나씩 꺼내 같은 일을 되풀이한다.</li>
-<li>들여쓰기가 <code>for</code>의 "안"과 "밖"을 정한다는 것을 안다. 들여쓰기 오류를 읽는다.</li>
-<li>목록(<code>list</code>)에 값을 여러 개 담고, <code>range</code>로 번호를 차례로 만든다.</li>
+<li><code>for</code>로 글자를 하나씩 꺼내 같은 일을 되풀이할 수 있습니다.</li>
+<li>들여쓰기로 되풀이할 줄을 정하고, 들여쓰기 오류를 고칠 수 있습니다.</li>
+<li>목록(<code>list</code>)에 값을 여러 개 담고, <code>range</code>로 번호를 차례로 만들 수 있습니다.</li>
 </ul>
-<h2>생물학 장면에서 시작하기</h2>
-<p>M0-L3b에서 프라이머 하나의 GC 함량을 쟀다. <code>count</code>가 G와 C를 대신 세어 줬다.</p>
-<p>이번에는 손으로 서열을 읽는 때를 떠올린다. 왼쪽부터 한 글자씩 짚는다. "A. T. G. C. …"
-튜브 96개에 같은 시약을 넣을 때도 같다. 튜브를 하나씩 잡고 같은 일을 한다.</p>
-<p>글자가 60개여도, 튜브가 96개여도 시키는 말은 한 번이면 좋겠다.
-Python에서 "하나씩 꺼내서 같은 일을 하라"가 <code>for</code>다. 조건을 묻는 <code>if</code>는 다음 강의(M0-L4b1)에서 배운다.</p>
-<h2>쉬운 설명</h2>
-<h3>1. <code>for</code>: 하나씩 꺼내 되풀이한다</h3>
-<p>먼저 <code>for</code> 없이 해 본다. 번호로 글자를 하나씩 꺼내 세 번 찍는다(M0-L3b).</p>
+<h2>연구하다 이런 일이 있다면</h2>
+<p>1주 4강에서 프라이머 하나의 GC 함량을 쟀습니다. <code>count</code>가 G와 C를 대신 세어 줬습니다.</p>
+<p>이번에는 손으로 서열을 읽을 때를 떠올려 보세요. 왼쪽부터 한 글자씩 짚습니다. "A. T. G. C. …"
+튜브 96개에 같은 시약을 넣을 때도 같습니다. 튜브를 하나씩 잡고 같은 일을 합니다.</p>
+<p>글자가 60개여도, 튜브가 96개여도 시키는 말은 한 번이면 좋겠습니다.
+Python에서 "하나씩 꺼내서 같은 일을 하라"가 <code>for</code>입니다. 조건을 묻는 <code>if</code>는 다음 강의(2주 1강)에서 배웁니다.</p>
+<h2>하나씩 알아보기</h2>
+<h3>1. <code>for</code>: 하나씩 꺼내 되풀이합니다</h3>
+<p>먼저 <code>for</code> 없이 해 봅니다. 번호로 글자를 하나씩 꺼내 세 번 찍습니다(1주 4강).</p>
 <div class="codehilite"><pre><span></span><code><span class="n">word</span> <span class="o">=</span> <span class="s2">"ATG"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -67,9 +69,9 @@ G
 </code></pre></div>
 
 <ul>
-<li>글자가 세 개라서 <code>print</code>를 세 번 썼다. 60개면 60줄이 필요하다.</li>
+<li>글자가 세 개라서 <code>print</code>를 세 번 썼습니다. 60개면 60줄이 필요합니다.</li>
 </ul>
-<p><code>"ATG"</code>의 글자를 하나씩 찍고 싶다. <code>print</code>를 세 번 써도 되지만, 글자가 60개면 곤란하다. <code>for</code>는 "하나씩 꺼내서, 아래 줄을 되풀이하라"는 명령이다.</p>
+<p><code>"ATG"</code>의 글자를 하나씩 찍고 싶습니다. <code>print</code>를 세 번 써도 되지만, 글자가 60개면 곤란합니다. <code>for</code>는 "하나씩 꺼내서, 아래 줄을 되풀이하라"는 명령입니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="s2">"ATG"</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
 </code></pre></div>
@@ -80,12 +82,12 @@ G
 </code></pre></div>
 
 <ul>
-<li><code>for base in "ATG":</code> — <code>"ATG"</code>에서 글자를 하나씩 꺼내 <code>base</code>라는 이름을 붙인다. 줄 끝에 쌍점(<code>:</code>)이 꼭 있어야 한다.</li>
-<li><code>print(base)</code> — 줄 앞에 빈칸 4개가 있다. 이것을 <strong>들여쓰기</strong>(indentation)라고 한다. 들여 쓴 줄이 글자마다 한 번씩 실행된다.</li>
-<li><code>base</code>는 내가 지은 이름이다. <code>x</code>라고 지어도 똑같이 돌아간다. 뜻이 드러나는 이름이 읽기 좋다.</li>
+<li><code>for base in "ATG":</code> — <code>"ATG"</code>에서 글자를 하나씩 꺼내 <code>base</code>라는 이름을 붙입니다. 줄 끝에 쌍점(<code>:</code>)이 꼭 있어야 합니다.</li>
+<li><code>print(base)</code> — 줄 앞에 빈칸 4개가 있습니다. 이것을 <strong>들여쓰기</strong>(indentation)라고 합니다. 들여 쓴 줄이 글자마다 한 번씩 실행됩니다.</li>
+<li><code>base</code>는 내가 지은 이름입니다. <code>x</code>라고 지어도 똑같이 돌아갑니다. 뜻이 드러나는 이름이 읽기 좋습니다.</li>
 </ul>
-<p>이렇게 되풀이하는 문법을 <strong>반복문</strong>이라고 한다.</p>
-<p><code>base</code> 자리의 이름을 <code>x</code>로 바꿔 본다. 결과가 같은지 본다.</p>
+<p>이렇게 되풀이하는 문법을 <strong>반복문</strong>이라고 합니다.</p>
+<p><code>base</code> 자리의 이름을 <code>x</code>로 바꿔 봅니다. 결과가 같은지 봅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="s2">"ATG"</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </code></pre></div>
@@ -96,9 +98,9 @@ G
 </code></pre></div>
 
 <ul>
-<li>이름은 내가 정한다. 꺼내는 일은 <code>for</code>가 한다.</li>
+<li>이름은 내가 정합니다. 꺼내는 일은 <code>for</code>가 합니다.</li>
 </ul>
-<p>들여 쓴 줄이 여러 줄이면 한 묶음으로 되풀이된다. 들여 쓰지 않은 줄은 되풀이가 다 끝난 뒤에 한 번만 실행된다.</p>
+<p>들여 쓴 줄이 여러 줄이면 한 묶음으로 되풀이됩니다. 들여 쓰지 않은 줄은 되풀이가 다 끝난 뒤에 한 번만 실행됩니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="s2">"ATG"</span><span class="p">:</span>           <span class="c1"># ①</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"염기:"</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>     <span class="c1"># ②</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"---"</span><span class="p">)</span>             <span class="c1"># ③</span>
@@ -115,13 +117,13 @@ G
 </code></pre></div>
 
 <ul>
-<li>①: 글자를 하나 꺼낸다.</li>
-<li>②, ③: 들여 썼다. <code>for</code>의 <strong>안</strong>이다. 글자마다 두 줄이 함께 실행된다.</li>
-<li>④: 들여 쓰지 않았다. <code>for</code>의 <strong>밖</strong>이다. 세 글자가 모두 끝난 뒤 한 번만 실행된다.</li>
+<li>①: 글자를 하나 꺼냅니다.</li>
+<li>②, ③: 들여 썼습니다. <code>for</code>의 <strong>안</strong>입니다. 글자마다 두 줄이 함께 실행됩니다.</li>
+<li>④: 들여 쓰지 않았습니다. <code>for</code>의 <strong>밖</strong>입니다. 세 글자가 모두 끝난 뒤 한 번만 실행됩니다.</li>
 </ul>
-<h3>2. 들여쓰기는 문법이다 (일부러 오류 내기)</h3>
-<p>Python에서 들여쓰기는 보기 좋으라고 하는 꾸밈이 아니다. 어느 줄이 <code>for</code>의 안인지를 정하는 문법이다.
-들여쓰기를 빼먹으면 어떻게 되는지 일부러 해 본다.</p>
+<h3>2. 들여쓰기는 문법입니다 (일부러 오류 내기)</h3>
+<p>Python에서 들여쓰기는 보기 좋으라고 하는 꾸밈이 아닙니다. 어느 줄이 <code>for</code>의 안인지를 정하는 문법입니다.
+들여쓰기를 빼먹으면 어떻게 되는지 일부러 해 봅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="s2">"ATG"</span><span class="p">:</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
 </code></pre></div>
@@ -132,17 +134,17 @@ G
 IndentationError: expected an indented block after 'for' statement on line 1
 </code></pre></div>
 
-<p>빨간 글씨는 <strong>마지막 줄</strong>부터 읽는다. 마지막 줄은 늘 <code>오류 이름: 설명</code> 꼴이다.</p>
+<p>빨간 글씨는 <strong>마지막 줄</strong>부터 읽습니다. 마지막 줄은 늘 <code>오류 이름: 설명</code> 꼴입니다.</p>
 <ul>
-<li><code>IndentationError</code>: 오류 이름이다. "들여쓰기 오류"라는 뜻이다.</li>
-<li><code>expected an indented block after 'for' statement on line 1</code>: 설명이다. "1번 줄의 <code>for</code> 다음에는 들여 쓴 줄이 와야 한다"는 뜻이다.</li>
-<li>그 위의 <code>line 2</code>와 <code>^</code> 표시는 문제가 생긴 자리다. 2번 줄의 <code>print</code> 앞을 가리킨다.</li>
-<li><code>Cell In[3]</code>의 숫자는 그 셀을 몇 번째로 실행했는가다. 내 화면에서는 다를 수 있다.</li>
+<li><code>IndentationError</code>: 오류 이름입니다. "들여쓰기 오류"라는 뜻입니다.</li>
+<li><code>expected an indented block after 'for' statement on line 1</code>: 설명입니다. "1번 줄의 <code>for</code> 다음에는 들여 쓴 줄이 와야 한다"는 뜻입니다.</li>
+<li>그 위의 <code>line 2</code>와 <code>^</code> 표시는 문제가 생긴 자리입니다. 2번 줄의 <code>print</code> 앞을 가리킵니다.</li>
+<li><code>Cell In[3]</code>의 숫자는 그 셀을 몇 번째로 실행했는지를 뜻합니다. 내 화면에서는 다를 수 있습니다.</li>
 </ul>
-<p>고치려면 둘째 줄 앞에 빈칸 4개를 넣는다. <code>Tab</code> 키를 한 번 누르면 빈칸 4개가 들어간다. 고친 코드는 1절의 첫 셀과 같다.</p>
-<h3>3. 목록: 여러 값을 한 줄로 세운다</h3>
-<p>프라이머 후보가 세 개 있다. 이름을 <code>p1</code>, <code>p2</code>, <code>p3</code>처럼 따로 붙이면 수십 개일 때 감당이 안 된다.
-값 여러 개를 순서대로 담는 그릇이 <strong>목록</strong>(리스트, Python 이름은 <code>list</code>)이다. 먼저 만들어서 통째로 찍는다.</p>
+<p>고치려면 둘째 줄 앞에 빈칸 4개를 넣습니다. <code>Tab</code> 키를 한 번 누르면 빈칸 4개가 들어갑니다. 고친 코드는 1절의 첫 셀과 같습니다.</p>
+<h3>3. 목록: 여러 값을 한 줄로 세웁니다</h3>
+<p>프라이머 후보가 세 개 있습니다. 이름을 <code>p1</code>, <code>p2</code>, <code>p3</code>처럼 따로 붙이면 수십 개일 때 감당이 안 됩니다.
+값 여러 개를 순서대로 담는 그릇이 <strong>목록</strong>(리스트, Python 이름은 <code>list</code>)입니다. 먼저 만들어서 통째로 찍습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">primers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ATGCGT"</span><span class="p">,</span> <span class="s2">"GGCCGG"</span><span class="p">,</span> <span class="s2">"ATATAT"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">primers</span><span class="p">)</span>
 </code></pre></div>
@@ -151,10 +153,10 @@ IndentationError: expected an indented block after 'for' statement on line 1
 </code></pre></div>
 
 <ul>
-<li><code>["ATGCGT", "GGCCGG", "ATATAT"]</code>: 대괄호 <code>[ ]</code> 안에 값을 쉼표로 나눠 적는다. 여기서는 문자열 세 개다.</li>
-<li>목록을 통째로 찍으면 대괄호와 따옴표가 함께 보인다. Python은 따옴표를 <code>'</code>로 보여 준다.</li>
+<li><code>["ATGCGT", "GGCCGG", "ATATAT"]</code>: 대괄호 <code>[ ]</code> 안에 값을 쉼표로 나눠 적습니다. 여기서는 문자열 세 개입니다.</li>
+<li>목록을 통째로 찍으면 대괄호와 따옴표가 함께 보입니다. 파이썬은 따옴표를 <code>'</code>로 보여 줍니다.</li>
 </ul>
-<p>개수를 세고, 번호로 하나씩 꺼낸다.</p>
+<p>개수를 세고, 번호로 하나씩 꺼냅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">primers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ATGCGT"</span><span class="p">,</span> <span class="s2">"GGCCGG"</span><span class="p">,</span> <span class="s2">"ATATAT"</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">primers</span><span class="p">))</span>
@@ -168,10 +170,10 @@ ATATAT
 </code></pre></div>
 
 <ul>
-<li><code>len(primers)</code>: 목록에 든 값의 개수다. 글자 수가 아니다.</li>
-<li><code>primers[0]</code>, <code>primers[-1]</code>: 번호 쓰는 법은 문자열과 같다. 0번이 첫 값, −1번이 마지막 값이다.</li>
+<li><code>len(primers)</code>: 목록에 든 값의 개수입니다. 글자 수가 아닙니다.</li>
+<li><code>primers[0]</code>, <code>primers[-1]</code>: 번호 쓰는 법은 문자열과 같습니다. 0번이 첫 값, −1번이 마지막 값입니다.</li>
 </ul>
-<p>문자열은 글자가 선 줄이고, 목록은 값이 선 줄이다. 그래서 <code>for</code>도 똑같이 쓸 수 있다.</p>
+<p>문자열은 글자가 선 줄이고, 목록은 값이 선 줄입니다. 그래서 <code>for</code>도 똑같이 쓸 수 있습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primers</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
 </code></pre></div>
@@ -182,11 +184,11 @@ ATATAT 6
 </code></pre></div>
 
 <ul>
-<li><code>for p in primers:</code> — 이번에는 글자가 아니라 서열이 통째로 하나씩 나온다.</li>
-<li><code>print(p, len(p))</code> — 그 서열과 그 서열의 글자 수를 찍는다.</li>
+<li><code>for p in primers:</code> — 이번에는 글자가 아니라 서열이 통째로 하나씩 나옵니다.</li>
+<li><code>print(p, len(p))</code> — 그 서열과 그 서열의 글자 수를 찍습니다.</li>
 </ul>
-<h3>4. <code>range</code>: 번호를 차례로 만든다</h3>
-<p>글자가 아니라 <strong>번호</strong>로 되풀이하고 싶을 때가 있다. <code>range(3)</code>은 0부터 3 바로 앞까지 번호를 차례로 내준다.</p>
+<h3>4. <code>range</code>: 번호를 차례로 만듭니다</h3>
+<p>글자가 아니라 <strong>번호</strong>로 되풀이하고 싶을 때가 있습니다. <code>range(3)</code>은 0부터 3 바로 앞까지 번호를 차례로 내줍니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 </code></pre></div>
@@ -197,11 +199,11 @@ ATATAT 6
 </code></pre></div>
 
 <ul>
-<li><code>range(3)</code>: 0, 1, 2를 내준다. 자르기처럼 끝 번호 3은 들어가지 않는다. 그래서 딱 세 번 되풀이한다.</li>
-<li><code>range(2, 5)</code>처럼 숫자를 두 개 넣으면 "시작, 끝"이다. 2부터 5 바로 앞까지, 곧 2, 3, 4를 내준다.</li>
-<li><code>i</code>는 번호에 흔히 붙이는 이름이다(index의 첫 글자).</li>
+<li><code>range(3)</code>: 0, 1, 2를 내줍니다. 자르기처럼 끝 번호 3은 들어가지 않습니다. 그래서 딱 세 번 되풀이합니다.</li>
+<li><code>range(2, 5)</code>처럼 숫자를 두 개 넣으면 "시작, 끝"입니다. 2부터 5 바로 앞까지, 곧 2, 3, 4를 내줍니다.</li>
+<li><code>i</code>는 번호에 흔히 붙이는 이름입니다(index의 첫 글자).</li>
 </ul>
-<p>서열의 글자 번호를 모두 내려면 <code>range</code>에 몇을 넣어야 할까? 서열의 길이를 넣으면 된다. 먼저 길이를 본다.</p>
+<p>서열의 글자 번호를 모두 내려면 <code>range</code>에 몇을 넣어야 할까요? 서열의 길이를 넣으면 됩니다. 먼저 길이를 봅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -212,9 +214,9 @@ A
 </code></pre></div>
 
 <ul>
-<li>서열은 8글자다. 번호는 0부터 7까지다.</li>
+<li>서열은 8글자입니다. 번호는 0부터 7까지입니다.</li>
 </ul>
-<p>그래서 <code>range(len(seq))</code>라고 쓴다. 번호 <code>i</code>가 있으면 <code>seq[i]</code>로 그 자리의 글자를 꺼낼 수 있다.</p>
+<p>그래서 <code>range(len(seq))</code>라고 씁니다. 번호 <code>i</code>가 있으면 <code>seq[i]</code>로 그 자리의 글자를 꺼낼 수 있습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">seq</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 </code></pre></div>
@@ -230,17 +232,17 @@ A
 </code></pre></div>
 
 <ul>
-<li><code>range(len(seq))</code>: <code>len(seq)</code>가 8이므로 <code>range(8)</code>과 같다. 0부터 7까지다.</li>
-<li><code>print(i, seq[i])</code>: 번호와 그 자리의 글자를 함께 찍는다. M0-L3b의 번호표를 Python이 만들어 준 셈이다.</li>
+<li><code>range(len(seq))</code>: <code>len(seq)</code>가 8이므로 <code>range(8)</code>과 같습니다. 0부터 7까지입니다.</li>
+<li><code>print(i, seq[i])</code>: 번호와 그 자리의 글자를 함께 찍습니다. 1주 4강의 번호표를 파이썬이 만들어 준 셈입니다.</li>
 </ul>
-<h2>그림·표로 보기</h2>
-<p><code>for</code> 줄의 모양을 한눈에 본다.</p>
+<h2>그림과 표로 보기</h2>
+<p><code>for</code> 줄의 모양을 한눈에 봅니다.</p>
 <table>
 <thead>
 <tr>
 <th>적은 것</th>
 <th>하나씩 나오는 것</th>
-<th>몇 번 도는가</th>
+<th>몇 번 되풀이하나요?</th>
 </tr>
 </thead>
 <tbody>
@@ -266,7 +268,7 @@ A
 </tr>
 </tbody>
 </table>
-<h2>네 질문으로 정리</h2>
+<h2>네 가지 질문으로 코드 읽기</h2>
 <table>
 <thead>
 <tr>
@@ -276,31 +278,31 @@ A
 </thead>
 <tbody>
 <tr>
-<td>state</td>
-<td>되풀이할 때마다 바뀌는 값이다. <code>base</code>(지금 보는 글자), <code>p</code>(지금 보는 서열), <code>i</code>(지금 번호). <code>seq</code>와 <code>primers</code>는 바뀌지 않는다</td>
+<td>바뀌는 값(state)</td>
+<td>되풀이할 때마다 바뀌는 값입니다. <code>base</code>(지금 보는 글자), <code>p</code>(지금 보는 서열), <code>i</code>(지금 번호). <code>seq</code>와 <code>primers</code>는 바뀌지 않습니다</td>
 </tr>
 <tr>
-<td>shape</td>
-<td>아직 배열은 없다. 대신 길이가 있다. <code>seq</code>는 8글자라서 8번, <code>primers</code>는 값 3개라서 3번 돈다</td>
+<td>데이터의 모양(shape)</td>
+<td>아직 숫자 표는 없습니다. 대신 길이가 있습니다. <code>seq</code>는 8글자라서 8번, <code>primers</code>는 값 3개라서 3번 돕니다</td>
 </tr>
 <tr>
-<td>component 입출력</td>
+<td>넣는 것과 나오는 것</td>
 <td><code>for</code> 덩어리: 줄(문자열, 목록, <code>range</code>) 하나 → 값마다 한 번씩의 실행</td>
 </tr>
 <tr>
-<td>내 문제에 맞게 바꿀 곳</td>
+<td>내 연구에 맞게 바꿀 곳</td>
 <td><code>for</code>가 도는 대상(내 서열, 내 목록), 들여 쓴 줄에 적는 일</td>
 </tr>
 </tbody>
 </table>
-<h2>따라 하기</h2>
+<h2>따라 해 보기</h2>
 <p><code>M0_L4a_for와_목록_실습.ipynb</code> (코드 셀 11개, 약 20분)</p>
 <ol>
-<li>노트북을 열고 커널이 <code>.venv</code>인지 확인한다.</li>
-<li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교한다.</li>
-<li>2절의 셀은 일부러 오류가 난다. 마지막 줄을 읽은 뒤, 들여쓰기를 넣어 고치고 다시 실행한다.</li>
-<li>하나 바꿔 보기: 3절의 <code>primers</code>에 서열을 하나 더 넣고, 아래 셀들을 다시 실행해 줄 수가 늘어나는지 본다.</li>
-<li>연습문제를 푼다. 정답이 열리면 정답판과 비교한다.</li>
+<li>노트북을 여세요. 내 컴퓨터에서 한다면 커널이 <code>.venv</code>인지 확인합니다.</li>
+<li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교하세요.</li>
+<li>2절에는 일부러 오류를 내는 셀이 있습니다. 마지막 줄을 읽은 뒤, 들여쓰기를 넣어 고치고 다시 실행하세요.</li>
+<li>하나 바꿔 보기: 3절의 <code>primers</code>에 서열을 하나 더 넣고, 아래 셀들을 다시 실행해 줄 수가 늘어나는지 보세요.</li>
+<li>연습문제를 푸세요. 정답이 열리면 정답 노트북과 비교하세요.</li>
 </ol>
 <h2>자주 하는 실수</h2>
 <table>
@@ -314,50 +316,50 @@ A
 <tbody>
 <tr>
 <td><code>IndentationError: expected an indented block after 'for' statement on line 1</code></td>
-<td><code>for</code> 아래 줄을 들여 쓰지 않았다</td>
-<td>아래 줄 앞에 빈칸 4개를 넣는다</td>
+<td><code>for</code> 아래 줄을 들여 쓰지 않았습니다</td>
+<td>아래 줄 앞에 빈칸 4개를 넣으세요</td>
 </tr>
 <tr>
 <td><code>IndentationError: unexpected indent</code></td>
-<td>들여 쓸 까닭이 없는 줄을 들여 썼다. 또는 같은 묶음인데 빈칸 수가 다르다</td>
-<td>같은 묶음의 줄은 빈칸 수를 똑같이 맞춘다</td>
+<td>들여 쓸 까닭이 없는 줄을 들여 썼습니다. 또는 같은 묶음인데 빈칸 수가 다릅니다</td>
+<td>같은 묶음의 줄은 빈칸 수를 똑같이 맞추세요</td>
 </tr>
 <tr>
 <td><code>SyntaxError: expected ':'</code></td>
-<td><code>for</code> 줄 끝에 쌍점이 없다</td>
-<td>줄 끝에 <code>:</code>를 붙인다</td>
+<td><code>for</code> 줄 끝에 쌍점이 없습니다</td>
+<td>줄 끝에 <code>:</code>를 붙이세요</td>
 </tr>
 <tr>
 <td><code>IndexError: list index out of range</code></td>
-<td>목록에 없는 번호를 꺼냈다. 값이 3개인데 <code>primers[3]</code>을 썼다</td>
-<td>마지막 번호는 개수 − 1이다</td>
+<td>목록에 없는 번호를 꺼냈습니다. 값이 3개인데 <code>primers[3]</code>을 썼습니다</td>
+<td>마지막 번호는 개수 − 1입니다</td>
 </tr>
 <tr>
-<td>끝난 뒤 한 번만 찍을 말이 글자마다 찍힌다 (오류 없음)</td>
-<td>그 <code>print</code>를 들여 썼다</td>
-<td>들여쓰기를 없애 <code>for</code> 밖으로 뺀다</td>
+<td>끝난 뒤 한 번만 찍을 말이 글자마다 찍힙니다 (오류 없음)</td>
+<td>그 <code>print</code>를 들여 썼습니다</td>
+<td>들여쓰기를 없애 <code>for</code> 밖으로 빼세요</td>
 </tr>
 </tbody>
 </table>
-<h2>막히면</h2>
-<p>아래 순서대로 한다.</p>
+<h2>막힐 때</h2>
+<p>아래 순서대로 하세요.</p>
 <ol>
-<li><strong>커널을 다시 시작하고 맨 위 셀부터 모두 실행한다.</strong> 모두 실행은 <strong>일부러 오류를 내는 셀</strong>에서 멈춘다. 그 오류는 정상이다. 바로 아래 셀을 누르고 "아래 셀 모두 실행"(VS Code <code>Execute Cell and Below</code>, JupyterLab <code>Run → Run Selected Cell and All Below</code>)으로 이어 간다. 4절은 앞에서 만든 <code>seq</code>를 쓴다.</li>
-<li><strong>오류의 마지막 줄을 읽는다.</strong> <code>오류 이름: 설명</code> 꼴이다. <code>line 2</code> 같은 표시는 문제가 생긴 줄이다.</li>
-<li><strong>줄 앞의 빈칸을 센다.</strong> 되풀이할 줄은 모두 빈칸 4개로 시작해야 한다.</li>
-<li><strong>위 "자주 하는 실수" 표에서 같은 증상을 찾는다.</strong></li>
-<li><strong>그래도 안 되면 M0-L3a·L3b로 돌아간다.</strong> 번호(<code>seq[i]</code>)는 M0-L3b, 이름 붙이기(<code>=</code>)는 M0-L3a에서 다시 본다.</li>
+<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀부터 이어서 실행하세요.</li>
+<li><strong>오류의 마지막 줄을 읽으세요.</strong> <code>오류 이름: 설명</code> 꼴입니다. <code>line 2</code> 같은 표시는 문제가 생긴 줄입니다.</li>
+<li><strong>줄 앞의 빈칸이 몇 개인지 세어 보세요.</strong> 되풀이할 줄은 모두 빈칸 4개로 시작해야 합니다.</li>
+<li><strong>위 "자주 하는 실수" 표에서 같은 증상을 찾으세요.</strong></li>
+<li><strong>그래도 안 되면 1주 3강·4강으로 돌아가세요.</strong> 번호(<code>seq[i]</code>)는 1주 4강, 이름 붙이기(<code>=</code>)는 1주 3강에서 다시 보세요.</li>
 </ol>
 <h2>연습문제</h2>
-<p>먼저 워밍업이다. 모두 "한 줄만 바꾸기"다. 노트북의 연습문제 칸에 쓴다.</p>
+<p>먼저 가볍게 몸을 풉니다. 모두 한 줄만 바꾸면 됩니다. 노트북의 연습문제 칸에 쓰세요.</p>
 <ul>
-<li><strong>워밍업 1.</strong> 1절의 <code>"ATG"</code>를 <code>"GGCC"</code>로 바꿔 실행한다. 몇 줄이 찍히는가?</li>
-<li><strong>워밍업 2.</strong> 3절의 <code>primers[0]</code>을 <code>primers[1]</code>로 바꿔 실행한다. <code>primers = ["ATGCGT", "GGCCGG", "ATATAT"]</code>다.</li>
-<li><strong>워밍업 3.</strong> 4절의 <code>range(3)</code>을 <code>range(2, 5)</code>로 바꿔 실행한다. 숫자를 두 개 넣으면 "시작, 끝"이다.</li>
+<li><strong>워밍업 1.</strong> 1절의 <code>"ATG"</code>를 <code>"GGCC"</code>로 바꿔 실행하세요. 몇 줄이 찍히나요?</li>
+<li><strong>워밍업 2.</strong> 3절의 <code>primers[0]</code>을 <code>primers[1]</code>로 바꿔 실행하세요. <code>primers = ["ATGCGT", "GGCCGG", "ATATAT"]</code>입니다.</li>
+<li><strong>워밍업 3.</strong> 4절의 <code>range(3)</code>을 <code>range(2, 5)</code>로 바꿔 실행하세요. 숫자를 두 개 넣으면 "시작, 끝"입니다.</li>
 </ul>
-<p>이제 본 문제다.</p>
+<p>이제 본 문제입니다.</p>
 <ol>
-<li>(예측형) 실행 전에 출력을 줄 순서대로 적는다.</li>
+<li>(예측형) 실행 전에 출력을 줄 순서대로 적으세요.</li>
 </ol>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 1</span>
 <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="s2">"AC"</span><span class="p">:</span>
@@ -367,7 +369,7 @@ A
 </code></pre></div>
 
 <ol start="2">
-<li>(예측형) 실행 전에 네 줄의 출력을 적는다.</li>
+<li>(예측형) 실행 전에 네 줄의 출력을 적으세요.</li>
 </ol>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 2</span>
 <span class="n">tubes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ctrl"</span><span class="p">,</span> <span class="s2">"drugA"</span><span class="p">,</span> <span class="s2">"drugB"</span><span class="p">]</span>
@@ -378,7 +380,7 @@ A
 </code></pre></div>
 
 <ol start="3">
-<li>(고치기형) 서열마다 길이를 찍고, 마지막에 "끝"을 <strong>한 번</strong> 찍으려 한다. 그런데 "끝"이 세 번 찍힌다. 오류는 나지 않는다. 한 번만 찍히게 고친다.</li>
+<li>(고치기형) 서열마다 길이를 찍고, 마지막에 "끝"을 <strong>한 번</strong> 찍으려 합니다. 그런데 "끝"이 세 번 찍힙니다. 오류는 나지 않습니다. 한 번만 찍히게 고치세요.</li>
 </ol>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 3</span>
 <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"ATGCGT"</span><span class="p">,</span> <span class="s2">"GGCC"</span><span class="p">,</span> <span class="s2">"AT"</span><span class="p">]:</span>
@@ -387,25 +389,24 @@ A
 </code></pre></div>
 
 <ol start="4">
-<li>(내 데이터에 적용) 내 시료 이름이나 서열 세 개를 목록에 담고, ① 개수 ② <code>for</code>로 값마다 값과 글자 수를 찍는다. 내 데이터가 없으면 아래 해설의 서열처럼 지어내도 된다.</li>
+<li>(내 데이터에 적용) 내 시료 이름이나 서열 세 개를 목록에 담고, ① 개수 ② <code>for</code>로 값마다 값과 글자 수를 찍으세요. 내 데이터가 없으면 이름을 지어내도 됩니다.</li>
 </ol>
-<h2>한 장 요약</h2>
+<h2>오늘 배운 것 정리</h2>
 <ul>
-<li><code>for 이름 in 줄:</code> 아래 들여 쓴 줄이 값마다 되풀이된다.</li>
-<li>문자열에서는 글자가, 목록에서는 값이, <code>range</code>에서는 번호가 하나씩 나온다.</li>
-<li>들여쓰기(빈칸 4개)가 안과 밖을 정한다. 빼먹으면 <code>IndentationError</code>가 난다.</li>
-<li>목록은 <code>[값, 값, 값]</code>이다. <code>len</code>과 번호 쓰는 법은 문자열과 같다.</li>
-<li>다음 강의(M0-L4b1): <code>if</code>로 조건을 묻는다. 이어서 M0-L4b2에서 맞는 것만 세고 모은다.</li>
+<li><code>for 이름 in 줄:</code> 아래 들여 쓴 줄이 값마다 되풀이됩니다.</li>
+<li>문자열에서는 글자가, 목록에서는 값이, <code>range</code>에서는 번호가 하나씩 나옵니다.</li>
+<li>들여쓰기(빈칸 4개)가 안과 밖을 정합니다. 빼먹으면 <code>IndentationError</code>가 납니다.</li>
+<li>목록은 <code>[값, 값, 값]</code>입니다. <code>len</code>과 번호 쓰는 법은 문자열과 같습니다.</li>
+<li>다음 강의(2주 1강): <code>if</code>로 조건을 묻습니다. 이어서 2주 2강에서 맞는 것만 세고 모은습니다.</li>
 </ul>
-<h2>공개 참고자료</h2>
+<h2>더 읽어 보기</h2>
 <ul>
-<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴본다.</li>
-<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾는다.</li>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴볼 수 있습니다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에 있습니다.</li>
 <li><a href="https://docs.python.org/ko/3/tutorial/controlflow.html">Python 자습서 · 제어 흐름과 함수</a> · <a href="https://docs.python.org/ko/3/tutorial/datastructures.html">자료 구조</a></li>
 </ul>
 <h2>출처</h2>
 <ul>
-<li>원 강의: 윤형기 대표님, K-BioX Python Upgrade for AI (2026). 참고_Python Language 요약 - v1 (1).pdf 3장(시퀀스)·4–5장(반복·조건), W01_입문_Python 소개.pdf 1장(1.5 읽기 쉬운 코드). 다루는 개념의 범위만 따랐다. 설명 순서와 예시는 모두 새로 썼다. 원문 인용은 없다.</li>
-<li>새로 만든 부분: 손으로 짚는 장면, <code>for</code>·목록·<code>range</code> 예제, 일부러 내는 <code>IndentationError</code>, 연습문제와 해설, 실습 노트북 2개(학습판·정답판).</li>
-<li>데이터: 파일 데이터를 쓰지 않는다. 프라이머 세 개(<code>ATGCGT</code> 등)는 지어낸 짧은 서열이다.</li>
-</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><div class="pn"><span><a href="M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">← 이전: M0-L3b. 문자열 다루기</a></span><span><span class="nb wait">다음 강의 · 준비 중</span></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
+<li>새로 만든 부분: 손으로 짚는 장면, <code>for</code>·목록·<code>range</code> 예제, 일부러 내는 <code>IndentationError</code>, 연습문제와 해설, 노트북 2개(실습용·정답용).</li>
+<li>데이터: 파일 데이터를 쓰지 않습니다. 프라이머 세 개(<code>ATGCGT</code> 등)는 지어낸 짧은 서열입니다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><div class="pn"><span><a href="M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">← 이전: 1주 4강. DNA 서열의 길이와 GC 함량 구하기</a></span><span><span class="nb wait">다음 강의 · 준비 중</span></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

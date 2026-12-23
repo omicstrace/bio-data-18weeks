@@ -1,14 +1,14 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네 질문 카드</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>네 질문 카드</h1>
-<p>처음 보는 과학 AI 코드를 읽을 때 쓰는 카드다(M0-L1에서 처음 소개). 모든 강의의 "네 질문으로 정리" 절도 이 네 칸을 쓴다.
-카드는 코드 줄을 짚으며 채운다. 칸마다 근거가 되는 줄을 함께 적는다. 줄 번호가 없는 코드면 줄 내용 몇 글자나 덩어리 이름(예: "③ 덩어리")을 적는다. 답이 없으면 "해당 없음"이라고 적는다.</p>
-<p><img alt="네 질문 카드" src="figures/m0_four_questions.png" /></p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코드 읽기 질문 카드</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>코드 읽기 질문 카드</h1>
+<p>처음 보는 과학 AI 코드를 읽을 때 쓰는 카드입니다(1주 1강에서 처음 소개). 모든 강의의 "네 가지 질문으로 코드 읽기" 절도 이 네 칸을 씁니다.
+카드는 코드 줄을 짚으며 채웁니다. 칸마다 근거가 되는 줄을 함께 적습니다. 줄 번호가 없는 코드면 줄 내용 몇 글자나 덩어리 이름(예: "③ 덩어리")을 적습니다. 답이 없으면 "해당 없음"이라고 적습니다.</p>
+<p><img alt="코드 읽기 질문 카드" src="figures/m0_four_questions.png" /></p>
 <hr />
-<h2>빈 양식 (복사해서 쓴다)</h2>
-<div class="codehilite"><pre><span></span><code><span class="gu">### 네 질문 카드</span>
+<h2>빈 양식 (복사해서 씁니다)</h2>
+<div class="codehilite"><pre><span></span><code><span class="gu">### 코드 읽기 질문 카드</span>
 
 <span class="k">-</span><span class="w"> </span>읽은 코드: (파일 이름 / 저장소 주소 / 강의 번호)
 <span class="k">-</span><span class="w"> </span>이 코드가 하는 일 한 줄:
-<span class="k">-</span><span class="w"> </span>줄기: 원자료 → 표현 → 변환 → 모델 입력
+<span class="k">-</span><span class="w"> </span>데이터가 지나는 길: 원자료 → 표현 → 변환 → 모델 입력
 <span class="w">  </span><span class="k">-</span><span class="w"> </span>원자료:
 <span class="w">  </span><span class="k">-</span><span class="w"> </span>표현:
 <span class="w">  </span><span class="k">-</span><span class="w"> </span>변환:
@@ -16,27 +16,28 @@
 
 | 질문 | 답 | 근거 줄 |
 |---|---|---|
-| ① 무엇이 바뀌는 값(state)인가? 언제, 무엇에 의해 바뀌는가? | | |
-| ② 주요 배열의 모양(shape)은? 축마다 뜻은? | | |
-| ③ 어떤 부품(component)이 무엇을 받아 무엇을 돌려주는가? (입력 모양 → 출력 모양) | | |
-| ④ 어디를 바꾸면 내 생물학 문제에 맞는가? | | |
+| ① 무엇이 바뀌는 값(state)인가요? 언제, 무엇 때문에 바뀌나요? | | |
+| ② 주요 배열의 모양(shape)은? 축(가로·세로)마다 뜻은? | | |
+| ③ 어떤 부품(component)이 무엇을 받아 무엇을 돌려주나요? (입력 모양 → 출력 모양) | | |
+| ④ 어디를 바꾸면 내 생물학 문제에 맞나요? | | |
 
 <span class="k">-</span><span class="w"> </span>아직 모르는 것 (다음에 찾아볼 것):
 </code></pre></div>
 
 <p>칸 채우는 요령</p>
 <ul>
-<li>① 바뀌는 값: <code>for</code> 반복 안에서 <code>=</code>의 왼쪽에 오는 이름, <code>.step()</code>·<code>.append()</code>처럼 객체 안을 바꾸는 호출을 찾는다. 바뀌지 않는 값(입력 데이터, 설정)은 따로 적어 두면 헷갈리지 않는다.</li>
-<li>② 배열 모양: 숫자만 적지 말고 축 이름을 붙인다. <code>(60, 200)</code> → <code>(표본 60, 유전자 200)</code>.</li>
+<li>① 바뀌는 값: <code>for</code> 반복 안에서 <code>=</code>의 왼쪽에 오는 이름, <code>.step()</code>·<code>.append()</code>처럼 객체 안을 바꾸는 호출을 찾습니다. 바뀌지 않는 값(입력 데이터, 설정)은 따로 적어 두면 헷갈리지 않습니다.</li>
+<li>② 배열 모양: 숫자만 적지 말고 축 이름을 붙입니다. <code>(60, 200)</code> → <code>(표본 60, 유전자 200)</code>.</li>
 <li>③ 부품: 함수·층·손실 하나를 한 줄로. <code>이름: 입력 모양 → 출력 모양</code>.</li>
-<li>④ 바꿀 곳: 입력(어떤 열·몇 개), 출력(몇 종류), 손실(분류/회귀), 데이터 나누기(무엇 단위로) 네 군데를 먼저 본다.</li>
+<li>④ 바꿀 곳: 입력(어떤 열·몇 개), 출력(몇 종류), 손실(분류/회귀), 데이터 나누기(무엇 단위로) 네 군데를 먼저 봅니다.</li>
 </ul>
 <hr />
-<h2>채운 예: 발현 분류기 (M0-L1의 27줄 코드)</h2>
+<h2>채운 예: 발현 분류기 (1주 1강의 "나중에 다시 볼 코드")</h2>
+<p>1주에는 읽지 않아도 됩니다. 10주까지 마친 뒤에 보세요. 1주에 볼 예는 1주 1강의 세 줄짜리 코드입니다.</p>
 <ul>
-<li>읽은 코드: M0-L1 "4. 27줄짜리 발현 분류기에 질문 던지기"</li>
-<li>이 코드가 하는 일 한 줄: 합성 발현 행렬로 표본이 control인지 treated인지 맞히는 직선 모델을 100번 고쳐 가며 학습한다.</li>
-<li>줄기</li>
+<li>읽은 코드: 1주 1강 "나중에 다시 볼 코드"</li>
+<li>이 코드가 하는 일 한 줄: 합성 발현 행렬로 표본이 control인지 treated인지 맞히는 직선 모델을 100번 고쳐 가며 학습합니다.</li>
+<li>데이터가 지나는 길</li>
 <li>원자료: <code>expression_log.csv</code>(표본 60 × 유전자 200의 log 발현량), <code>samples.csv</code>의 <code>label</code> 열 (① 덩어리)</li>
 <li>표현: NumPy 배열 <code>X</code>, 정수 목록 <code>y</code> → PyTorch tensor (② 앞 두 줄)</li>
 <li>변환: 유전자마다 평균 0, 표준편차 1로 맞춤 (② 마지막 줄)</li>
@@ -53,7 +54,7 @@
 <tbody>
 <tr>
 <td>① state</td>
-<td><code>model.weight</code> <code>(2, 200)</code>과 <code>model.bias</code> <code>(2,)</code>. <code>optimizer.step()</code>이 <code>loss.backward()</code>가 구한 기울기를 보고 매번 고친다. <code>logits</code>, <code>loss</code>는 반복마다 새로 계산되어 이름이 다시 붙는다. <code>X</code>, <code>y</code>는 ② 덩어리 이후 바뀌지 않는다</td>
+<td><code>model.weight</code> <code>(2, 200)</code>과 <code>model.bias</code> <code>(2,)</code>. <code>optimizer.step()</code>이 <code>loss.backward()</code>가 구한 기울기를 보고 매번 고칩니다. <code>logits</code>, <code>loss</code>는 반복마다 새로 계산되어 이름이 다시 붙습니다. <code>X</code>, <code>y</code>는 ② 덩어리 이후 바뀌지 않습니다</td>
 <td>③, ④</td>
 </tr>
 <tr>
@@ -68,11 +69,11 @@
 </tr>
 <tr>
 <td>④ 내 문제</td>
-<td>① 유전자 수가 다르면 <code>usecols=range(1, 201)</code>과 <code>nn.Linear</code>의 첫 숫자 ② 맞힐 종류가 셋이면 <code>nn.Linear(…, 3)</code>, <code>label</code>도 0/1/2 ③ 학습용·평가용 표본을 나누는 코드가 없다 → 추가해야 한다. 이 데이터는 배치와 조건이 겹쳐 있으므로 배치 단위 나누기도 검토한다 ④ 값이 연속형(예: 생존 기간)이면 손실을 회귀용으로</td>
+<td>① 유전자 수가 다르면 <code>usecols=range(1, 201)</code>과 <code>nn.Linear</code>의 첫 숫자 ② 맞힐 종류가 셋이면 <code>nn.Linear(…, 3)</code>, <code>label</code>도 0/1/2 ③ 학습용·평가용 표본을 나누는 코드가 없습니다 → 추가해야 합니다. 이 데이터는 배치와 조건이 겹쳐 있으므로 배치 단위 나누기도 검토합니다 ④ 값이 연속형(예: 생존 기간)이면 손실을 회귀용으로</td>
 <td>①, ③</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>아직 모르는 것: <code>loss.backward()</code>가 기울기를 어떻게 구하나(M3-L2a), 왜 <code>zero_grad()</code>를 먼저 부르나(M3-L4a), 맞힌 비율 1.0을 믿어도 되나(M9-L2a).</li>
+<li>아직 모르는 것: <code>loss.backward()</code>가 기울기를 어떻게 구하나(9주 4강), 왜 <code>zero_grad()</code>를 먼저 부르나(10주 3강), 맞힌 비율 1.0을 믿어도 되나(11주 5강).</li>
 </ul><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

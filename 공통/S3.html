@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S3. 비트와 정수 범위 그리고 UTF-8</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>S3. 비트와 정수 범위 그리고 UTF-8</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S3_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보충 3강. 컴퓨터는 숫자와 글자를 어떻게 저장할까?</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>보충 3강. 컴퓨터는 숫자와 글자를 어떻게 저장할까?</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S3_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p>
+<p><strong>배우는 말</strong> · 비트, 정수 범위, UTF-8</p>
 <table>
 <thead>
 <tr>
@@ -9,11 +10,11 @@
 <tbody>
 <tr>
 <td>모듈·순서</td>
-<td>시즌 2 선택 보충 3/6</td>
+<td>선택 보충 3/6</td>
 </tr>
 <tr>
 <td>먼저 볼 강의</td>
-<td>M0-L3b 이후 · 배열은 M2-L1a와 함께</td>
+<td>1주 4강 이후 · 배열은 5주 5강과 함께</td>
 </tr>
 <tr>
 <td>난이도·시간</td>
@@ -33,29 +34,29 @@
 </tr>
 </tbody>
 </table>
-<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S3_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습판</a></p>
-<h2>핵심 질문</h2>
+<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S3_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습 노트북</a></p>
+<h2>오늘의 질문</h2>
 <p>같은 바이트가 255도 되고 −1도 되는 이유는 무엇일까?</p>
-<h2>오늘 배우는 것</h2>
+<h2>오늘의 목표</h2>
 <ul>
 <li>비트에서 진법으로</li>
 <li>더하기 전에 폭을 정하기</li>
 <li>글자 수와 저장 길이</li>
 </ul>
-<h2>생물학 장면에서 시작하기</h2>
+<h2>연구하다 이런 일이 있다면</h2>
 <p>장비 화면에는 254가 표시된다.<br />
 보정값 5를 더하니 저장된 값은 3이다.<br />
 파일에서는 시료명 끝 글자도 깨졌다.<br />
 두 문제 모두 저장 공간을 정하는 단계에서 출발한다.<br />
 숫자와 글자에 몇 바이트가 필요한지 따로 확인한다.</p>
-<h2>쉬운 설명</h2>
+<h2>하나씩 알아보기</h2>
 <h3>1. 비트에서 진법으로</h3>
 <p>비트(bit) 하나는 두 상태를 갖는다. n비트에는 2의 n제곱 가지 패턴이 있다. 8비트가 1바이트(byte)다. 16진수 한 자리는 4비트를 나타낸다.</p>
 <h3>2. 더하기 전에 폭을 정하기</h3>
 <p>Python int는 필요에 따라 커진다. 부호 없는 8비트 정수는 0부터 255까지다. 배열 연산에서 범위를 넘는 오버플로가 생길 수 있다. 아래의 나머지 계산은 순환을 모의한다.</p>
 <h3>3. 글자 수와 저장 길이</h3>
 <p>유니코드의 코드 포인트는 문자를 구별하는 번호다. UTF-8은 그 번호를 바이트로 표현한다. len(str)은 코드 포인트 수를 센다. 화면에서 보이는 글자 수와도 다를 수 있다.</p>
-<h2>그림·표로 보기</h2>
+<h2>그림과 표로 보기</h2>
 <table>
 <thead>
 <tr>
@@ -78,7 +79,7 @@
 </tr>
 </tbody>
 </table>
-<h2>네 질문으로 정리</h2>
+<h2>네 가지 질문으로 코드 읽기</h2>
 <table>
 <thead>
 <tr>
@@ -88,24 +89,24 @@
 </thead>
 <tbody>
 <tr>
-<td>state</td>
+<td>바뀌는 값(state)</td>
 <td>하나의 원시 바이트</td>
 </tr>
 <tr>
-<td>shape</td>
+<td>데이터의 모양(shape)</td>
 <td>8개 비트 또는 UTF-8 바이트열</td>
 </tr>
 <tr>
-<td>component 입출력</td>
+<td>넣는 것과 나오는 것</td>
 <td>encode는 문자열을 바이트열로 바꾼다</td>
 </tr>
 <tr>
-<td>내 문제에 맞게 바꿀 곳</td>
+<td>내 연구에 맞게 바꿀 곳</td>
 <td>장비의 부호 규칙과 이름 길이 제한</td>
 </tr>
 </tbody>
 </table>
-<h2>따라 하기</h2>
+<h2>따라 해 보기</h2>
 <p>위에서부터 같은 커널에서 실행한다. 아래 출력은 로컬에서 확인했다.</p>
 <h3>1. 비트에서 진법으로</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">n</span> <span class="o">=</span> <span class="mi">45</span>
@@ -130,7 +131,7 @@
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"배열 비교는 M2에서 실행한다."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"배열 비교는 숫자 표 강의에서 실행한다."</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">254</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
     <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">5</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
@@ -169,18 +170,18 @@ A시료
 <li>len(label) &lt;= 6으로 6바이트 제한을 검사하는 코드를 고쳐라.</li>
 <li>부호 없는 값 700을 보존할 최소 정수 바이트 수를 계산하라.</li>
 </ol>
-<h2>한 장 요약</h2>
+<h2>오늘 배운 것 정리</h2>
 <ul>
 <li>이진수 00101101은 32+8+4+1이다.</li>
 <li>배열은 덧셈 전에 넓힌다.</li>
 <li>A는 한 바이트다.</li>
-<li>다음 강의 · S4에서 수치 오차를 판단한다.</li>
+<li>다음 강의 · 보충 4강에서 수치 오차를 판단한다.</li>
 </ul>
-<h2>공개 참고자료</h2>
+<h2>더 읽어 보기</h2>
 <ul>
 <li><a href="https://docs.python.org/3/library/stdtypes.html#int.to_bytes">Python 정수</a> · 부호와 바이트 변환</li>
 <li><a href="https://numpy.org/doc/stable/user/basics.types.html">NumPy 자료형</a> · 정수 범위와 오버플로</li>
 <li><a href="https://docs.python.org/3/howto/unicode.html">Unicode HOWTO</a> · UTF-8 인코딩과 디코딩</li>
 </ul>
 <h2>출처</h2>
-<p>시즌 2 Module 0.1 §§1·2·4의 학습 범위와 위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
+<p>위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자주 보는 표기 9개</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>자주 보는 표기 9개</h1>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자주 나오는 표기 9가지</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>자주 나오는 표기 9가지</h1>
 <p>강의 코드에 자주 나오지만 처음 보면 낯선 표기를 모았다. 지금 다 외울 필요는 없다. 코드에서 처음 보는 기호를 만나면 이 표로 돌아온다.
 예시는 모두 그대로 셀에 붙여 넣어 실행할 수 있다.</p>
 <table>
@@ -17,63 +17,63 @@
 <td><strong>f-string</strong>. 따옴표 앞에 <code>f</code>를 붙이면 <code>{ }</code> 안의 값이 글자 사이에 들어간다</td>
 <td><code>gc = 0.5</code><br><code>print(f"GC 함량: {gc}")</code></td>
 <td><code>GC 함량: 0.5</code></td>
-<td>M0-L3b</td>
+<td>1주 4강</td>
 </tr>
 <tr>
 <td><code>{값:.2f}</code></td>
 <td>f-string 안에서 소수점 아래 <strong>두 자리</strong>까지만 보인다. <code>.1f</code>면 한 자리. 값 자체는 바뀌지 않는다</td>
 <td><code>print(f"{2/3:.2f}")</code></td>
 <td><code>0.67</code></td>
-<td>M0-L3b</td>
+<td>1주 4강</td>
 </tr>
 <tr>
 <td><code>+=</code>, <code>-=</code></td>
 <td>"기존 값에 더해서(빼서) 다시 담는다". <code>n += 1</code>은 <code>n = n + 1</code>과 같다</td>
 <td><code>n = 3</code><br><code>n += 1</code><br><code>print(n)</code></td>
 <td><code>4</code></td>
-<td>M0-L4b2</td>
+<td>2주 2강</td>
 </tr>
 <tr>
 <td><code>//</code>, <code>%</code></td>
 <td><code>//</code>는 나눈 <strong>몫</strong>(소수점 아래 버림), <code>%</code>는 <strong>나머지</strong></td>
 <td><code>print(7 // 2, 7 % 2)</code></td>
 <td><code>3 1</code></td>
-<td>M1-L3b</td>
+<td>4주 2강</td>
 </tr>
 <tr>
 <td><code>**</code></td>
 <td>거듭제곱. <code>2 ** 3</code>은 2×2×2</td>
 <td><code>print(2 ** 3, 9 ** 0.5)</code></td>
 <td><code>8 3.0</code></td>
-<td>M2-L0a</td>
+<td>5주 3강</td>
 </tr>
 <tr>
 <td><code>1e-6</code></td>
 <td>아주 작은(큰) 수를 짧게 쓰는 법. <code>1e-6</code> = 0.000001, <code>1e3</code> = 1000.0</td>
 <td><code>print(1e-6 == 0.000001)</code></td>
 <td><code>True</code></td>
-<td>M0-L1</td>
+<td>1주 1강</td>
 </tr>
 <tr>
 <td><code>_</code></td>
 <td>"이 값은 안 쓴다"는 뜻으로 붙이는 이름. 반복 횟수만 필요할 때 쓴다</td>
 <td><code>for _ in range(3):</code><br><code>print("PCR")</code></td>
 <td><code>PCR</code> 세 줄</td>
-<td>M3-L2a</td>
+<td>9주 4강</td>
 </tr>
 <tr>
 <td><code>lambda</code></td>
 <td><strong>이름 없는 짧은 함수</strong>. <code>lambda 입력: 계산</code>은 <code>def 이름(입력): return 계산</code>과 같다. 한 줄로 끝나는 계산에만 쓴다</td>
 <td><code>gc = lambda s: (s.count("G") + s.count("C")) / len(s)</code><br><code>print(gc("ATGCGTTA"))</code></td>
 <td><code>0.375</code></td>
-<td>M5-L1b</td>
+<td>선택 사진 7강</td>
 </tr>
 <tr>
 <td><code>a if 조건 else b</code></td>
 <td><strong>한 줄 조건식</strong>. 조건이 참이면 a, 거짓이면 b. 아래 네 줄과 같다</td>
 <td><code>x = -2</code><br><code>y = x if x &gt; 0 else 0</code><br><code>print(y)</code></td>
 <td><code>0</code></td>
-<td>M1-L1a</td>
+<td>3주 1강</td>
 </tr>
 </tbody>
 </table>

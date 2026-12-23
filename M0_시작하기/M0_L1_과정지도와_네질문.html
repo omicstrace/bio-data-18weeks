@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M0-L1. 과정 지도와 네 질문 — 낯선 코드에서 무엇을 찾을 것인가</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>M0-L1. 과정 지도와 네 질문 — 낯선 코드에서 무엇을 찾을 것인가</h1>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주 1강. 처음 보는 코드, 어디부터 볼까?</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>1주 1강. 처음 보는 코드, 어디부터 볼까?</h1>
+<p><strong>배우는 말</strong> · 데이터가 지나는 길, 코드를 읽는 네 가지 질문</p>
 <table>
 <thead>
 <tr>
@@ -8,147 +9,255 @@
 </thead>
 <tbody>
 <tr>
-<td>모듈·순서</td>
-<td>M0 시작하기 · 1/5</td>
+<td>묶음</td>
+<td>파이썬 첫걸음</td>
 </tr>
 <tr>
 <td>먼저 볼 강의</td>
-<td>없음 (과정의 첫 강의)</td>
+<td>없음 (첫 강의입니다)</td>
 </tr>
 <tr>
 <td>난이도·시간</td>
-<td>★ · 혼자 하면 45분 (읽기 25 · 실습(카드 채우기) 10 · 문제 10)</td>
+<td>★ · 혼자 하면 45분 (읽기 25 · 따라 해 보기 10 · 문제 10)</td>
 </tr>
 <tr>
-<td>필요한 패키지</td>
-<td>없음 (읽기만 한다. 직접 돌려 보려면 <code>numpy</code>, <code>torch</code>)</td>
+<td>필요한 준비</td>
+<td>없음 (읽기만 합니다. 종이나 메모장만 있으면 됩니다)</td>
 </tr>
 </tbody>
 </table>
-<h2>핵심 질문</h2>
-<p>이 과정이 끝나면, 처음 보는 과학 AI 코드에서 무엇을 찾아낼 수 있어야 하는가?</p>
-<h2>오늘 배우는 것</h2>
+<p>코드를 한 번도 본 적이 없어도 괜찮습니다. 오늘은 아무것도 설치하거나 실행하지 않습니다.</p>
+<h2>오늘의 질문</h2>
+<p>처음 보는 코드를 열었을 때, 무엇부터 찾아보면 될까요?</p>
+<h2>오늘의 목표</h2>
+<p>이 강의를 마치면 다음을 할 수 있습니다.</p>
 <ul>
-<li>과정의 줄기 네 단계를 <strong>내 실험 데이터</strong>로 한 문장씩 말한다.</li>
-<li>네 질문(바뀌는 값, 배열 모양, 부품의 입출력, 바꿀 곳)을 다섯 덩어리짜리 코드에 적용해 카드를 채운다. 문법은 몰라도 된다. 표시된 줄만 읽는다.</li>
-<li>이 과정이 "모든 모델을 깊이 익히기"가 아니라 "코드를 스스로 읽는 힘"을 목표로 한다는 것을 안다.</li>
+<li>내 실험 데이터가 분석에 쓰이기까지 거치는 네 단계를 한 줄씩 적을 수 있습니다.</li>
+<li>코드를 읽을 때 던지는 네 가지 질문을 말할 수 있습니다.</li>
+<li>세 줄짜리 코드를 보고 네 가지 질문에 답할 수 있습니다.</li>
 </ul>
-<h2>생물학 장면에서 시작하기</h2>
-<p>동료가 논문 하나를 보내왔다. 내가 가진 RNA-seq 데이터와 비슷한 자료로 암 조직과 정상 조직을 가르는 모델이다.
-저장소를 열어 보니 Python 파일이 열 개 넘게 있다. <code>model.py</code>, <code>train.py</code>, <code>dataset.py</code> …
-어디서부터 읽어야 할지 모르겠다. 모든 줄을 이해하기 전에는 내 데이터로 돌릴 수 없을 것 같다.</p>
-<p>이 과정은 바로 이 순간을 위한 것이다. 코드 전체를 외우는 대신 <strong>질문 네 개</strong>를 들고 들어간다.
-질문에 답이 되는 줄만 찾으면, 나머지 줄은 그 주위를 돕는 코드라는 것이 보인다.</p>
-<h2>쉬운 설명</h2>
-<h3>1. 과정 전체는 한 줄이다</h3>
-<p>어떤 AI 모델이든 데이터는 같은 길을 지난다.</p>
+<h2>연구하다 이런 일이 있다면</h2>
+<p>동료가 논문을 하나 보내왔습니다. 암 조직과 정상 조직을 구별하는 AI 모델이 실린 논문입니다.
+마침 나에게도 비슷한 RNA-seq 데이터가 있습니다. "내 데이터로도 해 볼 수 있을까?" 하는 생각이 듭니다.</p>
+<p>그런데 공개된 코드를 열어 보니 파일이 열 개가 넘습니다. <code>model.py</code>, <code>train.py</code>, <code>dataset.py</code> …
+어디서부터 읽어야 할지 모르겠습니다. 모든 줄을 이해해야만 시작할 수 있을 것 같습니다.</p>
+<p>그렇지 않습니다. 낯선 논문을 읽을 때도 처음부터 모든 문장을 외우지 않습니다. 무엇을 쟀는지, 표본이 몇 개인지, 결론이 무엇인지부터 찾습니다.
+코드도 똑같습니다. <strong>네 가지 질문</strong>을 정해 두고, 답이 있는 줄부터 찾으면 됩니다.</p>
+<h2>하나씩 알아보기</h2>
+<h3>1. 데이터는 네 단계를 지납니다</h3>
+<p>실험에서 얻은 값을 컴퓨터가 분석하려면 몇 단계를 거쳐야 합니다. RNA-seq 데이터로 예를 들어 보겠습니다.</p>
 <table>
 <thead>
 <tr>
 <th>단계</th>
-<th>뜻</th>
-<th>내 RNA-seq 데이터라면</th>
+<th>쉽게 말하면</th>
+<th>RNA-seq 데이터라면</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>원자료(raw scientific data)</td>
-<td>실험에서 나온 그대로의 측정값</td>
-<td>시퀀서가 낸 read count 표</td>
+<td>① 원자료</td>
+<td>실험에서 나온 그대로의 값</td>
+<td>유전자마다 읽힌 횟수를 적은 표</td>
 </tr>
 <tr>
-<td>표현(representation)</td>
-<td>컴퓨터가 다룰 수 있는 모양으로 적는 방법</td>
-<td>표본 × 유전자 숫자 표(배열)</td>
+<td>② 표현</td>
+<td>컴퓨터가 다룰 수 있게 숫자로 적기</td>
+<td>가로줄은 표본, 세로줄은 유전자인 숫자 표</td>
 </tr>
 <tr>
-<td>변환(transformation)</td>
-<td>고르고, 줄이고, 단위를 맞추는 계산</td>
-<td>깊이 맞추기, log 씌우기, 유전자 고르기</td>
+<td>③ 변환</td>
+<td>고르고, 줄이고, 단위를 맞추기</td>
+<td>표본마다 읽은 양이 다른 것을 보정하고, 쓸 유전자를 고르기</td>
 </tr>
 <tr>
-<td>모델 입력(model input)</td>
-<td>모델이 받는 모양에 맞춘 숫자 묶음</td>
-<td><code>(표본 수, 유전자 수)</code> 모양의 tensor</td>
+<td>④ 모델 입력</td>
+<td>모델이 받을 수 있는 모양으로 맞춘 숫자 묶음</td>
+<td>표본 60개 × 유전자 200개짜리 숫자 표</td>
 </tr>
 </tbody>
 </table>
-<p>서열이면 "글자 → 숫자 번호 → 묶음", 현미경 사진이면 "픽셀 → 배열 → 잘라 내기"로 단계 이름은 같고 내용만 바뀐다.
-그래서 과정의 모듈도 이 줄을 따라 놓여 있다. 아래 그림이 과정 지도다.</p>
-<h3>2. 모듈 지도: 언어 → 배열 → 모델 네 가족</h3>
+<p>여기서 <strong>모델</strong>(model)은 숫자를 받아 답을 내는 계산 방법입니다. 예를 들어 유전자 발현량을 받아 "암일 것 같다"는 점수를 냅니다.</p>
+<p>데이터가 달라도 네 단계는 같습니다. DNA 서열이라면 ②에서 글자 A, C, G, T를 숫자로 바꿉니다. 현미경 사진이라면 점마다의 밝기를 숫자로 적습니다.</p>
+<p><img alt="데이터가 지나는 길" src="../공통/figures/m0_pipeline.png" /></p>
+<p>그림에 모르는 말이 있어도 괜찮습니다. 왼쪽에서 오른쪽으로 네 칸이 이어진다는 것만 보세요. 맨 아래 회색 글씨는 그 단계를 주로 배우는 때입니다.</p>
+<h3>2. 코드를 읽을 때는 네 가지를 묻습니다</h3>
+<p>어떤 코드를 만나든 이 네 가지를 찾습니다.</p>
+<ol>
+<li><strong>무엇이 바뀌나요?</strong> 코드를 실행하는 동안 새 값이 들어가는 것을 찾습니다. (바뀌는 값, state)</li>
+<li><strong>데이터는 어떤 모양인가요?</strong> 숫자나 글자가 몇 개이고, 가로와 세로가 각각 무엇인지 봅니다. (데이터의 모양, shape)</li>
+<li><strong>무엇을 넣으면 무엇이 나오나요?</strong> 계산하는 줄마다 넣는 것과 나오는 것을 적습니다.</li>
+<li><strong>내 연구에 쓰려면 어디를 바꾸나요?</strong> 내 데이터에 맞게 고칠 곳을 찾습니다.</li>
+</ol>
+<p>괄호 안의 영어는 외우지 않아도 됩니다. 앞으로 코드와 책에서 자주 만나게 되므로 이름만 적어 둡니다.</p>
+<p>"데이터의 모양"은 표를 떠올리면 쉽습니다. 표본 3개에서 유전자 4개를 잰 표입니다.</p>
 <table>
 <thead>
 <tr>
-<th>모듈</th>
-<th>다루는 것</th>
-<th>줄기에서의 자리</th>
+<th>표본</th>
+<th>유전자 A</th>
+<th>유전자 B</th>
+<th>유전자 C</th>
+<th>유전자 D</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>M0 시작하기</td>
-<td>지도, 환경, 기초 복습</td>
-<td>—</td>
+<td>S01</td>
+<td>5</td>
+<td>0</td>
+<td>12</td>
+<td>3</td>
 </tr>
 <tr>
-<td>M1 Python</td>
-<td>이름과 객체, 자료구조, 함수, 클래스, 오류 읽기</td>
-<td>원자료를 적는 그릇</td>
+<td>S02</td>
+<td>7</td>
+<td>1</td>
+<td>10</td>
+<td>2</td>
 </tr>
 <tr>
-<td>M2 NumPy</td>
-<td>배열, 모양, 축, 한꺼번에 계산하기</td>
-<td>표현과 변환</td>
-</tr>
-<tr>
-<td>M3 PyTorch</td>
-<td>tensor, 기울기, 모델, 학습 반복</td>
-<td>모델 입력과 학습</td>
-</tr>
-<tr>
-<td>M4–M5 영상·CNN</td>
-<td>현미경 사진, 합성곱</td>
-<td>공간 구조가 있는 데이터</td>
-</tr>
-<tr>
-<td>M6 Transformer</td>
-<td>서열, attention</td>
-<td>순서가 있는 데이터</td>
-</tr>
-<tr>
-<td>M7 GNN</td>
-<td>분자, 상호작용망</td>
-<td>관계가 있는 데이터</td>
-</tr>
-<tr>
-<td>M8 Diffusion</td>
-<td>노이즈를 걷어 내며 만들기</td>
-<td>생성</td>
-</tr>
-<tr>
-<td>M9 종합</td>
-<td>낯선 코드 읽기, 결과 의심하기</td>
-<td>검증</td>
+<td>S03</td>
+<td>6</td>
+<td>0</td>
+<td>15</td>
+<td>4</td>
 </tr>
 </tbody>
 </table>
-<p>M4부터는 모델 "가족"이 하나씩 나온다. 가족마다 데이터를 적는 방법과 핵심 계산이 다를 뿐, Python 코드에서 찾을 것은 같다.</p>
-<h3>3. 네 질문</h3>
-<p>어떤 모델 코드를 만나든 이 네 가지를 묻는다.</p>
+<p>이 표의 모양은 <strong>표본 3개 × 유전자 4개</strong>입니다. 코드에서는 <code>(3, 4)</code>라고 짧게 적습니다. 숫자만 보면 무엇이 3이고 무엇이 4인지 알 수 없으므로, 읽을 때는 늘 이름을 붙입니다.</p>
+<h3>3. 세 줄짜리 코드에 물어보기</h3>
+<p>이제 진짜 코드를 봅니다. DNA 서열에서 G와 C가 차지하는 비율(GC 함량)을 구하는 코드입니다. 1주 4강에서 직접 쓰게 될 코드이니, 지금은 문법을 몰라도 됩니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="n">gc</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gc</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>0.375
+</code></pre></div>
+
+<p>위 상자가 코드이고, 아래 상자가 실행한 결과입니다. 한 줄씩 우리말로 옮기면 이렇습니다.</p>
+<ul>
+<li>첫째 줄: 서열 <code>ATGCGTTA</code>에 <code>seq</code>라는 이름을 붙입니다.</li>
+<li>둘째 줄: G의 개수와 C의 개수를 더해 전체 글자 수로 나눕니다. 그 결과에 <code>gc</code>라는 이름을 붙입니다.</li>
+<li>셋째 줄: <code>gc</code>의 값을 화면에 보여 줍니다.</li>
+</ul>
+<p>손으로도 확인해 봅니다. 8글자 가운데 G가 2개, C가 1개입니다. 3 ÷ 8 = 0.375로 결과와 같습니다.</p>
+<p>네 가지 질문의 답은 아래 "네 가지 질문으로 코드 읽기"에 있습니다. 보기 전에 먼저 생각해 보세요.</p>
+<h3>4. 18주 동안 배우는 것</h3>
+<table>
+<thead>
+<tr>
+<th>때</th>
+<th>하는 일</th>
+<th>데이터가 지나는 길에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~5주</td>
+<td>파이썬으로 서열과 측정표를 읽고 정리합니다</td>
+<td>원자료와 표현</td>
+</tr>
+<tr>
+<td>5~8주</td>
+<td>숫자 표를 다루고, 두 집단을 비교합니다</td>
+<td>표현과 변환</td>
+</tr>
+<tr>
+<td>9~12주</td>
+<td>AI 모델을 학습시키고 공정하게 평가합니다</td>
+<td>모델 입력과 평가</td>
+</tr>
+<tr>
+<td>13~18주</td>
+<td>내가 고른 질문으로 처음부터 끝까지 분석합니다</td>
+<td>모든 단계</td>
+</tr>
+</tbody>
+</table>
+<p>모든 모델을 깊이 외우는 과정이 아닙니다. <strong>처음 보는 코드도 스스로 읽고, 결과를 믿어도 되는지 따져 보는 힘</strong>을 기르는 과정입니다.
+현미경 사진, 분자, 데이터를 만들어 내는 AI는 선택 강의로 따로 있습니다. 관심 있는 것만 나중에 고르면 됩니다.</p>
+<h2>그림과 표로 보기</h2>
+<p><img alt="코드 읽기 질문 카드" src="../공통/figures/m0_four_questions.png" /></p>
+<p>네 가지 질문을 한 장에 모은 카드입니다. 예로 적힌 영어와 숫자는 9주부터 나오는 AI 코드에서 가져온 것이라 지금은 몰라도 됩니다.
+앞으로 강의마다 "네 가지 질문으로 코드 읽기"에서 이 네 칸을 채웁니다.</p>
+<h2>네 가지 질문으로 코드 읽기</h2>
+<p>위 세 줄짜리 코드의 답입니다.</p>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바뀌는 값(state)</td>
+<td>둘째 줄을 실행하면 <code>gc</code>에 계산한 값이 들어갑니다. <code>seq</code>는 처음에 정한 서열 그대로입니다</td>
+</tr>
+<tr>
+<td>데이터의 모양(shape)</td>
+<td>서열 하나이고, 길이는 8글자입니다. 아직 가로세로가 있는 표는 아닙니다</td>
+</tr>
+<tr>
+<td>넣는 것과 나오는 것</td>
+<td>둘째 줄: 서열을 넣으면 비율 하나(0.375)가 나옵니다. 셋째 줄: 값을 넣으면 화면에 보입니다</td>
+</tr>
+<tr>
+<td>내 연구에 맞게 바꿀 곳</td>
+<td>첫째 줄의 따옴표 안에 내 서열을 넣습니다. 나머지 두 줄은 그대로 씁니다</td>
+</tr>
+</tbody>
+</table>
+<p>네 칸을 채웠다면 이 코드를 읽은 것입니다. <code>count</code>나 <code>len</code>의 정확한 문법을 몰라도 할 수 있습니다.</p>
+<h2>따라 해 보기</h2>
+<p>이 강의에는 실습 노트북이 없습니다. 종이나 메모장에 10분 동안 해 보세요.</p>
 <ol>
-<li><strong>무엇이 바뀌는 값(state)인가?</strong> 반복할 때마다 새 값이 들어가는 변수다. 학습에서는 모델의 숫자들(가중치)이 대표적이다.</li>
-<li><strong>배열의 모양(shape)은 무엇이고, 축마다 무슨 뜻인가?</strong> <code>(60, 200)</code>이라면 "표본 60개 × 유전자 200개"처럼 숫자마다 생물학적 이름을 붙인다.</li>
-<li><strong>어떤 부품(component)이 무엇을 받아 무엇을 돌려주는가?</strong> 함수나 층 하나를 "입력 모양 → 출력 모양"으로 적는다.</li>
-<li><strong>어디를 바꾸면 내 생물학 문제에 맞는가?</strong> 입력 개수, 맞힐 종류 수, 손실 계산, 데이터 나누는 방법 중 무엇을 고칠지 찾는다.</li>
+<li>네 가지 질문을 보지 않고 적어 보세요. 생각나지 않는 것은 위에서 다시 찾습니다. (3분)</li>
+<li>세 줄짜리 코드를 다시 보고, 표를 가린 채 네 칸을 채운 뒤 비교하세요. (4분)</li>
+<li>내 연구 데이터를 하나 떠올리고 원자료가 무엇인지 한 줄로 적으세요. (3분) 나머지 단계는 연습문제 4에서 이어서 적습니다.</li>
 </ol>
-<p>모든 줄을 이해하지 못해도 된다. 이 네 칸이 채워지면 코드를 "읽은" 것이다.</p>
-<h3>4. 다섯 덩어리짜리 발현 분류기에 질문 던지기</h3>
-<p>아래는 이 강의자료의 공통 데이터(합성 발현 행렬, <code>공통/data/README.md</code>)로 control과 treated를 가르는 아주 작은 분류기다.
-<strong>지금은 문법을 하나도 몰라도 된다.</strong> 코드는 ①–⑤ 다섯 덩어리로 나뉘어 있다.</p>
-<p><strong>지금은 줄 끝에 <code>◀</code>가 붙은 줄만 본다.</strong> 네 질문의 답이 그 줄들에 있다. 나머지 줄은 그 줄들을 돕는 코드다. M0-L3a부터 차례로 배우니 지금은 건너뛴다.
-<code>#</code> 뒤는 사람에게 남기는 메모(주석)라 실행되지 않는다. 메모만 읽어도 된다.</p>
-<p>이 코드는 <code>.venv</code>에서 다섯 덩어리를 차례로 실행해 확인했다. 결과는 ⑤ 덩어리 아래 상자다.</p>
-<p><strong>① 원자료 읽기</strong>: 파일 두 개를 읽는다.</p>
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>모든 줄을 이해하려다 멈춥니다.</strong> → 네 가지 질문 가운데 아직 답이 없는 칸부터 찾으세요. 나머지 줄은 나중에 봐도 됩니다.</li>
+<li><strong>모양을 숫자로만 적습니다.</strong> <code>(3, 4)</code>만 적으면 며칠 뒤에는 나도 헷갈립니다. → "표본 3개 × 유전자 4개"처럼 이름을 붙이세요.</li>
+<li><strong>영어 단어를 모두 찾아보느라 지칩니다.</strong> → 이 강의에서는 우리말 뜻만 알면 됩니다. 영어는 앞으로 되풀이해서 나오며 저절로 익숙해집니다.</li>
+</ul>
+<h2>막힐 때</h2>
+<ul>
+<li>네 단계가 헷갈리면 1절의 RNA-seq 칸만 다시 읽으세요. 나머지는 그 예를 다른 데이터로 바꾼 것입니다.</li>
+<li>코드가 낯설어 부담스러우면 우리말로 옮긴 세 줄만 읽으세요. 코드는 1주 3강부터 한 글자씩 직접 배웁니다.</li>
+<li>그래도 어렵다면 그대로 1주 2강으로 넘어가세요. 직접 실행해 본 뒤에 다시 읽으면 훨씬 쉽습니다.</li>
+</ul>
+<h2>연습문제</h2>
+<p>코드를 실행하지 않고 종이에 답합니다. 먼저 가벼운 문제부터 풀어 보세요.</p>
+<ul>
+<li><strong>워밍업 1.</strong> 위 코드의 첫째 줄을 <code>seq = "GGCC"</code>로 바꾸면 결과는 얼마일까요? 손으로 계산해 보세요.</li>
+<li><strong>워밍업 2.</strong> 표본 60개에서 유전자 200개를 잰 표의 모양을 이름을 붙여 적으세요.</li>
+<li><strong>워밍업 3.</strong> 시퀀싱 장비가 낸 파일은 네 단계 가운데 어디에 해당하나요?</li>
+</ul>
+<p>이제 본 문제입니다.</p>
+<ol>
+<li>(예측형) 위의 발현량 표에 표본 S04를 한 줄 더 넣었습니다. 표의 모양은 어떻게 바뀌나요?</li>
+<li>(예측형) 같은 표에서 유전자 D를 뺐습니다. S04는 넣지 않았습니다. 표의 모양은 무엇인가요?</li>
+<li>(고치기형) 동료가 위의 발현량 표를 "<code>(3, 4)</code>, 유전자 3개 × 표본 4개"라고 적었습니다. 무엇이 틀렸나요? 바르게 고치세요.</li>
+<li>(내 데이터에 적용) 내가 다루거나 다루고 싶은 데이터를 하나 골라 원자료, 표현, 변환, 모델 입력을 한 줄씩 적으세요. 모델 입력에는 모양을 이름과 함께 적으세요.
+   떠오르는 데이터가 없으면 "길이가 60글자인 DNA 서열 400개"로 답해도 됩니다.</li>
+</ol>
+<h2>오늘 배운 것 정리</h2>
+<ul>
+<li>데이터는 원자료, 표현, 변환, 모델 입력의 네 단계를 지납니다.</li>
+<li>처음 보는 코드에는 네 가지를 묻습니다. 무엇이 바뀌는지, 어떤 모양인지, 무엇을 넣으면 무엇이 나오는지, 어디를 바꾸면 되는지입니다.</li>
+<li>데이터의 모양에는 꼭 이름을 붙입니다. <code>(3, 4)</code>보다 "표본 3개 × 유전자 4개"가 낫습니다.</li>
+<li>다음 강의(1주 2강): 노트북을 열고 첫 코드를 직접 실행합니다.</li>
+</ul>
+<p><strong>오늘은 여기까지입니다.</strong> 아래는 나중에 다시 와서 볼 내용입니다.</p>
+<h2>나중에 다시 볼 코드</h2>
+<p><strong>지금은 읽지 않아도 됩니다.</strong> 10주까지 마친 뒤 돌아와서, 처음 보던 AI 코드가 얼마나 읽히는지 확인해 보세요.</p>
+<p>아래는 유전자 발현량을 보고 대조군(control)과 처리군(treated)을 구별하는 작은 AI 모델입니다. 연습용으로 만든 데이터를 씁니다. 다섯 덩어리로 나뉘어 있고, 네 가지 질문의 답은 줄 끝에 <code>◀</code>가 붙은 줄에 있습니다.
+직접 실행하려면 <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8_%EC%BD%94%EB%93%9C.ipynb" target="_blank">코드 노트북</a>을 열고 맨 위 셀부터 차례로 실행하세요.</p>
+<p><strong>① 원자료 읽기</strong>: 파일 두 개를 읽습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -160,34 +269,34 @@
 </code></pre></div>
 
 <ul>
-<li><code>X</code>: 표본 60개 × 유전자 200개의 숫자 표다. <code>usecols=range(1, 201)</code>은 "1번부터 200번 열까지 읽는다"는 뜻이다(0번 열은 표본 이름).</li>
-<li><code>y</code>: 표본마다 정답 하나. 0이면 control, 1이면 treated다.</li>
+<li><code>X</code>: 표본 60개 × 유전자 200개의 숫자 표입니다. <code>usecols=range(1, 201)</code>은 "1번부터 200번 열까지 읽는다"는 뜻입니다. 0번 열은 표본 이름입니다.</li>
+<li><code>y</code>: 표본마다 정답이 하나씩 있습니다. 0이면 대조군, 1이면 처리군입니다.</li>
 </ul>
-<p><strong>② 표현 바꾸기와 변환</strong>: 숫자 표를 모델이 쓰는 모양으로 바꾸고, 유전자마다 눈금을 맞춘다.</p>
+<p><strong>② 표현 바꾸기와 변환</strong>: 숫자 표를 모델이 쓰는 모양으로 바꾸고, 유전자마다 눈금을 맞춥니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>            <span class="c1"># PyTorch가 쓰는 배열(tensor)로</span>
 <span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="n">X</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)</span>    <span class="c1"># 유전자마다 눈금을 맞춘다 ◀</span>
 </code></pre></div>
 
 <ul>
-<li>표시된 줄: 유전자마다 평균을 빼고 표준편차로 나눈다. 아래 "손으로 먼저" 상자에서 숫자 다섯 개로 해 본다.</li>
-<li><code>1e-6</code>은 0.000001이다(<code>공통/자주_보는_표기.md</code>). 표준편차가 0인 유전자가 있어도 0으로 나누지 않도록 아주 작은 수를 더했다.</li>
+<li>표시된 줄: 유전자마다 평균을 빼고 표준편차로 나눕니다. 표준편차는 값들이 평균에서 보통 얼마나 떨어져 있는지를 나타내는 숫자입니다. 아래 상자에서 손으로 계산해 봅니다.</li>
+<li><code>1e-6</code>은 0.000001입니다. 표준편차가 0인 유전자가 있어도 0으로 나누지 않도록 아주 작은 수를 더했습니다.</li>
 </ul>
 <blockquote>
 <p><strong>손으로 먼저</strong></p>
-<p>유전자 하나가 표본 다섯 개에서 3, 5, 6, 7, 9로 측정됐다고 하자.</p>
+<p>유전자 하나를 표본 다섯 개에서 재었더니 3, 5, 6, 7, 9가 나왔습니다.</p>
 <ol>
-<li><strong>평균</strong>(mean): 모두 더해 개수로 나눈다. (3 + 5 + 6 + 7 + 9) ÷ 5 = 30 ÷ 5 = 6</li>
-<li><strong>평균에서 떨어진 정도</strong>: 각 값 − 6 = −3, −1, 0, 1, 3</li>
-<li>부호를 없애려고 제곱한다: 9, 1, 0, 1, 9. 더하면 20</li>
-<li><strong>분산</strong>(variance): 그 제곱의 평균. 20 ÷ 5 = 4</li>
-<li><strong>표준편차</strong>(standard deviation): 분산의 제곱근. √4 = 2. "값들이 평균에서 보통 2쯤 떨어져 있다"는 뜻이다</li>
-<li><strong>눈금 맞추기</strong>(표준화): (값 − 평균) ÷ 표준편차. (3 − 6) ÷ 2 = −1.5, 그리고 −0.5, 0, 0.5, 1.5</li>
+<li><strong>평균</strong>: 모두 더해 개수로 나눕니다. (3 + 5 + 6 + 7 + 9) ÷ 5 = 6</li>
+<li><strong>평균에서 떨어진 정도</strong>: 값마다 6을 뺍니다. −3, −1, 0, 1, 3</li>
+<li>음수를 없애려고 제곱합니다. 9, 1, 0, 1, 9이고 더하면 20입니다.</li>
+<li><strong>분산</strong>: 제곱한 값의 평균입니다. 20 ÷ 5 = 4</li>
+<li><strong>표준편차</strong>: 분산의 제곱근입니다. √4 = 2. 값들이 평균에서 보통 2쯤 떨어져 있다는 뜻입니다.</li>
+<li><strong>눈금 맞추기</strong>(표준화): (값 − 평균) ÷ 표준편차. 다섯 값은 −1.5, −0.5, 0, 0.5, 1.5가 됩니다.</li>
 </ol>
-<p>눈금을 맞추면 어느 유전자든 평균이 0, 퍼진 정도가 1 근처가 된다. 원래 값이 수천인 유전자와 0.1인 유전자가 같은 눈금에 놓인다.
-코드가 내는 표준편차는 이 손계산값(2)과 조금 다르다. 나누는 방법에 두 가지 약속이 있어서 생기는 차이다. 지금은 신경 쓰지 않아도 된다. 이유와 숫자 계산은 M2-L0a에서 직접 해 본다.</p>
+<p>이렇게 하면 원래 값이 수천인 유전자와 0.1인 유전자를 같은 눈금에서 볼 수 있습니다.
+코드가 내는 표준편차는 손으로 구한 2와 조금 다릅니다. 나누는 방법에 두 가지 약속이 있기 때문입니다. 5주 3강에서 자세히 배웁니다.</p>
 </blockquote>
-<p><strong>③ 모델과 채점 방법 정하기</strong>: 어떤 모델을 쓰고, 틀린 정도를 어떻게 잴지 정한다.</p>
+<p><strong>③ 모델과 채점 방법 정하기</strong>: 어떤 모델을 쓰고, 틀린 정도를 어떻게 잴지 정합니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                 <span class="c1"># 매번 같은 결과가 나오게</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>                            <span class="c1"># 유전자 200개 → 종류별 점수 2개 ◀</span>
 <span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>                      <span class="c1"># 얼마나 틀렸는지 재는 방법</span>
@@ -195,9 +304,9 @@
 </code></pre></div>
 
 <ul>
-<li>표시된 줄: 모델은 표본 하나의 숫자 200개를 받아 점수 2개(control 점수, treated 점수)를 낸다. 이것이 부품 하나의 "입력 → 출력"이다.</li>
+<li>표시된 줄: 모델은 표본 하나의 숫자 200개를 받아 점수 두 개(대조군 점수, 처리군 점수)를 냅니다.</li>
 </ul>
-<p><strong>④ 100번 고쳐 가며 학습</strong>: 점수 매기기 → 틀린 정도 재기 → 모델 숫자 고치기를 100번 되풀이한다.</p>
+<p><strong>④ 100번 고쳐 가며 학습</strong>: 점수를 매기고, 틀린 정도를 재고, 모델의 숫자를 고치는 일을 100번 되풀이합니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
     <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>                <span class="c1"># 점수 매기기 ◀</span>
     <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>        <span class="c1"># 틀린 정도 재기 ◀</span>
@@ -207,9 +316,11 @@
 </code></pre></div>
 
 <ul>
-<li>표시된 줄 셋: 되풀이할 때마다 <code>logits</code>와 <code>loss</code>가 새로 계산되고, <code>optimizer.step()</code>이 모델 안의 숫자를 조금씩 바꾼다. 바뀌는 값(state)이 여기 있다.</li>
+<li><code>logits</code>: 모델이 매긴 점수입니다. 되풀이할 때마다 새로 계산합니다.</li>
+<li><code>loss</code>: 얼마나 틀렸는지를 숫자 하나로 나타낸 값입니다. 작을수록 잘 맞힙니다.</li>
+<li><code>optimizer.step()</code>: 모델 안의 숫자를 조금씩 고칩니다. 바뀌는 값이 여기에 있습니다.</li>
 </ul>
-<p><strong>⑤ 결과 보기</strong>: 마지막 점수와 맞힌 비율을 찍는다.</p>
+<p><strong>⑤ 결과 보기</strong>: 마지막 점수와 맞힌 비율을 봅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">pred</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>          <span class="c1"># 점수가 더 큰 쪽을 답으로 ◀</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"마지막 loss:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"| 맞힌 비율:"</span><span class="p">,</span> <span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
 </code></pre></div>
@@ -218,110 +329,31 @@
 </code></pre></div>
 
 <ul>
-<li>표시된 줄: 표본마다 점수 2개 중 큰 쪽의 번호(0 또는 1)를 답으로 고른다.</li>
+<li>표시된 줄: 표본마다 점수 두 개 가운데 큰 쪽을 답으로 고릅니다.</li>
 </ul>
-<p>줄기 네 단계로 나누면 이렇다.</p>
+<p>맞힌 비율 1.0은 좋아 보이지만 <strong>학습에 쓴 표본으로 다시 잰 점수</strong>입니다. 시험 문제를 미리 보고 시험을 친 것과 같습니다. 이 점수를 왜 그대로 믿으면 안 되는지는 11주 1강과 5강에서 배웁니다.</p>
+<p>네 가지 질문의 답은 <a href="../%EA%B3%B5%ED%86%B5/%EB%84%A4%EC%A7%88%EB%AC%B8_%EC%B9%B4%EB%93%9C.html">코드 읽기 질문 카드</a>의 "채운 예"에 있습니다. 빈 양식을 먼저 채워 보고 비교하세요.</p>
+<h3>실행하다 막혔다면</h3>
 <ul>
-<li>원자료: <code>expression_log.csv</code>, <code>samples.csv</code> 두 파일 (① 덩어리)</li>
-<li>표현: 숫자 표를 배열 <code>X</code>, 정답 목록을 <code>y</code>로 (①), 다시 tensor로 (② 앞 두 줄)</li>
-<li>변환: 유전자마다 평균을 빼고 표준편차로 나누기 (② 마지막 줄). 표준편차는 "값들이 평균에서 보통 얼마나 떨어져 있는지"를 나타내는 숫자다(위 "손으로 먼저" 상자). 이렇게 하면 원래 값이 큰 유전자와 작은 유전자가 같은 눈금에 놓인다.</li>
-<li>모델 입력 → 모델: <code>model(X)</code> (④ 첫 줄), 손실 계산과 고치기 (④ 나머지 줄)</li>
+<li><code>NameError: name 'X' is not defined</code>가 나오면 ① 덩어리부터 차례로 다시 실행하세요. 뒤의 덩어리는 앞에서 만든 <code>X</code>와 <code>y</code>를 씁니다.</li>
+<li>내 컴퓨터에서 <code>ModuleNotFoundError: No module named 'torch'</code>가 나오면 <a href="../%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">파이썬 실습 준비하기</a> 3절과 4절을 확인하세요.</li>
+<li><code>FileNotFoundError</code>가 나오면 노트북을 원래 폴더에서 열었는지 확인하세요. Colab에서는 첫 셀을 먼저 실행하세요.</li>
 </ul>
-<p>처음 보는 단어가 있어도 괜찮다. 아래 세 개만 미리 풀어 둔다.</p>
-<ul>
-<li>손실(loss): 모델이 얼마나 틀렸는지를 숫자 하나로 잰 값. 작을수록 잘 맞힌다.</li>
-<li>로짓(logits): 모델이 각 종류(control, treated)에 매긴 점수. 확률로 바꾸기 전 값이다.</li>
-<li>텐서(tensor): PyTorch가 쓰는 배열. NumPy 배열과 거의 같고, 기울기 계산을 할 수 있다(M3-L1a).</li>
-</ul>
-<p>"맞힌 비율 1.0"은 좋아 보이지만, <strong>학습에 쓴 표본으로 잰 점수</strong>다. 이 점수를 믿어도 되는지는 M3-L4b1와 M9-L2a에서 다룬다.</p>
-<h2>그림·표로 보기</h2>
-<p><img alt="과정 줄기" src="../공통/figures/m0_pipeline.png" /></p>
-<p>과정 줄기 네 단계와, 단계마다 주로 다루는 모듈. 검증은 어느 한 단계가 아니라 전체에 걸친다.</p>
-<p><img alt="네 질문 카드" src="../공통/figures/m0_four_questions.png" /></p>
-<p>모든 강의 끝의 "네 질문으로 정리"가 이 카드를 쓴다. 빈 양식은 <code>공통/네질문_카드.md</code>.</p>
-<h2>네 질문으로 정리</h2>
-<p>이 강의 자체가 네 질문을 소개하는 강의이므로, 위 분류기에 대한 답을 적는다. 더 자세한 답은 <code>공통/네질문_카드.md</code>의 "채운 예".</p>
-<table>
-<thead>
-<tr>
-<th>질문</th>
-<th>이 강의의 답</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>state</td>
-<td><code>model</code> 안의 숫자(가중치 <code>model.weight</code>, 편향 <code>model.bias</code>)가 <code>optimizer.step()</code>마다 바뀐다. <code>logits</code>, <code>loss</code>도 반복마다 새로 계산된다. <code>X</code>, <code>y</code>는 ② 덩어리 뒤로 바뀌지 않는다</td>
-</tr>
-<tr>
-<td>shape</td>
-<td><code>X</code>: <code>(60, 200)</code> = 표본 × 유전자. <code>y</code>: <code>(60,)</code> = 표본마다 정답 0/1. <code>logits</code>: <code>(60, 2)</code> = 표본 × 종류별 점수. <code>loss</code>: 숫자 하나</td>
-</tr>
-<tr>
-<td>component 입출력</td>
-<td><code>nn.Linear(200, 2)</code>: <code>(60, 200)</code> → <code>(60, 2)</code>. <code>CrossEntropyLoss</code>: <code>logits (60, 2)</code>와 <code>y (60,)</code> → 숫자 하나. <code>argmax(dim=1)</code>: <code>(60, 2)</code> → <code>(60,)</code></td>
-</tr>
-<tr>
-<td>내 문제에 맞게 바꿀 곳</td>
-<td>유전자 수가 다르면 <code>usecols</code>와 <code>nn.Linear</code>의 첫 숫자. 종류가 셋이면 두 번째 숫자를 3으로. 그리고 학습용·평가용 표본을 나누는 코드를 넣어야 한다(지금은 없음)</td>
-</tr>
-</tbody>
-</table>
-<h2>따라 하기</h2>
-<p>이 강의에는 실습 노트북이 없다. 10분 동안 종이나 메모장에 아래를 한다. 코드를 이해 못 해도 된다. 덩어리 이름, <code>◀</code> 표시가 붙은 줄, <code>#</code> 설명만으로 채워 본다.</p>
+<h3>나중에 풀 문제</h3>
 <ol>
-<li>위 코드를 보고, 정답을 보지 않은 채 <code>공통/네질문_카드.md</code>의 빈 양식을 채운다(5분).</li>
-<li>"채운 예"와 비교한다. 다르게 적은 칸이 있으면 왜 그렇게 생각했는지 한 줄 적는다(3분).</li>
-<li>내 연구 데이터로 줄기 네 단계를 한 줄씩 적는다(2분). 연습문제 4와 같다.</li>
+<li>④ 덩어리의 <code>range(100)</code>을 <code>range(200)</code>으로 바꾸면 <code>optimizer.step()</code>은 몇 번 실행되나요?</li>
+<li>표본이 80개인 파일로 바꿨습니다. 유전자는 그대로 200개입니다. ① 덩어리에서 만든 <code>X</code>의 모양은 무엇인가요?</li>
+<li><code>model = nn.Linear(200, 3)</code>으로 바꾸면 <code>logits</code>의 모양은 무엇인가요?</li>
+<li>앞의 유전자 50개만 쓰려고 ② 덩어리 끝에 <code>X = X[:, :50]</code>을 넣었습니다. <code>X</code>의 모양은 무엇인가요? <code>nn.Linear</code>는 어떻게 바꿔야 하나요?</li>
+<li><code>model = nn.Linear(100, 2)</code>로 적고 실행했더니 <code>RuntimeError: ... shapes cannot be multiplied (60x200 and 100x2)</code>가 나왔습니다. 무엇이 틀렸고 어떻게 고치나요?</li>
 </ol>
-<p>직접 돌려 보고 싶으면 M0-L2에서 환경을 만든 뒤, 위 다섯 덩어리를 담은 <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8_%EC%BD%94%EB%93%9C.ipynb" target="_blank">코드 노트북</a>을 열고 맨 위 셀부터 차례로 실행한다.</p>
-<h2>자주 하는 실수</h2>
+<h2>더 읽어 보기</h2>
 <ul>
-<li><strong>모든 줄을 이해하려다 멈춘다</strong> → <code>◀</code> 표시가 붙은 줄만 본다. 네 질문 중 답이 없는 칸부터 찾는다. 나머지 줄(파일 읽기, 출력 꾸미기)은 나중에 본다.</li>
-<li><strong>shape를 숫자로만 적는다</strong> (<code>(60, 200)</code>) → 축마다 이름을 붙인다(<code>표본 60 × 유전자 200</code>). 이름이 없으면 축을 뒤바꿔도 눈치채지 못한다.</li>
-<li><strong>학습 점수를 성능으로 믿는다</strong> ("맞힌 비율 1.0") → 학습에 쓰지 않은 표본으로 다시 잰다(M3-L4b1, M9-L2a).</li>
-<li><strong>바꿀 곳을 모델 구조에서만 찾는다</strong> → 입력 열, 정답 열, 데이터 나누는 방법, 손실도 바꿀 곳이다.</li>
-</ul>
-<h2>막히면</h2>
-<p>이 강의는 읽기만 해도 된다. 코드를 직접 돌려 보다가 막혔다면 아래 순서대로 한다.</p>
-<ol>
-<li><strong>환경부터 확인하고, 다섯 덩어리를 ①부터 차례로 실행한다.</strong> 아직 Python 환경이 없으면 <code>공통/환경설치.md</code>(또는 M0-L2)를 먼저 따라 한다. ① 덩어리에서 만든 <code>X</code>, <code>y</code>를 ②–⑤ 덩어리가 쓰므로, 중간 덩어리만 실행하면 <code>NameError: name 'X' is not defined</code>가 난다.</li>
-<li><strong>오류의 마지막 줄을 읽는다.</strong> <code>ModuleNotFoundError: No module named 'torch'</code>라면 노트북 커널이 <code>.venv</code>가 아니다(<code>공통/환경설치.md</code> 4절 "커널 고르기"). <code>FileNotFoundError: ... expression_log.csv</code>라면 노트북이 <code>M0_시작하기/</code> 폴더 안에 있지 않은 것이다. <code>../공통/data/</code>는 "한 칸 위 폴더의 공통/data"라는 뜻이다.</li>
-<li><strong>② 덩어리 바로 뒤에 한 줄을 넣어 찍어 본다.</strong> <code>print(type(X), X.shape, X.dtype, y.shape)</code>. <code>&lt;class 'torch.Tensor'&gt; torch.Size([60, 200]) torch.float32 torch.Size([60])</code>이 나와야 한다. 끝까지 돌면 ⑤ 덩어리 아래 상자와 같은 <code>마지막 loss: 0.0061 | 맞힌 비율: 1.0</code>이 나온다.</li>
-<li><strong>위 "자주 하는 실수" 목록에서 같은 막힘을 찾는다.</strong> 코드를 읽다가 멈췄다면 대개 첫 항목(모든 줄을 이해하려 함)이다.</li>
-<li><strong>그래도 안 되면 다음 강의로 넘어가도 된다.</strong> 이 강의는 과정의 첫 강의라 앞 강의가 없다. 환경 만들기는 M0-L2에서, Python 문법은 M0-L3a–L5에서 처음부터 배운다. 다 배운 뒤 이 코드로 돌아오면 된다.</li>
-</ol>
-<h2>연습문제</h2>
-<p>먼저 워밍업이다. 모두 "한 줄만 바꾸기"다. 이 강의에는 노트북이 없으므로 종이에 답한다. 코드를 실행하지 않아도 풀 수 있다.</p>
-<ul>
-<li><strong>워밍업 1.</strong> ④ 덩어리의 <code>for step in range(100):</code>을 <code>range(200)</code>으로 바꾸면, 모델 숫자를 고치는 <code>optimizer.step()</code>은 몇 번 실행되는가?</li>
-<li><strong>워밍업 2.</strong> 표본이 60개가 아니라 80개 들어 있는 파일로 바꿨다(유전자는 그대로 200개). ① 덩어리의 <code>X</code>의 shape는?</li>
-<li><strong>워밍업 3.</strong> "손으로 먼저" 상자의 다섯 값 3, 5, 6, 7, 9에서 9를 11로 바꾸면 평균은?</li>
-</ul>
-<p>이제 본 문제다.</p>
-<ol>
-<li>(예측형) 위 코드에서 <code>model = nn.Linear(200, 3)</code>으로 바꾸면 <code>logits</code>의 shape는?</li>
-<li>(예측형) 유전자 200개 중 앞의 50개만 쓰려고 <code>X = X[:, :50]</code>을 ② 덩어리 맨 끝에 넣었다. <code>X</code>의 shape는? 그리고 ③ 덩어리의 <code>nn.Linear</code>는 어떻게 바꿔야 하나?</li>
-<li>(고치기형) 누군가 ③ 덩어리의 줄을 <code>model = nn.Linear(100, 2)</code>로 적었다. 실행하면 ④ 덩어리의 <code>logits = model(X)</code> 줄에서 <code>RuntimeError: ... shapes cannot be multiplied (60x200 and 100x2)</code>가 난다. 무엇이 틀렸고 어떻게 고치나?</li>
-<li>(내 데이터에 적용) 내가 다루는(또는 다루고 싶은) 데이터 하나를 골라 원자료 → 표현 → 변환 → 모델 입력을 한 줄씩 적는다. 모델 입력의 shape를 축 이름과 함께 적는다.
-   내 데이터가 없으면 공통 데이터(<code>공통/data/README.md</code>의 서열 파일 <code>sequences.fasta</code>, 또는 세포 사진 <code>bio_gray.jpg</code>)로 답해도 된다.</li>
-</ol>
-<h2>한 장 요약</h2>
-<ul>
-<li>어떤 AI 코드든 데이터는 원자료 → 표현 → 변환 → 모델 입력을 지난다.</li>
-<li>낯선 코드에는 네 질문을 던진다: 바뀌는 값, 배열 모양, 부품의 입출력, 바꿀 곳.</li>
-<li>shape에는 꼭 축 이름을 붙인다.</li>
-<li>학습에 쓴 데이터로 잰 점수는 믿지 않는다.</li>
-<li>다음 강의(M0-L2): 이 코드를 직접 돌릴 환경을 만들고 첫 셀을 실행한다. 이어서 M0-L3a–L5에서 Python 기초를 DNA 서열로 처음부터 배운다.</li>
-</ul>
-<h2>공개 참고자료</h2>
-<ul>
-<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴본다.</li>
-<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾는다.</li>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴봅니다. (영어)</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에 있습니다.</li>
 </ul>
 <h2>출처</h2>
 <ul>
-<li>원 강의: 윤형기 대표님, K-BioX Python Upgrade for AI (2026). Week 9 Session 1 §0·§21, Session 2 §23; Week 1 로드맵 PDF와 카톡 안내(2026-10-04). 네 질문과 줄기 네 단계는 원 강의의 정리를 따랐고, 표·문장은 새로 썼다.</li>
-<li>새로 만든 부분: 다섯 덩어리 발현 분류기 코드와 <code>◀</code> 표시, 표준편차 "손으로 먼저" 상자, 모듈 지도 표, 그림 2장(<code>공통/figures/m0_pipeline.png</code>, <code>m0_four_questions.png</code>), 연습문제와 해설.</li>
+<li>새로 만든 부분: 다섯 덩어리 발현 분류기 코드와 <code>◀</code> 표시, 표준편차 "손으로 먼저" 상자, 발현량 표와 세 줄짜리 GC 함량 예, 18주 동안 배우는 것 표, 그림 2장(<code>공통/figures/m0_pipeline.png</code>, <code>m0_four_questions.png</code>), 연습문제와 해설.</li>
 <li>데이터: <code>공통/data/make_data.py</code>로 만든 합성 데이터(실제 측정값 아님).</li>
-</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><div class="pn"><span></span><span><a href="M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">다음: M0-L2. 환경 만들기와 첫 셀 →</a></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><div class="pn"><span></span><span><a href="M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">다음: 1주 2강. 파이썬을 준비하고 첫 코드 실행하기 →</a></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

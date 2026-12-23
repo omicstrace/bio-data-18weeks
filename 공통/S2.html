@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S2. 측정 기록을 CSV와 JSON으로 남기기</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>S2. 측정 기록을 CSV와 JSON으로 남기기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S2_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보충 2강. 측정 기록을 두 가지 파일로 저장하기</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>보충 2강. 측정 기록을 두 가지 파일로 저장하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S2_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p>
+<p><strong>배우는 말</strong> · CSV, JSON</p>
 <table>
 <thead>
 <tr>
@@ -9,11 +10,11 @@
 <tbody>
 <tr>
 <td>모듈·순서</td>
-<td>시즌 2 선택 보충 2/6</td>
+<td>선택 보충 2/6</td>
 </tr>
 <tr>
 <td>먼저 볼 강의</td>
-<td>M0-L5c 이후</td>
+<td>2주 5강 이후</td>
 </tr>
 <tr>
 <td>난이도·시간</td>
@@ -33,29 +34,29 @@
 </tr>
 </tbody>
 </table>
-<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S2_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습판</a></p>
-<h2>핵심 질문</h2>
+<p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/S2_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습 노트북</a></p>
+<h2>오늘의 질문</h2>
 <p>다른 사람이 같은 표본을 뽑고 같은 평균을 확인하려면 무엇을 남겨야 할까?</p>
-<h2>오늘 배우는 것</h2>
+<h2>오늘의 목표</h2>
 <ul>
 <li>경로와 열의 자료형</li>
 <li>시각과 요약값</li>
 <li>선택한 ID를 다시 읽기</li>
 </ul>
-<h2>생물학 장면에서 시작하기</h2>
+<h2>연구하다 이런 일이 있다면</h2>
 <p>측정표에 007이라는 시료 번호가 있다.<br />
 번호를 정수로 읽으면 앞자리 0이 사라진다.<br />
 기록 시각에는 시간대도 붙어 있다.<br />
 검토용 표본을 두 개만 고른다.<br />
 다음 날에도 어떤 값으로 요약했는지 확인해야 한다.</p>
-<h2>쉬운 설명</h2>
+<h2>하나씩 알아보기</h2>
 <h3>1. 경로와 열의 자료형</h3>
 <p>CSV는 열을 구분하지만 값의 자료형을 자동으로 정해 주지 않는다. ID는 문자열로 유지한다. 예제는 임시 폴더를 닫을 때 파일도 정리한다.</p>
 <h3>2. 시각과 요약값</h3>
 <p>시간대가 있는 ISO 형식의 두 시각을 빼면 실제 경과 시간을 구할 수 있다. 표본분산은 관측값이 둘 이상일 때 계산한다.</p>
 <h3>3. 선택한 ID를 다시 읽기</h3>
 <p>독립적인 난수 생성기를 만들면 다른 셀에서 난수를 뽑아도 영향을 덜 받는다. 순서나 구현 버전이 바뀔 수 있으므로 선택 결과도 기록한다.</p>
-<h2>그림·표로 보기</h2>
+<h2>그림과 표로 보기</h2>
 <table>
 <thead>
 <tr>
@@ -78,7 +79,7 @@
 </tr>
 </tbody>
 </table>
-<h2>네 질문으로 정리</h2>
+<h2>네 가지 질문으로 코드 읽기</h2>
 <table>
 <thead>
 <tr>
@@ -88,24 +89,24 @@
 </thead>
 <tbody>
 <tr>
-<td>state</td>
+<td>바뀌는 값(state)</td>
 <td>세 행과 난수 시드</td>
 </tr>
 <tr>
-<td>shape</td>
+<td>데이터의 모양(shape)</td>
 <td>세 행 두 열에서 두 ID를 선택</td>
 </tr>
 <tr>
-<td>component 입출력</td>
+<td>넣는 것과 나오는 것</td>
 <td>CSV는 측정표를, JSON은 선정 기록을 전달한다</td>
 </tr>
 <tr>
-<td>내 문제에 맞게 바꿀 곳</td>
+<td>내 연구에 맞게 바꿀 곳</td>
 <td>측정 단위와 시각 기준</td>
 </tr>
 </tbody>
 </table>
-<h2>따라 하기</h2>
+<h2>따라 해 보기</h2>
 <p>위에서부터 같은 커널에서 실행한다. 아래 출력은 로컬에서 확인했다.</p>
 <h3>1. 경로와 열의 자료형</h3>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">statistics</span>
@@ -174,14 +175,14 @@
 <li>int(records[0]["id"])로 ID가 바뀐다. 보존하도록 고쳐라.</li>
 <li>측정 단위를 기록하고 JSON으로 다시 읽어라.</li>
 </ol>
-<h2>한 장 요약</h2>
+<h2>오늘 배운 것 정리</h2>
 <ul>
 <li>writer가 헤더와 행을 기록한다.</li>
 <li>total_seconds는 날짜를 넘긴 시간도 반영한다.</li>
 <li>sample은 복원 없이 뽑는다.</li>
-<li>다음 강의 · S3에서 저장 길이를 확인한다.</li>
+<li>다음 강의 · 보충 3강에서 저장 길이를 확인한다.</li>
 </ul>
-<h2>공개 참고자료</h2>
+<h2>더 읽어 보기</h2>
 <ul>
 <li><a href="https://docs.python.org/ko/3/tutorial/stdlib.html">표준 라이브러리 둘러보기</a> · 날짜와 수학·통계 모듈</li>
 <li><a href="https://docs.python.org/3/library/csv.html">csv</a> · newline과 헤더</li>
@@ -189,4 +190,4 @@
 <li><a href="https://docs.python.org/3/library/random.html">random</a> · 독립 난수와 표본 추출</li>
 </ul>
 <h2>출처</h2>
-<p>시즌 2 사전 안내 1.1 B와 Module 0.1 §6의 학습 범위와 위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
+<p>위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

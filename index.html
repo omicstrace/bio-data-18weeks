@@ -1,153 +1,210 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여기서 시작하세요</title><link rel="stylesheet" href="./style.css"></head><body><nav class="top"><a href="./index.html">🏠 전체 목차</a><a href="./공통/용어집.html">용어집</a><a href="./공통/자주_보는_표기.html">자주 보는 표기</a><a href="./공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>여기서 시작하세요</h1>
-<p><a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html#weekly">이번 주 강의 찾기</a> · <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">입문자 시작 안내</a></p>
-<p><strong>생물학자에서 데이터 사이언티스트로</strong> · <a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html">Tier 1~3 기본 학습표</a>에서 시작한다. 생물학자가 코드·통계·검증으로 데이터 사이언스 실무의 뼈대를 세우는 18주 과정이다. 관측 단위를 정하고 실제 표를 분석해 한 쪽 권고문과 재현 가능한 결과물을 만든다. 18주·주 5시간(총 90시간)은 시범 목표이며 사람마다 더 걸릴 수 있다. 자료는 한 주씩 열린다. 학습표에서 이번 주 강의를 열어 Colab에서 실습하고, 내 답안을 저장한 뒤 정답과 비교한다. 독립 시험은 진행자가 있는 스터디에서만 한다.</p>
-<p><a href="%EA%B3%B5%ED%86%B5/%EC%97%B0%EA%B5%AC%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.html">연구 프로젝트</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/%EC%97%B0%EA%B5%AC%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습 노트북</a> · <a href="%EC%84%9C%EC%97%B4AI_18%EC%A3%BC.html">기존 서열 AI 경로</a> · <a href="%EA%B3%B5%ED%86%B5/%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">시즌 2 보충 강의</a></p>
-<p><strong>신규 강의</strong> <span class="soon">P1 표 결합</span> · <span class="soon">P2 변화량과 검정</span> · <span class="soon">P3 FDR</span> · <span class="soon">P4 PCA·군집</span> · <span class="soon">P5 트리·ROC·교차검증</span> · <span class="soon">P6 분포·부트스트랩·재현율</span></p>
-<p><strong>필수 과제</strong> <span class="soon">① 서열 집계</span> · <span class="soon">② 파서</span> · <span class="soon">③ 발현표</span> · <span class="soon">④ 학습과 복원</span> · <span class="soon">⑤ 졸업</span> · <a href="%EA%B3%B5%ED%86%B5/%EC%B1%84%EC%A0%90%ED%91%9C.html">채점표</a></p>
-<p>각 강의 끝의 <strong>공개 참고자료</strong>에서 공식 문서와 논문을 골라 읽을 수 있다. 실습과 정답 노트북에도 같은 링크가 있다. 출처 절은 제작 배경을 기록한 곳이며 원 강의 파일은 준비할 필요가 없다.</p>
-<p>처음이면 아래 1→2→3 순서로 하나씩 엽니다. 18주 스터디는 학습표의 링크 순서를 따릅니다. 아래는 전체 자료를 찾는 번호순 목차입니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여기서 시작하세요</title><link rel="stylesheet" href="./style.css"></head><body><nav class="top"><a href="./index.html">🏠 전체 목차</a><a href="./공통/용어집.html">용어집</a><a href="./공통/자주_보는_표기.html">자주 나오는 표기</a><a href="./공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>여기서 시작하세요</h1>
+<p><a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html#weekly">이번 주 강의 찾기</a> · <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">실습 준비하기</a></p>
+<p>생물학을 공부하거나 연구하면서 코딩은 처음인 분을 위한 <strong>18주 파이썬 과정</strong>입니다. 짧은 코드 한 줄에서 시작해, 마지막에는 실제 생물 자료를 직접 분석하고 결과를 설명하는 보고서를 씁니다.
+수학이나 통계를 미리 공부하지 않아도 됩니다. 필요할 때마다 손으로 계산해 보며 배웁니다.</p>
+<h2>오늘 할 일</h2>
+<p>처음이라면 이 두 가지만 하세요. 설치할 것은 없습니다.</p>
 <ol>
-<li><a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">환경 설치</a> (30–60분)</li>
-<li><a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">M0-L1 과정 지도와 네 질문</a> (읽기만 함, 45분)</li>
-<li><a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">M0-L2 환경 만들기와 첫 셀</a> (처음으로 코드 실행)</li>
+<li><a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">1주 1강 처음 보는 코드, 어디부터 볼까?</a>를 읽습니다. 45분쯤 걸리고, 읽기만 하면 됩니다.</li>
+<li><a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">1주 2강 파이썬을 준비하고 첫 코드 실행하기</a>를 열고 <strong>Colab에서 실습하기</strong>를 누릅니다. 첫 코드를 직접 실행해 봅니다. 40분쯤 걸립니다.</li>
 </ol>
-<p>막힐 때: <a href="%EA%B3%B5%ED%86%B5/%EC%9A%A9%EC%96%B4%EC%A7%91.html">용어집</a> · <a href="%EA%B3%B5%ED%86%B5/%EC%9E%90%EC%A3%BC_%EB%B3%B4%EB%8A%94_%ED%91%9C%EA%B8%B0.html">자주 보는 표기</a> · <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">환경설치 6절</a></p>
-<p>강의마다 <strong>노트</strong>(읽는 글) → <strong>실습</strong>(직접 풀기, 출력 없음) → <strong>정답</strong>(답 맞추기) 순서로 엽니다. 시간은 초보자가 혼자 할 때 기준입니다.</p>
-<p>한 줄 = 강의 번호 · 제목 · 시간 · [노트] [실습] [정답]</p>
-<p>회색으로 보이는 강의는 아직 열리지 않았다.</p>
-<h2>M0 시작하기</h2>
+<p>Colab은 인터넷 브라우저에서 파이썬을 실행하는 Google의 무료 서비스입니다. Google 계정이 필요합니다. 내 컴퓨터에 설치해서 쓰고 싶다면 <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">파이썬 실습 준비하기</a>를 보세요.</p>
+<h2>그다음에는</h2>
 <ul>
-<li><strong>M0-L1</strong> 과정 지도와 네 질문 · 45분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">노트</a></li>
-<li><strong>M0-L2</strong> 환경 만들기와 첫 셀 · 40분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">노트</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
-<li><strong>M0-L3a</strong> 값과 이름 · 35분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84.html">노트</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
-<li><strong>M0-L3b</strong> 문자열 다루기 · 45분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">노트</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
-<li><strong>M0-L4a</strong> for와 목록 · 50분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D.html">노트</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
-<li><strong>M0-L4b1</strong> 조건 묻기 · 35분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M0-L4b2</strong> 세고 모으기 · 50분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M0-L5a</strong> 함수 · 50분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M0-L5b</strong> 사전 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M0-L5c</strong> 파일 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html">18주 학습표</a>에서 이번 주 강의를 위에서부터 차례로 하면 됩니다. 일주일에 5시간쯤을 생각하고 만들었지만, 더 천천히 해도 괜찮습니다.</li>
+<li>강의마다 <strong>읽기 → 실습 → 정답 확인</strong> 순서로 합니다. 정답은 실습보다 며칠 늦게 열립니다. 먼저 스스로 풀고 내 답을 저장해 두세요.</li>
+<li>모르는 말이 나오면 <a href="%EA%B3%B5%ED%86%B5/%EC%9A%A9%EC%96%B4%EC%A7%91.html">용어집</a>, 낯선 기호가 나오면 <a href="%EA%B3%B5%ED%86%B5/%EC%9E%90%EC%A3%BC_%EB%B3%B4%EB%8A%94_%ED%91%9C%EA%B8%B0.html">자주 나오는 표기</a>에서 찾아보세요. 실행이 안 되면 <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">파이썬 실습 준비하기</a>의 "자주 막히는 곳"을 보세요.</li>
 </ul>
-<h2>M1 Python 다시 보기</h2>
+<h2>감사의 글</h2>
+<p>윤형기 대표님의 K-BioX 파이썬 공부방에서 공유해주신 내용을 기반으로 재구성하였습니다. 이에 깊은 감사의 말씀을 전합니다.</p>
+<h2>전체 강의 목차</h2>
+<p>배우는 순서대로 적었습니다. 지금 모두 볼 필요는 없습니다. 적힌 시간은 초보자가 혼자 할 때를 기준으로 했습니다.</p>
+<p>회색으로 보이는 강의는 아직 열리지 않았습니다.</p>
+<p><strong>바로 찾아가기</strong> · <a href="%EA%B3%B5%ED%86%B5/%EC%97%B0%EA%B5%AC%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.html">연구 프로젝트</a> · <a href="%EC%84%9C%EC%97%B4AI_18%EC%A3%BC.html">서열 AI 경로</a> · <a href="%EA%B3%B5%ED%86%B5/%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 강의</a> · <a href="%EA%B3%B5%ED%86%B5/%EC%B1%84%EC%A0%90%ED%91%9C.html">과제 채점 기준</a></p>
+<p><strong>과제</strong> · <span class="soon">과제 ① 한 파일에 서열이 몇 개 있을까?</span> · <span class="soon">과제 ② 형식이 잘못된 측정표 고쳐 읽기</span> · <span class="soon">과제 ③ 전체 발현표에서 짝지은 표본 네 쌍 찾아 비교하기</span> · <span class="soon">과제 ④ 새 개체에서 평가하고 저장한 모델 다시 불러오기</span> · <span class="soon">과제 ⑤ 연구 기록 내고 독립 시험 보기</span></p>
+<h2>1단계 · 연구 기록을 코드로 바꾸기 (1~5주)</h2>
+<h3>1주</h3>
 <ul>
-<li><strong>M1-L1a</strong> 이름표와 객체 · 55분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L1b</strong> 복사와 부작용 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L2a</strong> 그릇 고르기와 번호로 꺼내기 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L2b</strong> 반복과 한 줄 반복 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L2c</strong> set 비교와 파일에서 표본 고르기 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L3a</strong> 함수의 첫 줄 읽기 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L3b</strong> 함수가 몰래 바꾸는 것 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L4a1</strong> 클래스와 인스턴스 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L4a2</strong> 상속 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L4b</strong> 조합과 dataclass · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L5a1</strong> traceback과 최소 재현 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L5a2</strong> 깨진 FASTA 고치기 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L5b1</strong> 파일 읽고 쓰기: Path와 with · 50분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M1-L5b2</strong> 모듈과 import · 40분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>1주 1강</strong> 처음 보는 코드, 어디부터 볼까? · 45분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">읽기</a></li>
+<li><strong>1주 2강</strong> 파이썬을 준비하고 첫 코드 실행하기 · 40분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">읽기</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
+<li><strong>1주 3강</strong> 숫자와 글자에 이름 붙이기 · 35분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84.html">읽기</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
+<li><strong>1주 4강</strong> DNA 서열의 길이와 GC 함량 구하기 · 45분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">읽기</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
+<li><strong>1주 5강</strong> 같은 일을 여러 서열에 되풀이하기 · 50분 — <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D.html">읽기</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
 </ul>
-<h2>M2 NumPy</h2>
+<h3>2주</h3>
 <ul>
-<li><strong>M2-L0a</strong> 평균·분산·표준편차 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L0b</strong> 로그와 z-score · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L1a</strong> 배열과 shape·dtype · 45분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L1b</strong> 파일에서 <code>X</code> 읽기와 살펴보기 · 40분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L2a</strong> 골라내기 1 · 55분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L2b</strong> 골라내기 2 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L3a</strong> axis와 broadcasting · 80분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L3b</strong> 벡터화 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L4a</strong> 곱해서 더하기: 내적 · 55분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L4b1</strong> 전치와 행렬곱 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-L4b2</strong> 표본끼리 닮음과 상관계수 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M2-S</strong> 선택: einsum 맛보기 · 65분 — <a href="M2_NumPy/M2_S_einsum%EB%A7%9B%EB%B3%B4%EA%B8%B0.html">노트</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M2_NumPy/M2_S_einsum%EB%A7%9B%EB%B3%B4%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
+<li><strong>2주 1강</strong> 조건에 따라 다르게 처리하기 · 35분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>2주 2강</strong> 조건에 맞는 서열만 세고 모으기 · 50분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>2주 3강</strong> 자주 하는 계산을 함수로 만들기 · 50분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>2주 4강</strong> 이름과 값을 짝지어 두고 찾기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>2주 5강</strong> 파일에 든 서열마다 GC 함량 구하기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M3 PyTorch</h2>
+<h3>3주</h3>
 <ul>
-<li><strong>M3-L1a</strong> tensor와 꼬리표 세 개 · 40분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L1b</strong> 서열을 tensor로, 축 다루기 · 50분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L2a</strong> 기울기를 숫자로 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L2b</strong> 경사하강법 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L3a</strong> 모델의 부품과 logits · 95분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L3b</strong> loss의 약속 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L4a</strong> 학습 루프와 DataLoader · 95분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L4b1</strong> 평가 경로와 정확도 · 45분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L4b2</strong> 학습 곡선과 과적합 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M3-L4c</strong> 기준 모델과 배치 표 · 55분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>3주 1강</strong> 목록을 고쳤는데 왜 다른 이름으로 봐도 바뀔까? · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>3주 2강</strong> 원본을 지키며 복사하기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>3주 3강</strong> 유전자 목록과 표본 정보, 어디에 담을까? · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>3주 4강</strong> 조건에 맞는 표본을 고르고 두 목록 짝짓기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>3주 5강</strong> 두 목록에서 겹치는 것 찾기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M4 과학 이미지</h2>
+<h3>4주</h3>
 <ul>
-<li><strong>M4-L1</strong> 이미지는 측정값이다 · 95분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M4-L2a</strong> 흐림과 임계값 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M4-L2b</strong> 지역 임계값과 형태학 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M4-L3a</strong> 번호 붙이기와 워터셰드 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M4-L3b</strong> 측정표와 품질 점검 · 120분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>4주 1강</strong> 함수에 무엇을 넣고 무엇을 돌려받을까? · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>4주 2강</strong> 함수가 원본 데이터를 바꾸지 않게 하기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>4주 3강</strong> 오류 메시지는 어디부터 읽을까? · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>4주 4강</strong> 형식이 잘못된 서열 파일 고쳐 읽기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M5 CNN</h2>
+<h3>5주</h3>
 <ul>
-<li><strong>M5-L1a</strong> 합성곱 손으로 해 보기 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L1b</strong> 풀링과 학습되는 필터 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L2a</strong> 작은 CNN 학습 · 110분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L2b1</strong> 누출과 증강 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L2b2</strong> 불균형 지표 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L3a1</strong> 과제별 출력 · 55분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L3a2</strong> Tiny U-Net · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L3b</strong> 분할 학습과 Dice·IoU · 110분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M5-L3c</strong> 전이학습과 탐지·도구 지도 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>5주 1강</strong> 파일을 안전하게 읽고 저장하기 · 50분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>5주 2강</strong> 자주 쓰는 함수를 파일에 모아 다시 쓰기 · 40분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>5주 3강</strong> 평균과 값이 흩어진 정도 구하기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>5주 4강</strong> 발현량 범위가 다른 유전자끼리 비교하기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>5주 5강</strong> 숫자 표의 크기와 값의 종류 알아보기 · 45분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M6 Transformer</h2>
+<h2>2단계 · 생물학 자료를 분석하고 검증하기 (6~12주)</h2>
+<h3>6주</h3>
 <ul>
-<li><strong>M6-L1a</strong> 서열을 토큰과 번호로 · 80분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L1b</strong> 임베딩과 위치 · 90분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L2a</strong> Attention 네 걸음 · 130분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L2b</strong> mask와 검증 · 100분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L3a</strong> head 나누기 · 145분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L3b</strong> Transformer 블록 · 120분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L4a1</strong> mask와 가릴 자리 만들기 · 85분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L4a2</strong> 가린 토큰의 loss와 사전학습 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L4b</strong> 다음 토큰과 head 붙이기 · 100분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L5a1</strong> 서열 토큰과 정직한 나누기 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L5a2</strong> baseline으로 외움과 배움 가르기 · 80분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L5b</strong> Transformer와 미세조정 · 145분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M6-L5c</strong> 지름길과 해석의 한계 · 140분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>6주 1강</strong> 유전자 발현표를 불러오고 확인하기 · 40분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>6주 2강</strong> 원하는 표본과 유전자만 꺼내기 · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>6주 3강</strong> 표본 사이에 발현량 차이가 큰 유전자 10개 뽑기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>6주 4강</strong> 유전자마다 평균을 구해 한꺼번에 빼기 · 80분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>6주 5강</strong> 반복문 없이 표 전체를 한 번에 계산하기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M7 GNN</h2>
+<h3>7주</h3>
 <ul>
-<li><strong>M7-L1a</strong> 그래프를 두 표로 적기 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L1b</strong> 이웃에게 묻고 층 쌓기 · 85분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L2a</strong> 분자를 그래프로 적기 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L2b</strong> 읽어내기와 작은 분자 GNN · 100분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L3a</strong> 과제와 GCN 비율표 · 85분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L3b</strong> 세포 이웃 그래프 만들기 · 110분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M7-L3c</strong> 단순 모델 비교와 GAT · 130분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>7주 1강</strong> 값마다 가중치를 곱해 더하기 · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>7주 2강</strong> 모든 표본의 점수를 한꺼번에 구하기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>7주 3강</strong> 서로 닮은 표본 찾기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>7주 4강</strong> 측정표와 표본 정보를 하나로 합치기 · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>7주 5강</strong> 세포주별 변화를 짝지어 비교하기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M8 Diffusion</h2>
+<h3>8주</h3>
 <ul>
-<li><strong>M8-L1a1</strong> 노이즈 더하기와 일정표 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L1a2</strong> 사진 묶음에 단계를 다르게 · 60분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L1b</strong> 노이즈를 맞히는 학습 · 105분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L2a</strong> 거꾸로 걷는 생성 반복문 · 75분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L2b</strong> scheduler 바꾸기와 시간 조건 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L3a</strong> 조건을 주는 생성 · 85분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M8-L3b</strong> 생성 결과를 믿기 전에 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>8주 1강</strong> 많은 유전자를 검사할 때 잘못 찾는 비율 조절하기 · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>8주 2강</strong> 데이터와 기능을 언제 한데 묶을까? · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>8주 3강</strong> 공통 기능을 물려받고 다른 점만 더하기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>M9 종합</h2>
+<h3>9주</h3>
 <ul>
-<li><strong>M9-L0a</strong> 코드 읽기 전 준비: 합성곱과 그래프 · 80분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M9-L1</strong> 낯선 코드에 네 질문 던지기 · 115분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M9-L0b</strong> 나누기 도구 작은 예로 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M9-L2a</strong> 평가 표본과 전처리 누출 · 70분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M9-L2b1</strong> 지름길과 새 배치 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
-<li><strong>M9-L2b2</strong> 나누는 단위: 서열 가족 · 65분 — <span class="soon">노트</span> <span class="soon">실습</span> </li>
+<li><strong>9주 1강</strong> 물려받는 대신 부품을 모아 만들기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>9주 2강</strong> AI 모델에 넣는 숫자 배열 살펴보기 · 40분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>9주 3강</strong> DNA 글자를 AI가 읽을 숫자로 바꾸기 · 50분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>9주 4강</strong> 입력을 조금 바꾸면 결과는 얼마나 달라질까? · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>9주 5강</strong> 기울기를 이용해 틀린 정도 줄이기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
 </ul>
-<h2>심화 (선택, M9까지 마친 뒤)</h2>
+<h3>10주</h3>
+<ul>
+<li><strong>10주 1강</strong> 모델 속에서 숫자는 어떻게 바뀔까? · 95분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>10주 2강</strong> 모델이 얼마나 틀렸는지 재기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>10주 3강</strong> 모델을 되풀이해 학습시키기 · 95분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>11주</h3>
+<ul>
+<li><strong>11주 1강</strong> 학습한 모델의 정확도 구하기 · 45분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>11주 2강</strong> 학습을 언제 멈출까? · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>11주 3강</strong> 복잡한 모델이 정말 필요했을까? · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>11주 4강</strong> 표본을 학습용과 시험용으로 여러 번 나누기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>11주 5강</strong> 시험용 정보가 학습에 섞이지 않았을까? · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>12주</h3>
+<ul>
+<li><strong>12주 1강</strong> 모델이 엉뚱한 단서로 맞힌 것은 아닐까? · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>12주 2강</strong> 닮은 서열이 학습용과 시험용에 갈라지지 않게 나누기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h2>3단계 · 연구팀의 결정을 지원하기 (13~18주)</h2>
+<h3>13주</h3>
+<ul>
+<li><strong>13주 1강</strong> 비슷한 표본끼리 모이는지 그림으로 보기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>14주</h3>
+<p>제목이 붙은 강의가 없습니입니다. <a href="%EA%B3%B5%ED%86%B5/%EC%97%B0%EA%B5%AC%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8.html">연구 프로젝트</a>를 이어서 합니입니다.</p>
+<h3>15주</h3>
+<ul>
+<li><strong>15주 1강</strong> 여러 분류 모델의 성능을 공정하게 비교하기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>16주</h3>
+<ul>
+<li><strong>16주 1강</strong> 길이가 다른 DNA 서열을 숫자 표로 만들기 · 80분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>17주</h3>
+<ul>
+<li><strong>17주 1강</strong> 내 결과를 얼마나 믿을 수 있을까? · 90분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>17주 2강</strong> 사진과 분자를 다루는 모델의 기본 계산 · 80분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>17주 3강</strong> 처음 보는 모델 코드를 네 가지 질문으로 읽기 · 115분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>18주</h3>
+<p>새 강의가 없습니입니다. 17주 3강의 남은 부분을 마치고 <span class="soon">과제 ⑤</span>를 합니입니다.</p>
+<h2>선택 강의</h2>
+<h3>숫자 표와 기초 통계</h3>
+<ul>
+<li><strong>기초보충</strong> 표의 방향에 이름을 붙여 곱하고 더하기 · 65분 — <a href="M2_NumPy/M2_S_einsum%EB%A7%9B%EB%B3%B4%EA%B8%B0.html">읽기</a> <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M2_NumPy/M2_S_einsum%EB%A7%9B%EB%B3%B4%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습</a> </li>
+</ul>
+<h3>현미경 사진 분석</h3>
+<ul>
+<li><strong>선택 사진 1강</strong> 현미경 사진을 숫자로 보기 · 95분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 2강</strong> 밝기로 세포핵과 배경 가르기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 3강</strong> 찾아낸 세포핵 영역 다듬기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 4강</strong> 맞닿은 세포핵을 둘로 나누어 세기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 5강</strong> 세포핵의 크기를 재고 이상한 값 찾기 · 120분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>AI로 사진 분석하기</h3>
+<ul>
+<li><strong>선택 사진 6강</strong> 사진에서 무늬를 찾는 계산을 손으로 해 보기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 7강</strong> 모델은 사진의 무늬를 어떻게 배울까? · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 8강</strong> 세포 사진을 종류별로 나누는 모델 만들기 · 110분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 9강</strong> 시험 정확도 100%를 믿어도 될까? · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 10강</strong> 드문 세포도 제대로 찾는지 확인하기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 11강</strong> 무엇이 있는지와 어디에 있는지, 답은 어떻게 다를까? · 55분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 12강</strong> 픽셀마다 어느 영역인지 답하는 모델 만들기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 13강</strong> 찾은 세포 영역이 정답과 얼마나 겹치는지 재기 · 110분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 사진 14강</strong> 이미 학습된 모델은 언제 가져다 쓸까? · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>AI로 서열 분석하기</h3>
+<ul>
+<li><strong>선택 서열 1강</strong> 서열의 글자와 위치를 숫자로 나타내기 · 90분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 2강</strong> 서열의 어디를 참고할지 계산하기 · 130분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 3강</strong> 참고하면 안 되는 자리를 가리고 확인하기 · 100분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 4강</strong> 서열 안의 여러 관계를 동시에 보기 · 145분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 5강</strong> 서열 AI 모델 한 층 조립하기 · 120분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 6강</strong> 서열에서 가릴 자리와 볼 자리 정하기 · 85분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 7강</strong> 가린 글자를 맞히며 서열 모델 학습시키기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 8강</strong> 다음 글자 맞히기와 과제별 답의 모양 정하기 · 100분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 9강</strong> 서열을 공정하게 나누고 기준 점수 정하기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 10강</strong> 단순한 모델과 비교해 높은 점수의 이유 살펴보기 · 80분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 11강</strong> 미리 학습된 모델을 내 서열로 더 학습시키기 · 145분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 서열 12강</strong> 높은 점수와 모델이 주목한 자리, 어디까지 믿을까? · 140분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>분자와 세포의 관계망</h3>
+<ul>
+<li><strong>선택 관계망 1강</strong> 대상과 연결을 두 표로 나타내기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 2강</strong> 연결된 이웃의 정보 모으기 · 85분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 3강</strong> 분자를 원자와 결합의 표로 나타내기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 4강</strong> 원자 정보로 분자의 성질 예측하기 · 100분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 5강</strong> 무엇을 맞히고 이웃을 얼마나 참고할까? · 85분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 6강</strong> 가까운 세포끼리 이어 보기 · 110분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 관계망 7강</strong> 이웃을 보는 것이 정말 도움이 될까? · 130분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h3>AI로 데이터 만들기</h3>
+<ul>
+<li><strong>선택 생성 1강</strong> 값에 잡음을 단계별로 더하기 · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 2강</strong> 사진마다 다른 단계의 잡음 넣기 · 60분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 3강</strong> 섞인 잡음을 맞히도록 학습시키기 · 105분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 4강</strong> 잡음을 걷어 내며 새 사진 만들기 · 75분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 5강</strong> 사진을 만드는 단계와 방법 바꾸기 · 65분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 6강</strong> 조건을 주어 원하는 종류의 사진 만들기 · 85분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+<li><strong>선택 생성 7강</strong> AI가 만든 결과, 연구에 써도 될까? · 70분 — <span class="soon">읽기</span> <span class="soon">실습</span> </li>
+</ul>
+<h2>심화 (선택, 결과 검증 강의까지 마친 뒤)</h2>
 <ul>
 <li><span class="soon">심화 안내</span></li>
-<li><span class="soon">A1 구조 예측 문제와 시스템 한눈에</span></li>
-<li><span class="soon">A2 MSA pair 표현과 attention</span></li>
-<li><span class="soon">B1 단백질 언어 모델의 attention은 무엇을 보는가</span></li>
-<li><span class="soon">C0a 기전 모델과 데이터 모델의 약점</span></li>
-<li><span class="soon">C0b 법칙을 손실에 넣기와 결합 위치</span></li>
-<li><span class="soon">C1 장기 예측과 제약</span></li>
-<li><span class="soon">C2 NF-kB 피드백 ODE</span></li>
-<li><span class="soon">C3 RNA velocity</span></li>
-<li><span class="soon">D 읽을거리</span></li>
+<li><span class="soon">심화 1강 단백질 서열로 입체 구조를 어떻게 예측할까?</span></li>
+<li><span class="soon">심화 2강 AlphaFold2는 왜 닮은 서열과 잔기 쌍을 함께 볼까?</span></li>
+<li><span class="soon">심화 3강 단백질 모델이 주목한 자리는 생물학적으로 중요할까?</span></li>
+<li><span class="soon">심화 4강 배운 범위를 벗어나면 모델은 어떻게 틀릴까?</span></li>
+<li><span class="soon">심화 5강 알려진 자연법칙을 모델에 넣기</span></li>
+<li><span class="soon">심화 6강 예측을 되풀이하면 왜 오차가 커질까?</span></li>
+<li><span class="soon">심화 7강 세포 신호의 되먹임을 방정식으로 나타내기</span></li>
+<li><span class="soon">심화 8강 한 번 찍은 세포 데이터로 변화 방향을 알 수 있을까?</span></li>
+<li><span class="soon">심화 부록 강의로 만들지 않은 자료 안내</span></li>
 </ul><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
