@@ -1,0 +1,390 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M0-L3a. 값과 이름 — 숫자와 글자에 이름표를 붙인다</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>M0-L3a. 값과 이름 — 숫자와 글자에 이름표를 붙인다</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누른다. 받은 week01.zip을 압축을 풀지 않은 채 고른다. 내 컴퓨터에서 실습할 때도 이 ZIP을 쓴다.</p></details>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모듈·순서</td>
+<td>M0 시작하기 · 3a</td>
+</tr>
+<tr>
+<td>먼저 볼 강의</td>
+<td>M0-L2</td>
+</tr>
+<tr>
+<td>난이도·시간</td>
+<td>★ · 혼자 하면 35분 (읽기 12 · 실습 13 · 문제 10)</td>
+</tr>
+<tr>
+<td>필요한 패키지</td>
+<td>없음 (Python에 처음부터 들어 있는 것만 쓴다)</td>
+</tr>
+<tr>
+<td>실습 파일</td>
+<td><code>M0_L3a_값과_이름_실습.ipynb</code>(학습판)</td>
+</tr>
+</tbody>
+</table>
+<h2>시작 전 점검</h2>
+<p>M0-L2에서 배운 것이다. 답을 가리고 먼저 답해 본다.</p>
+<ol>
+<li>코드 셀을 실행하는 키는?</li>
+<li><code>print("1 + 1")</code>의 출력은?</li>
+<li>확인 셀의 둘째 줄이 <code>False</code>로 나오면 무엇을 해야 하나?</li>
+</ol>
+<p>답: ① <code>Shift+Enter</code> ② <code>1 + 1</code>(따옴표 안은 글자 그대로) ③ 커널을 <code>.venv</code>로 다시 고른다.
+하나라도 막히면 M0-L2를 다시 본다.</p>
+<h2>핵심 질문</h2>
+<p>숫자와 글자는 어떻게 다르고, 값에 이름을 붙이면 무엇이 편한가?</p>
+<h2>오늘 배우는 것</h2>
+<ul>
+<li>숫자와 문자열을 구별한다. 따옴표가 있으면 글자다.</li>
+<li>값에 이름을 붙이고, 그 이름으로 계산하고, 이름을 새 값으로 바꾼다.</li>
+<li><code>type</code>으로 값의 종류를 확인한다.</li>
+</ul>
+<h2>생물학 장면에서 시작하기</h2>
+<p>PCR 프라이머를 고르고 있다. 후보 서열이 수십 개다.
+프라이머는 G와 C가 차지하는 비율(GC 함량)이 40–60%쯤이어야 잘 붙는다고 배웠다.</p>
+<p>엑셀에 서열을 붙여 넣고 글자를 하나씩 센다. 8글자짜리는 금방 센다. 20글자짜리 수십 개는 눈이 아프다.
+세다가 한 글자를 빼먹어도 알아챌 방법이 없다.</p>
+<p>이 장면을 두 강의로 나눠 푼다. 오늘(M0-L3a)은 그 준비다. 서열과 숫자를 Python에 <strong>적고</strong>, 거기에 <strong>이름표를 붙이고</strong>, 계산기처럼 쓴다.
+글자를 세는 일(길이, 번호, G와 C의 수)은 다음 강의(M0-L3b)에서 한다.</p>
+<h2>쉬운 설명</h2>
+<h3>1. 값 두 종류: 숫자와 문자열</h3>
+<p>Python은 계산기처럼 쓸 수 있다. 12와 8로 네 가지 계산을 해 본다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">12</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">12</span> <span class="o">-</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">12</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">12</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>20
+4
+96
+1.5
+</code></pre></div>
+
+<ul>
+<li><code>+</code>는 더하기, <code>-</code>는 빼기다.</li>
+<li><code>*</code>는 곱하기다. × 대신 별표를 쓴다.</li>
+<li><code>/</code>는 나누기다. ÷ 대신 빗금을 쓴다.</li>
+</ul>
+<p>이 장면의 서열 <code>ATGCGTTA</code>는 8글자다. 그중 G가 2개, C가 1개다. GC 함량을 손으로 계산하면 (2 + 1) ÷ 8이다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">((</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>0.375
+2.125
+</code></pre></div>
+
+<ul>
+<li><code>print((2 + 1) / 8)</code>: 괄호 안을 먼저 계산한다. 3 ÷ 8 = 0.375다. GC 함량은 0.375, 곧 37.5%다.</li>
+<li><code>print(2 + 1 / 8)</code>: 괄호가 없으면 수학처럼 나누기를 먼저 한다. 1 ÷ 8 = 0.125에 2를 더해 2.125가 된다. 틀린 답이다.</li>
+</ul>
+<p>숫자 말고 글자도 값이다. 따옴표로 감싼 글자의 줄을 <strong>문자열</strong>(string, Python 이름은 <code>str</code>)이라고 한다. DNA 서열은 문자열로 적는다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"ATGCGTTA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3"</span> <span class="o">+</span> <span class="s2">"4"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ATGCGTTA
+34
+7
+</code></pre></div>
+
+<ul>
+<li><code>"ATGCGTTA"</code>: 글자 8개로 된 문자열이다.</li>
+<li><code>"3" + "4"</code>: 따옴표가 있으므로 둘 다 글자다. 문자열끼리 <code>+</code>를 하면 계산하지 않고 <strong>이어 붙인다</strong>. 그래서 <code>34</code>다.</li>
+<li><code>3 + 4</code>: 따옴표가 없으므로 숫자다. 더해서 <code>7</code>이다.</li>
+</ul>
+<h3>2. 값에 이름 붙이기</h3>
+<p>긴 서열을 쓸 때마다 다시 적으면 힘들고 틀리기 쉽다. 튜브에 라벨을 붙이듯 값에 <strong>이름</strong>을 붙여 둔다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ATGCGTTA
+</code></pre></div>
+
+<ul>
+<li><code>seq = "ATGCGTTA"</code>: 오른쪽 값에 왼쪽 이름 <code>seq</code>를 붙인다. <code>=</code>는 "같다"가 아니다. "이름을 붙인다"는 뜻이다. 이 줄은 화면에 아무것도 보여 주지 않는다.</li>
+<li><code>print(seq)</code>: <code>seq</code>에 따옴표가 없다. 그래서 글자 <code>seq</code>가 아니라, 그 이름이 붙은 값을 보여 준다.</li>
+</ul>
+<p>이렇게 값에 붙인 이름을 <strong>변수</strong>(variable)라고 부른다. 이름은 내가 짓는다. 규칙은 세 가지다.</p>
+<ul>
+<li>영어 글자, 숫자, 밑줄(<code>_</code>)을 쓴다. 빈칸은 쓸 수 없다.</li>
+<li>숫자로 시작할 수 없다.</li>
+<li>대문자와 소문자를 다른 글자로 본다. <code>seq</code>와 <code>Seq</code>는 다른 이름이다.</li>
+</ul>
+<p>숫자에도 이름을 붙인다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">n_reads</span> <span class="o">=</span> <span class="mi">1520</span>      <span class="c1"># 시퀀서가 읽은 조각 수</span>
+<span class="n">gc_cutoff</span> <span class="o">=</span> <span class="mf">0.5</span>     <span class="c1"># GC 함량 기준</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>1520
+3040
+1520
+</code></pre></div>
+
+<ul>
+<li><code>#</code> 뒤에 쓴 글은 <strong>주석</strong>(comment)이다. 사람이 읽는 메모다. Python은 <code>#</code>부터 줄 끝까지를 건너뛴다.</li>
+<li><code>print(n_reads * 2)</code>: 이름을 쓰면 그 자리에 값이 들어간다. 1520 × 2를 계산해서 보여 준다.</li>
+<li>마지막 <code>print(n_reads)</code>: 여전히 1520이다. 계산에 썼다고 값이 바뀌지는 않는다.</li>
+</ul>
+<p>같은 이름에 <code>=</code>를 다시 쓰면 이름표가 새 값으로 옮겨 간다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">n_reads</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>2000
+</code></pre></div>
+
+<ul>
+<li>이제 <code>n_reads</code>는 2000을 가리킨다. 예전 값 1520은 이 이름으로 더 부를 수 없다.</li>
+</ul>
+<p>값에는 종류가 있다. 이 종류를 <strong>자료형</strong>(type)이라고 한다. <code>type( )</code>으로 확인한다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n_reads</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">gc_cutoff</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+</code></pre></div>
+
+<ul>
+<li>결과에서 따옴표 안의 낱말만 읽으면 된다.</li>
+<li><code>str</code>: 문자열이다.</li>
+<li><code>int</code>: 정수다. 소수점이 없는 수다.</li>
+<li><code>float</code>: 실수다. 소수점이 있는 수다.</li>
+</ul>
+<h2>그림·표로 보기</h2>
+<table>
+<thead>
+<tr>
+<th>하고 싶은 것</th>
+<th>쓰는 것</th>
+<th>예</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계산하기</td>
+<td><code>+ - * /</code></td>
+<td><code>12 / 8</code></td>
+<td><code>1.5</code></td>
+</tr>
+<tr>
+<td>먼저 계산할 것 묶기</td>
+<td><code>( )</code></td>
+<td><code>(2 + 1) / 8</code></td>
+<td><code>0.375</code></td>
+</tr>
+<tr>
+<td>글자(문자열) 적기</td>
+<td><code>" "</code></td>
+<td><code>"ATGCGTTA"</code></td>
+<td><code>ATGCGTTA</code></td>
+</tr>
+<tr>
+<td>값에 이름 붙이기</td>
+<td><code>=</code></td>
+<td><code>seq = "ATGCGTTA"</code></td>
+<td>(출력 없음)</td>
+</tr>
+<tr>
+<td>메모 남기기</td>
+<td><code>#</code></td>
+<td><code>n = 5  # 시료 수</code></td>
+<td>(Python은 건너뜀)</td>
+</tr>
+<tr>
+<td>값의 종류 보기</td>
+<td><code>type( )</code></td>
+<td><code>type(seq)</code></td>
+<td><code>&lt;class 'str'&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h2>네 질문으로 정리</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state</td>
+<td>이름이 가리키는 값이다. <code>n_reads = 2000</code>처럼 <code>=</code>를 다시 쓰면 바뀐다. 계산에 쓴다고 바뀌지는 않는다</td>
+</tr>
+<tr>
+<td>shape</td>
+<td>해당 없음. 아직 배열은 없다. 문자열은 글자가 이어진 줄이다</td>
+</tr>
+<tr>
+<td>component 입출력</td>
+<td><code>+ - * /</code>: 숫자 둘 → 숫자 하나(문자열끼리의 <code>+</code>는 이어 붙이기). <code>type</code>: 값 → 그 값의 종류</td>
+</tr>
+<tr>
+<td>내 문제에 맞게 바꿀 곳</td>
+<td><code>=</code> 오른쪽의 값(서열, 숫자), 이름</td>
+</tr>
+</tbody>
+</table>
+<h2>따라 하기</h2>
+<p><code>M0_L3a_값과_이름_실습.ipynb</code> (코드 셀 15개, 약 13분)</p>
+<ol>
+<li>노트북을 열고 커널이 <code>.venv</code>인지 확인한다.</li>
+<li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교한다. 특히 1절의 <code>(2 + 1) / 8</code>과 <code>2 + 1 / 8</code>은 손으로 먼저 계산해 본다.</li>
+<li>하나 바꿔 보기: 2절의 <code>n_reads = 1520</code>을 다른 숫자로 바꾸고 <strong>맨 위부터 다시 실행</strong>한다. 이름을 쓴 모든 곳이 따라 바뀌는지 본다.</li>
+<li>연습문제를 푼다. 제출 후 별도로 받은 정답판과 비교한다.</li>
+</ol>
+<h2>막히면</h2>
+<p>아래 순서대로 한다.</p>
+<ol>
+<li><strong>커널을 다시 시작하고 맨 위 셀부터 모두 실행한다.</strong> 이 강의의 셀은 앞 셀에서 붙인 이름(<code>seq</code>, <code>n_reads</code>)을 뒤에서 쓴다. 중간 셀만 실행하면 <code>NameError</code>가 난다. 모두 실행은 <strong>일부러 오류를 내는 셀</strong>에서 멈출 수 있다. 그 오류는 정상이다. 바로 아래 셀을 누르고 "아래 셀 모두 실행"으로 이어 간다.</li>
+<li><strong>오류의 마지막 줄을 읽는다.</strong> <code>오류 이름: 설명</code> 꼴이다.</li>
+<li><strong>아래 "자주 하는 실수" 표에서 같은 오류 이름을 찾는다.</strong></li>
+<li><strong>그래도 안 되면 M0-L2로 돌아간다.</strong> 셀 실행과 커널 고르기를 다시 확인한다.</li>
+</ol>
+<h2>자주 하는 실수</h2>
+<table>
+<thead>
+<tr>
+<th>증상(오류의 마지막 줄 또는 이상한 출력)</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameError: name 'sequence' is not defined</code></td>
+<td>붙인 적 없는 이름을 썼다. 철자가 다르거나, 이름을 붙이는 셀을 실행하지 않았다</td>
+<td>이름의 철자를 확인한다. 맨 위 셀부터 다시 실행한다</td>
+</tr>
+<tr>
+<td><code>NameError: name 'Seq' is not defined</code></td>
+<td>대문자와 소문자가 다르다</td>
+<td><code>seq</code>처럼 붙일 때와 똑같이 쓴다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: invalid decimal literal</code></td>
+<td>이름을 숫자로 시작했다. 예: <code>1seq = "ATGC"</code></td>
+<td><code>seq1</code>처럼 글자로 시작한다</td>
+</tr>
+<tr>
+<td><code>TypeError: can only concatenate str (not "int") to str</code></td>
+<td>문자열에 숫자를 <code>+</code>로 붙이려 했다. 예: <code>"3" + 4</code></td>
+<td>둘 다 숫자로(<code>3 + 4</code>) 또는 둘 다 문자열로(<code>"3" + "4"</code>) 쓴다</td>
+</tr>
+<tr>
+<td><code>n_reads * 2</code>를 썼는데 <code>n_reads</code>는 그대로다</td>
+<td>계산만 하고 이름은 다시 붙이지 않았다</td>
+<td><code>n_reads = n_reads * 2</code>처럼 이름에 다시 붙인다</td>
+</tr>
+<tr>
+<td>2 + 1 / 8이 0.375가 아니라 2.125다</td>
+<td>나누기를 먼저 한다</td>
+<td><code>(2 + 1) / 8</code>처럼 괄호로 묶는다</td>
+</tr>
+</tbody>
+</table>
+<p><code>NameError</code>는 "그 이름은 정해진 적이 없다"는 뜻이다. <code>TypeError</code>는 "값의 종류가 맞지 않는다"는 뜻이다.</p>
+<h2>연습문제</h2>
+<p>먼저 워밍업이다. 모두 "한 줄만 바꾸기"다. 노트북의 연습문제 칸에 시작 코드가 들어 있다.</p>
+<ul>
+<li><strong>워밍업 1.</strong> 첫 줄의 <code>1520</code>을 <code>3000</code>으로 바꿔 실행한다. 출력이 어떻게 바뀌는가?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">n_reads</span> <span class="o">=</span> <span class="mi">1520</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>워밍업 2.</strong> 계산이 <code>0.375</code>가 나오도록 <code>2 + 1</code>에 괄호를 쳐서 실행한다.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>워밍업 3.</strong> 첫 줄의 서열을 <code>"GGATCC"</code>로 바꿔 실행한다.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>워밍업 4 (일부러 오류 내기).</strong> 마지막 줄의 <code>seq</code>를 <code>Seq</code>로 바꿔 실행한다. 오류의 마지막 줄을 읽는다. 그다음 다시 고친다.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+</code></pre></div>
+
+<p>이제 본 문제다.</p>
+<ol>
+<li>(예측형) 실행 전에 두 줄의 출력을 적는다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 1</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="s2">"5"</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="mf">2.5</span><span class="p">))</span>
+</code></pre></div>
+
+<ol start="2">
+<li>(예측형) 실행 전에 네 줄의 출력을 적는다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2"</span> <span class="o">+</span> <span class="s2">"3"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="3">
+<li>(고치기형) 시퀀서가 읽은 조각 수를 두 배로 늘려 <code>3040</code>을 보이게 하고 싶다. 오류는 나지 않는데 <code>1520</code>이 나온다. <code>3040</code>이 나오도록 고친다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 3</span>
+<span class="n">n_reads</span> <span class="o">=</span> <span class="mi">1520</span>
+<span class="n">n_reads</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="4">
+<li>(내 데이터에 적용) 내 실험에서 숫자 하나(시료 수, 농도, 배양 시간 등)와 글자 하나(시료 이름, 프라이머 이름 등)를 골라 각각 이름을 붙인다. 그 뒤 ① 두 이름을 <code>print</code>로 찍고 ② 숫자에 2를 곱한 값을 찍고 ③ <code>type</code>으로 두 이름의 종류를 찍는다.
+   내 데이터가 없으면 <code>공통/data/samples.csv</code>의 둘째 줄 <code>S01,control,0,B1,25190</code>에서 시료 이름 <code>S01</code>과 읽은 조각 수 <code>25190</code>을 쓴다.</li>
+</ol>
+<h2>한 장 요약</h2>
+<ul>
+<li>따옴표가 있으면 문자열, 없으면 숫자다. 문자열끼리 <code>+</code>는 이어 붙인다.</li>
+<li><code>=</code>는 값에 이름을 붙인다. 이름은 영어 글자·숫자·밑줄로 짓고, 숫자로 시작할 수 없고, 대문자와 소문자는 다르다.</li>
+<li>같은 이름에 <code>=</code>를 다시 쓰면 새 값으로 옮겨 간다. 계산만 하면 이름의 값은 바뀌지 않는다.</li>
+<li><code>type( )</code>은 값의 종류(<code>str</code>, <code>int</code>, <code>float</code>)를 알려 준다.</li>
+<li>다음 강의(M0-L3b): 서열 문자열의 길이를 재고, 번호로 꺼내고, G와 C를 세어 GC 함량을 계산한다.</li>
+</ul>
+<h2>공개 참고자료</h2>
+<ul>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴본다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾는다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/introduction.html">Python 자습서 · 숫자, 문자열, 리스트</a></li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>원 강의: 윤형기 대표님, K-BioX Python Upgrade for AI (2026). W01_입문_Python 소개.pdf 1장(1.1 동적 타이핑, 1.2 강한 타입 규칙), 참고_Python Language 요약 - v1 (1).pdf 2장(데이터 타입과 변수)·3장(시퀀스). 다루는 개념의 범위만 따랐다. 설명 순서와 예시는 모두 새로 썼다. 원문 인용은 없다.</li>
+<li>새로 만든 부분: 프라이머 장면, DNA 문자열 예제 전부, GC 함량 손계산, 표, 연습문제와 해설, 실습 노트북 2개(학습판·정답판). 그림은 이 갈래에 없다. 번호 그림은 M0-L3b에 있다.</li>
+<li>데이터: 본문은 파일 데이터를 쓰지 않는다. 연습문제 4의 모범 답은 <code>공통/data/samples.csv</code>의 둘째 줄을 쓴다(<code>make_data.py</code>로 만든 합성 데이터, 실제 측정값 아님).</li>
+<li>프라이머 GC 함량 40–60%는 널리 쓰이는 경험 기준을 예로 든 것이다. 원 강의에는 없는 내용이다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><div class="pn"><span><a href="M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">← 이전: M0-L2. 환경 만들기와 첫 셀</a></span><span><a href="M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">다음: M0-L3b. 문자열 다루기 →</a></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

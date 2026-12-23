@@ -1,0 +1,438 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M0-L3b. 문자열 다루기 — 서열의 길이를 재고 GC 함량을 계산한다</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>M0-L3b. 문자열 다루기 — 서열의 길이를 재고 GC 함량을 계산한다</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누른다. 받은 week01.zip을 압축을 풀지 않은 채 고른다. 내 컴퓨터에서 실습할 때도 이 ZIP을 쓴다.</p></details>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모듈·순서</td>
+<td>M0 시작하기 · 3b</td>
+</tr>
+<tr>
+<td>먼저 볼 강의</td>
+<td>M0-L3a</td>
+</tr>
+<tr>
+<td>난이도·시간</td>
+<td>★ · 혼자 하면 45분 (읽기 15 · 실습 15 · 문제 15)</td>
+</tr>
+<tr>
+<td>필요한 패키지</td>
+<td>없음 (Python에 처음부터 들어 있는 것만 쓴다)</td>
+</tr>
+<tr>
+<td>실습 파일</td>
+<td><code>M0_L3b_문자열_다루기_실습.ipynb</code>(학습판)</td>
+</tr>
+</tbody>
+</table>
+<h2>시작 전 점검</h2>
+<p>M0-L3a에서 배운 것이다. 답을 가리고 먼저 답해 본다.</p>
+<ol>
+<li><code>n = 5</code>를 실행한 뒤 <code>n = 7</code>을 실행하고 <code>print(n)</code>을 하면 무엇이 나오나?</li>
+<li><code>print("3" + "4")</code>의 출력은?</li>
+<li><code>type("ATG")</code>는 무엇을 알려 주나?</li>
+</ol>
+<p>답: ① <code>7</code>(같은 이름에 <code>=</code>를 다시 쓰면 새 값으로 옮겨 간다) ② <code>34</code>(문자열끼리 <code>+</code>는 이어 붙인다) ③ 값의 종류다. 결과는 <code>&lt;class 'str'&gt;</code>(문자열).
+하나라도 막히면 M0-L3a를 다시 본다.</p>
+<h2>핵심 질문</h2>
+<p>DNA 서열 하나의 길이와 GC 함량을 Python으로 어떻게 재는가?</p>
+<h2>오늘 배우는 것</h2>
+<ul>
+<li>문자열에서 글자 수를 세고, 번호로 글자를 꺼내고, 일부를 잘라 낸다.</li>
+<li><code>count</code>로 글자를 세어 서열의 GC 함량을 계산한다.</li>
+<li>f-string으로 결과를 한 문장으로 보여 준다.</li>
+</ul>
+<h2>생물학 장면에서 시작하기</h2>
+<p>PCR 프라이머를 고르고 있다. 후보 서열이 수십 개다.
+프라이머는 G와 C가 차지하는 비율(GC 함량)이 40–60%쯤이어야 잘 붙는다고 배웠다.</p>
+<p>엑셀에 서열을 붙여 넣고 글자를 하나씩 센다. 8글자짜리는 금방 센다. 20글자짜리 수십 개는 눈이 아프다.
+세다가 한 글자를 빼먹어도 알아챌 방법이 없다.</p>
+<p>오늘은 서열 <strong>하나</strong>를 Python에 적는다. 그리고 "몇 글자인가", "세 번째 글자는 무엇인가", "G와 C는 몇 개인가"를 Python에게 묻는다.
+수십 개를 한꺼번에 하는 것은 다음 강의부터다.</p>
+<h2>쉬운 설명</h2>
+<h3>0. 준비: 서열에 이름 붙이기</h3>
+<p>M0-L3a에서 배운 대로 서열에 이름을 붙인다. 이 강의는 <code>seq</code>를 끝까지 쓴다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ATGCGTTA
+</code></pre></div>
+
+<ul>
+<li>이 서열은 8글자다. 그중 G가 2개, C가 1개다. 오늘은 이것을 Python이 세게 한다.</li>
+<li>노트북을 중간에서 시작하면 <code>seq</code>가 없어서 <code>NameError</code>가 난다. 맨 위 셀부터 실행한다.</li>
+</ul>
+<h3>1. 길이, 번호, 자르기</h3>
+<p>문자열이 몇 글자인지는 <code>len( )</code>으로 잰다. len은 length(길이)의 줄임이다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>8
+</code></pre></div>
+
+<ul>
+<li><code>len(seq)</code>: <code>seq</code>에 붙은 문자열 <code>"ATGCGTTA"</code>의 글자 수를 알려 준다.</li>
+</ul>
+<p>글자마다 자리 번호가 있다. 이 번호를 <strong>인덱스</strong>(index)라고 한다. 대괄호 <code>[ ]</code> 안에 번호를 넣으면 그 자리의 글자를 꺼낸다.
+조심할 것이 하나 있다. 번호는 1이 아니라 <strong>0부터</strong> 센다.</p>
+<div class="codehilite"><pre><span></span><code>글자   A  T  G  C  G  T  T  A
+번호   0  1  2  3  4  5  6  7
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>A
+T
+A
+A
+</code></pre></div>
+
+<ul>
+<li><code>seq[0]</code>: 0번, 곧 첫 글자다.</li>
+<li><code>seq[7]</code>: 8글자이므로 마지막 번호는 8이 아니라 7이다.</li>
+<li><code>seq[-1]</code>: <code>-1</code>은 "뒤에서 첫 번째"다. 길이를 몰라도 마지막 글자를 꺼낼 수 있다.</li>
+</ul>
+<p>여러 글자를 한 번에 꺼낼 때는 <code>seq[시작:끝]</code>이라고 쓴다. 이것을 <strong>자르기</strong>(slicing)라고 한다. 예를 들어 2번, 3번, 4번 세 글자를 꺼내려면 <code>seq[2:5]</code>다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:])</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>GCG
+ATG
+ATG
+TTA
+</code></pre></div>
+
+<ul>
+<li><code>seq[2:5]</code>: 2번부터 5번 <strong>바로 앞까지</strong>다. 시작 번호는 들어가고, 끝 번호는 들어가지 않는다. 꺼낸 글자 수는 5 − 2 = 3개다.</li>
+<li><code>seq[0:3]</code>: 0번부터 2번까지. 첫 세 글자 <code>ATG</code>(시작 코돈)다.</li>
+<li><code>seq[:3]</code>: 시작을 비우면 맨 앞부터다. 위와 같다.</li>
+<li><code>seq[-3:]</code>: 뒤에서 세 번째부터, 끝을 비웠으므로 맨 뒤까지다.</li>
+</ul>
+<h3>2. 문자열이 가진 기능: 메서드</h3>
+<p>문자열은 스스로 할 줄 아는 일이 있다. 값 뒤에 점(<code>.</code>)을 찍고 부른다. 이런 기능을 <strong>메서드</strong>(method)라고 한다.
+첫 번째는 "이 글자가 몇 번 나오는가"를 세는 <code>count</code>다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"N"</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>2
+1
+0
+</code></pre></div>
+
+<ul>
+<li><code>seq.count("G")</code>: <code>seq</code> 안에 <code>"G"</code>가 몇 번 나오는지 센다.</li>
+<li><code>seq.count("N")</code>: 없는 글자를 세면 오류가 아니라 0이 나온다.</li>
+</ul>
+<p>이제 M0-L3a에서 손으로 넣은 <code>(2 + 1) / 8</code>을 Python이 스스로 세게 바꾼다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">gc</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gc</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>0.375
+</code></pre></div>
+
+<ul>
+<li><code>seq.count("G") + seq.count("C")</code>: G의 수 더하기 C의 수. 손계산의 <code>2 + 1</code>이다.</li>
+<li><code>/ len(seq)</code>: 전체 글자 수로 나눈다. 손계산의 <code>/ 8</code>이다.</li>
+<li><code>gc = …</code>: 계산 결과에 <code>gc</code>라는 이름을 붙인다.</li>
+</ul>
+<p>서열이 바뀌어도 이 줄은 그대로 쓸 수 있다. 숫자를 손으로 세지 않기 때문이다.</p>
+<p>두 번째 메서드는 <code>upper</code>다. 서열이 소문자로 적힌 파일도 있다. Python에게 <code>"G"</code>와 <code>"g"</code>는 <strong>다른 글자</strong>다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">low</span> <span class="o">=</span> <span class="s2">"atgcgtta"</span>
+<span class="n">up</span> <span class="o">=</span> <span class="n">low</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">up</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">low</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">low</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">),</span> <span class="n">up</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ATGCGTTA
+atgcgtta
+0 2
+</code></pre></div>
+
+<ul>
+<li><code>low.upper()</code>: 모든 글자를 대문자로 바꾼 <strong>새 문자열</strong>을 만들어 준다. 여기에 <code>up</code>이라는 이름을 붙였다.</li>
+<li><code>print(low)</code>: 원래 문자열은 그대로 소문자다. <code>upper</code>는 원본을 고치지 않는다.</li>
+<li>마지막 줄: 소문자 서열에서 대문자 <code>"G"</code>를 세면 0이다. 대문자로 바꾼 쪽에서 세어야 2가 나온다.</li>
+</ul>
+<h3>3. 글자 사이에 값 끼워 넣기: f-string</h3>
+<p>결과를 "GC 함량: 0.375"처럼 문장으로 보여 주고 싶다. 따옴표 바로 앞에 <code>f</code>를 붙이면, 문자열 안의 <code>{ }</code> 자리에 값이 들어간다. 이것을 <strong>f-string</strong>이라고 한다.
+뒤 강의의 코드에 아주 자주 나온다. 여기서 확실히 익혀 둔다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"GC 함량:"</span><span class="p">,</span> <span class="n">gc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GC 함량: </span><span class="si">{</span><span class="n">gc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq</span><span class="si">}</span><span class="s2">의 길이는 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span><span class="si">}</span><span class="s2">이고 GC 함량은 </span><span class="si">{</span><span class="n">gc</span><span class="si">}</span><span class="s2">이다"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>GC 함량: 0.375
+GC 함량: 0.375
+ATGCGTTA의 길이는 8이고 GC 함량은 0.375이다
+</code></pre></div>
+
+<ul>
+<li>첫째 줄: M0-L2에서 쓴 쉼표 방식이다.</li>
+<li>둘째 줄: f-string이다. <code>{gc}</code> 자리에 <code>gc</code>의 값이 들어갔다. 결과는 첫째 줄과 같다.</li>
+<li>셋째 줄: <code>{ }</code>를 여러 번 쓸 수 있다. 이름뿐 아니라 <code>len(seq)</code> 같은 계산도 넣을 수 있다. 쉼표 방식과 달리 글자와 값 사이에 빈칸이 끼지 않는다.</li>
+</ul>
+<p>소수점 아래가 길면 읽기 어렵다. 2 ÷ 3은 0.666…으로 끝없이 이어진다. <code>{ }</code> 안에서 이름 뒤에 <code>:.2f</code>를 붙이면 소수점 아래 두 자리까지만 보여 준다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">gc2</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">gc2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GC 함량: </span><span class="si">{</span><span class="n">gc2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GC 함량: </span><span class="si">{</span><span class="n">gc2</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gc2</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>0.6666666666666666
+GC 함량: 0.67
+GC 함량: 0.7
+0.6666666666666666
+</code></pre></div>
+
+<ul>
+<li><code>{gc2:.2f}</code>: 쌍점(<code>:</code>) 뒤는 "보여 주는 모양"이다. <code>.2f</code>는 소수점 아래 두 자리다. 반올림해서 보여 준다.</li>
+<li><code>{gc2:.1f}</code>: 한 자리다.</li>
+<li>마지막 <code>print(gc2)</code>: 값은 그대로다. <code>:.2f</code>는 보이는 모양만 바꾼다.</li>
+</ul>
+<p>백분율로 보여 주려면 <code>{ }</code> 안에서 100을 곱한다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GC 함량: </span><span class="si">{</span><span class="n">gc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>GC 함량: 37.5%
+</code></pre></div>
+
+<ul>
+<li><code>{gc * 100:.1f}</code>: 0.375 × 100 = 37.5를 소수점 아래 한 자리로 보여 준다.</li>
+<li><code>%</code>는 <code>{ }</code> 밖에 있으므로 글자 그대로 찍힌다.</li>
+</ul>
+<p>f-string과 그 밖에 자주 보는 표기는 <code>../공통/자주_보는_표기.md</code>에 한 표로 모여 있다. 코드에서 낯선 기호를 만나면 그 표를 본다.</p>
+<h2>그림·표로 보기</h2>
+<p><img alt="DNA 문자열의 번호와 자르기" src="../공통/figures/m0_l2_dna_index.png" /></p>
+<p>앞에서 센 번호는 0부터, 뒤에서 센 번호는 −1부터다. <code>seq[2:5]</code>는 2·3·4번 세 글자다.</p>
+<table>
+<thead>
+<tr>
+<th>하고 싶은 것</th>
+<th>쓰는 것</th>
+<th>예 (<code>seq = "ATGCGTTA"</code>)</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>값에 이름 붙이기</td>
+<td><code>=</code></td>
+<td><code>seq = "ATGCGTTA"</code></td>
+<td>(출력 없음)</td>
+</tr>
+<tr>
+<td>값의 종류 보기</td>
+<td><code>type( )</code></td>
+<td><code>type(seq)</code></td>
+<td><code>&lt;class 'str'&gt;</code></td>
+</tr>
+<tr>
+<td>글자 수</td>
+<td><code>len( )</code></td>
+<td><code>len(seq)</code></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td>글자 하나 꺼내기</td>
+<td><code>[번호]</code></td>
+<td><code>seq[0]</code>, <code>seq[-1]</code></td>
+<td><code>A</code>, <code>A</code></td>
+</tr>
+<tr>
+<td>잘라 내기</td>
+<td><code>[시작:끝]</code></td>
+<td><code>seq[2:5]</code></td>
+<td><code>GCG</code></td>
+</tr>
+<tr>
+<td>글자 세기</td>
+<td><code>.count( )</code></td>
+<td><code>seq.count("G")</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>대문자로</td>
+<td><code>.upper( )</code></td>
+<td><code>"atg".upper()</code></td>
+<td><code>ATG</code></td>
+</tr>
+<tr>
+<td>문장에 값 넣기</td>
+<td><code>f"…{ }…"</code></td>
+<td><code>f"GC {gc:.2f}"</code></td>
+<td><code>GC 0.38</code></td>
+</tr>
+</tbody>
+</table>
+<h2>네 질문으로 정리</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state</td>
+<td>이름이 가리키는 값이다. 문자열 자체는 바뀌지 않는다(<code>upper</code>는 새 문자열을 만든다)</td>
+</tr>
+<tr>
+<td>shape</td>
+<td>아직 배열은 없다. 대신 길이가 있다. <code>seq</code>는 8글자이고 <code>len(seq)</code>로 잰다</td>
+</tr>
+<tr>
+<td>component 입출력</td>
+<td><code>len</code>: 문자열 → 정수. <code>.count("G")</code>: 문자열과 글자 하나 → 정수. <code>.upper()</code>: 문자열 → 새 문자열. GC 계산 줄: 문자열 → 0과 1 사이의 실수</td>
+</tr>
+<tr>
+<td>내 문제에 맞게 바꿀 곳</td>
+<td><code>seq</code>에 붙이는 서열, 세는 글자(<code>"G"</code>, <code>"C"</code>), 보여 줄 소수 자릿수(<code>:.2f</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>따라 하기</h2>
+<p><code>M0_L3b_문자열_다루기_실습.ipynb</code> (코드 셀 18개, 약 15분)</p>
+<ol>
+<li>노트북을 열고 커널이 <code>.venv</code>인지 확인한다.</li>
+<li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교한다. 특히 1절(번호와 자르기)은 번호표를 보면서 먼저 맞혀 본다.</li>
+<li>하나 바꿔 보기: 0절의 <code>seq = "ATGCGTTA"</code>를 내가 아는 서열로 바꾸고, <strong>맨 위부터 다시 실행</strong>한다. 2절의 GC 함량이 따라 바뀌는지 본다.</li>
+<li>연습문제를 푼다. 제출 후 별도로 받은 정답판과 비교한다.</li>
+</ol>
+<h2>막히면</h2>
+<p>아래 순서대로 한다.</p>
+<ol>
+<li><strong>커널을 다시 시작하고 맨 위 셀부터 모두 실행한다.</strong> 이 강의의 셀은 앞 셀에서 붙인 이름(<code>seq</code>, <code>gc</code>)을 뒤에서 쓴다. 중간 셀만 실행하면 <code>NameError</code>가 난다.</li>
+<li><strong>오류의 마지막 줄을 읽는다.</strong> <code>오류 이름: 설명</code> 꼴이다.</li>
+<li><strong>아래 "자주 하는 실수" 표에서 같은 오류 이름을 찾는다.</strong></li>
+<li><strong>그래도 안 되면 M0-L3a로 돌아간다.</strong> 이름 붙이기와 자료형을 다시 확인한다.</li>
+</ol>
+<h2>자주 하는 실수</h2>
+<table>
+<thead>
+<tr>
+<th>증상(오류의 마지막 줄 또는 이상한 출력)</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IndexError: string index out of range</code></td>
+<td>없는 번호를 꺼냈다. 8글자인데 <code>seq[8]</code>을 썼다</td>
+<td>마지막 번호는 길이 − 1이다. 마지막 글자는 <code>seq[-1]</code></td>
+</tr>
+<tr>
+<td><code>TypeError: can only concatenate str (not "int") to str</code></td>
+<td>문자열에 숫자를 <code>+</code>로 붙이려 했다. 예: <code>"길이: " + len(seq)</code></td>
+<td>f-string으로 쓴다. <code>f"길이: {len(seq)}"</code></td>
+</tr>
+<tr>
+<td><code>{gc}</code>가 값 대신 글자 그대로 찍힌다</td>
+<td>따옴표 앞에 <code>f</code>를 빼먹었다</td>
+<td><code>f"GC 함량: {gc}"</code>처럼 <code>f</code>를 붙인다</td>
+</tr>
+<tr>
+<td><code>seq[1:3]</code>이 세 글자일 줄 알았는데 두 글자다</td>
+<td>끝 번호는 들어가지 않는다</td>
+<td>꺼낼 글자 수 = 끝 − 시작</td>
+</tr>
+<tr>
+<td>소문자 서열에서 GC 함량이 0으로 나온다</td>
+<td><code>"G"</code>와 <code>"g"</code>는 다른 글자다</td>
+<td><code>.upper()</code>로 대문자로 바꾼 뒤 센다(연습문제 3)</td>
+</tr>
+</tbody>
+</table>
+<p><code>TypeError</code>는 "값의 종류가 맞지 않는다"는 뜻이다. <code>IndexError</code>는 "그 번호는 없다"는 뜻이다. 이름 철자 오류(<code>NameError</code>)는 M0-L3a의 표에 있다.</p>
+<h2>연습문제</h2>
+<p>먼저 워밍업이다. 모두 "한 줄만 바꾸기"다. 노트북의 연습문제 칸에 시작 코드가 들어 있다.</p>
+<ul>
+<li><strong>워밍업 1.</strong> 아래 코드의 첫 줄 서열을 <code>"GGGCCCAT"</code>로 바꿔 실행한다. GC 함량이 얼마로 바뀌는가?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
+<span class="n">gc</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gc</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>워밍업 2.</strong> <code>print(seq[2:5])</code>의 숫자를 바꿔 처음 세 글자 <code>ATG</code>가 나오게 한다.</li>
+<li><strong>워밍업 3.</strong> <code>print(seq.count("G"))</code>의 <code>"G"</code>를 <code>"T"</code>로 바꿔 T의 개수를 센다.</li>
+<li><strong>워밍업 4.</strong> <code>print(f"GC 함량: {gc2:.2f}")</code>의 <code>:.2f</code>를 <code>:.3f</code>로 바꿔 실행한다.</li>
+</ul>
+<p>이제 본 문제다.</p>
+<ol>
+<li>(예측형) 실행 전에 세 줄의 출력을 적는다. <code>N</code>은 시퀀서가 읽지 못한 자리를 뜻한다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 1</span>
+<span class="n">s</span> <span class="o">=</span> <span class="s2">"ATGCNNAT"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])</span>
+</code></pre></div>
+
+<ol start="2">
+<li>(예측형) 실행 전에 네 줄의 출력을 적는다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 2</span>
+<span class="n">primer</span> <span class="o">=</span> <span class="s2">"ggatcc"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">primer</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">primer</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">primer</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">primer</span><span class="p">)))</span>
+</code></pre></div>
+
+<ol start="3">
+<li>(고치기형) 소문자로 받은 서열이다. G와 C가 3개 있는데도 <code>GC 함량: 0.00</code>이 나온다. 오류는 나지 않는다. <code>GC 함량: 0.38</code>이 나오도록 고친다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 3</span>
+<span class="n">seq</span> <span class="o">=</span> <span class="s2">"atgcgtta"</span>
+<span class="n">gc</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GC 함량: </span><span class="si">{</span><span class="n">gc</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="4">
+<li>(내 데이터에 적용) 내 실험에서 글자로 적는 정보 하나(프라이머, 바코드, 시료 이름 등)를 골라 아래를 한다.
+   ① 문자열로 적어 이름을 붙인다 ② 길이, 처음 세 글자, 마지막 글자를 찍는다 ③ 궁금한 글자 하나가 몇 번 나오는지 센다 ④ f-string으로 결과를 한 문장으로 찍는다.
+   내 데이터가 없으면 <code>공통/data/sequences.fasta</code>를 VS Code에서 열어 둘째 줄의 서열을 복사해 쓴다.</li>
+</ol>
+<h2>한 장 요약</h2>
+<ul>
+<li>문자열의 번호는 0부터 센다. <code>seq[시작:끝]</code>에서 끝 번호는 빠진다.</li>
+<li><code>len(seq)</code>는 글자 수, <code>seq.count("G")</code>는 G의 수, <code>seq.upper()</code>는 대문자로 바꾼 새 문자열이다.</li>
+<li>GC 함량은 <code>(seq.count("G") + seq.count("C")) / len(seq)</code>다. 서열이 바뀌어도 이 줄은 그대로 쓴다.</li>
+<li><code>f"…{값:.2f}…"</code>는 문장 안에 값을 소수 두 자리로 끼워 넣는다.</li>
+<li>다음 강의(M0-L4a): 서열의 글자를 하나씩 보면서(<code>for</code>) 같은 일을 되풀이한다.</li>
+</ul>
+<h2>공개 참고자료</h2>
+<ul>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴본다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾는다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/introduction.html">Python 자습서 · 숫자, 문자열, 리스트</a></li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>원 강의: 윤형기 대표님, K-BioX Python Upgrade for AI (2026). W01_입문_Python 소개.pdf 1장(1.1 동적 타이핑, 1.2 강한 타입 규칙), 참고_Python Language 요약 - v1 (1).pdf 2장(데이터 타입과 변수)·3장(시퀀스). 다루는 개념의 범위만 따랐다. 설명 순서와 예시는 모두 새로 썼다. 원문 인용은 없다.</li>
+<li>새로 만든 부분: 프라이머 장면, DNA 문자열 예제 전부, GC 함량 계산, f-string 설명, 표, 연습문제와 해설, 실습 노트북 2개(학습판·정답판).</li>
+<li>데이터: 본문은 파일 데이터를 쓰지 않는다. 연습문제 4의 모범 답은 <code>공통/data/sequences.fasta</code>의 첫 서열을 쓴다(<code>make_data.py</code>로 만든 합성 서열, 실제 서열 아님).</li>
+<li>프라이머 GC 함량 40–60%는 널리 쓰이는 경험 기준을 예로 든 것이다. 원 강의에는 없는 내용이다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><div class="pn"><span><a href="M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84.html">← 이전: M0-L3a. 값과 이름</a></span><span><a href="M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D.html">다음: M0-L4a. for와 목록 →</a></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

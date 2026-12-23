@@ -1,0 +1,29 @@
+# 04_강의자료 실습에 필요한 패키지
+# 설치:  python -m pip install -r 공통/requirements.txt   (가상환경을 켠 상태에서)
+#
+# 묶음 0–4(M0–M6, M9)의 실습 노트북·데이터·그림 스크립트가 쓰는 패키지를 하나로 합쳤다.
+# 괄호 안은 2026-12-11 Python+/.venv (Python 3.13.6)에서 노트북 27개를 모두 다시 실행해 확인한 버전.
+# M1-L2a–L5b는 표준 라이브러리만 쓴다(csv, inspect, dataclasses, pathlib, tempfile, sys, copy).
+# M7·M8도 강의별 준비 항목을 함께 확인한다.
+
+# --- 실습 노트북 실행 ---
+ipykernel>=6.0                # Jupyter·VS Code가 노트북을 돌릴 때 쓰는 커널 (7.4.0)
+nbclient>=0.10                # jupyter-execute로 노트북을 처음부터 끝까지 실행·검증 (0.11.0)
+
+# --- 강의 내용 ---
+numpy>=2.0                    # 거의 모든 강의: M0-L1 읽기 코드, M2 전부, M3-L1a·L1b·L2b–L4c, M4·M5 전부, M6-L1·L2a·L2b·L5a–L5c, M9-L0b·L2a·L2b,
+                              #   공통/data/make_data.py·make_data_b3.py (2.5.4). 오류 메시지 문구는 NumPy 2.x 기준
+matplotlib>=3.8               # M3-L4b2 학습 곡선, M4·M5 모든 노트북 그림, M6-L1·L2a·L2b·L5b·L5c 그림, 공통/figures/ 그림 스크립트 전부 (3.11.2)
+torch>=2.2                    # M0-L1 발현 분류기(직접 돌려 볼 때), M3 전부, M5 전부, M6 전부(M6_Transformer/m6_tiny.py 포함), M9-L1 (2.15.0)
+pandas>=2.0                   # M3-L4c 나누기 표, M4-L3b 측정표, M6-L1·L2b·L4a·L4b·L5a–L5c sequences.csv 읽기 (3.1.0)
+scipy>=1.11                   # M4-L2·L3a·L3b ndimage(구멍 메우기·거리 변환), M5-L1a ndi.correlate, make_data_b3.py 가우시안 흐림 (1.18.1)
+scikit-image>=0.26            # M4-L1–L3b filters·morphology·measure·segmentation·feature, M5-L1a·L1b·L3a·L3b (0.26.0)
+scikit-learn>=1.3             # M3-L4a–L4c train_test_split·로지스틱 회귀 기준 모델, M5-L2b 정확도·정밀도·재현율·F1·혼동 행렬,
+                              #   M6-L5a2–L5c 로지스틱 회귀·1-최근접 이웃·GroupShuffleSplit, M9-L0b·L2a·L2b 교차 검증·그룹 나누기·파이프라인 (1.10.0)
+opencv-python-headless>=4.8   # M4-L1 한 셀(cv2.imread가 BGR 순서로 읽는다는 비교)만. 창 띄우기(cv2.imshow)는 쓰지 않음 (5.0.0.93)
+
+# --- 선택: 설치하지 않아도 핵심 실습은 모두 돈다 (읽기용 예시, 인터넷 필요) ---
+# torchvision>=0.17           # M5-L3c 1절 resnet18 전이학습 예시. 사전학습 가중치 내려받기 필요
+# transformers>=4.40          # M6-L5c 3절 ESM-2 임베딩 예시. 모델 내려받기 필요
+
+

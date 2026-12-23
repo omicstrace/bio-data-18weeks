@@ -1,0 +1,150 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서열 AI 전문 경로 · 기존 18주 편성</title><link rel="stylesheet" href="./style.css"></head><body><nav class="top"><a href="./index.html">🏠 전체 목차</a><a href="./공통/용어집.html">용어집</a><a href="./공통/자주_보는_표기.html">자주 보는 표기</a><a href="./공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>서열 AI 전문 경로 · 기존 18주 편성</h1>
+<p><a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html#weekly">이번 주 강의 찾기</a> · <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">입문자 시작 안내</a></p>
+<p>서열 모델 내부 구현이 목표라면 이 경로를 선택한다. <a href="%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html">생물학 데이터사이언스 기본 경로</a>와 둘 중 하나를 이수한다. 이 경로는 기존 ①~⑤로 평가한다. 기본 경로의 Portal 설치류 프로젝트는 추가하지 않는다.</p>
+<p><strong>시즌 2 선택 보충</strong> · <a href="%EA%B3%B5%ED%86%B5/%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">사전 학습과 Module 0.1 강의 6편</a> · 기본 문제는 S3·S4부터 시작한다. 기존 18주 시간과 필수 제출물은 그대로다.</p>
+<p><strong>입문~초급 · 연구 코드 읽기와 검증 실습 포함</strong><br />
+첫 시범은 서열 분야다. 파일을 읽고 표본을 연결하는 데서 시작해, 새 자료에서 다른 사람의 코드를 검토하고 성능을 재평가한다. 자료 제작과 로컬 점검을 마친 시범용 교재다. <a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">Colab 실행 안내</a> 5절을 따라 실습할 수 있다. 초보자 두 차례 시험 전에는 18주를 확정 기간으로 보지 않는다.</p>
+<p><a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">환경 설치</a> · <a href="index.html">전 강의 목차</a> · <a href="%EA%B3%B5%ED%86%B5/%EB%84%A4%EC%A7%88%EB%AC%B8_%EC%B9%B4%EB%93%9C.html">네 질문 카드</a> · 검증표 · <a href="%EA%B3%B5%ED%86%B5/%EC%B1%84%EC%A0%90%ED%91%9C.html">평가 기준</a></p>
+<p><strong>열리는 때</strong> 회색으로 보이는 강의는 아직 열리지 않았다. 서열 강의(M6)의 대부분은 기본 과정 18주가 모두 열린 뒤에 열린다.</p>
+<p><strong>과제 배포</strong> 강의 위쪽의 <strong>Colab에서 실습하기</strong>를 누른다. 자료는 첫 셀이 자동으로 받는다. 정답은 내 답안을 저장한 뒤 강의 맨 아래에서 연다. 진행자가 있는 스터디에서 독립 시험은 18주 수업을 마친 뒤 상황지만 받고 설계를 제출한 다음에 진단 코드와 데이터를 받는다.</p>
+<h2>어디서 시작할까</h2>
+<ul>
+<li><strong>처음이라면</strong> 1주부터 시작한다. 강의별로 노트를 읽고 결과를 예상한 다음 실습판에서 실행한다. 정답을 보기 전에 차이가 난 첫 줄을 표시한다.</li>
+<li><strong>Python 경험자라면</strong> <span class="soon">①</span>과 <span class="soon">②</span>를 먼저 제출한다. 둘 다 통과하면 5주 M2-L0a부터 시작한다.</li>
+<li><strong>데이터 분석 또는 PyTorch 경험자라면</strong> 앞 단계에 이어 <span class="soon">③</span>과 <span class="soon">④</span>를 진단으로 풀어 본다. 첫 미달 단계부터 보충한다. 통과한 경우 12주 M6으로 간다. 졸업 과제는 생략하지 않는다.</li>
+</ul>
+<h2>매주 무엇을 할까</h2>
+<p><strong>표의 링크 순서를 따른다.</strong> 원 강의의 모듈 번호순과 다르다. 신규 강의와 필수 과제는 마지막 열에 있다. 5·8·12주는 그 열에 적힌 순서대로 진행한다. 노트북은 해당 모듈 폴더에서, 신규 강의와 과제는 공통 폴더에서 연다. 제출할 때 직접 작성한 사본을 따로 저장한다.</p>
+<table>
+<thead>
+<tr>
+<th>주</th>
+<th>기존 강의 순서</th>
+<th style="text-align: right;">기존 강의 분</th>
+<th>보충과 결과물</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">M0-L1</a> → <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80.html">M0-L2</a> → <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84.html">M0-L3a</a> → <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L3b_%EB%AC%B8%EC%9E%90%EC%97%B4_%EB%8B%A4%EB%A3%A8%EA%B8%B0.html">M0-L3b</a> → <a href="M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L4a_for%EC%99%80_%EB%AA%A9%EB%A1%9D.html">M0-L4a</a></td>
+<td style="text-align: right;">215</td>
+<td><a href="%EA%B3%B5%ED%86%B5/%ED%99%98%EA%B2%BD%EC%84%A4%EC%B9%98.html">환경 설치</a> · 첫 출력과 예상 비교</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="soon">M0-L4b1</span> → <span class="soon">M0-L4b2</span> → <span class="soon">M0-L5a</span> → <span class="soon">M0-L5b</span> → <span class="soon">M0-L5c</span></td>
+<td style="text-align: right;">260</td>
+<td><span class="soon">① 서열 파일 집계</span> 35분</td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="soon">M1-L1a</span> → <span class="soon">M1-L1b</span> → <span class="soon">M1-L2a</span> → <span class="soon">M1-L2b</span> → <span class="soon">M1-L2c</span></td>
+<td style="text-align: right;">300</td>
+<td>같은 목록을 가리키는 이름 설명</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="soon">M1-L3a</span> → <span class="soon">M1-L3b</span> → <span class="soon">M1-L5a1</span> → <span class="soon">M1-L5a2</span></td>
+<td style="text-align: right;">260</td>
+<td>오류를 재현하는 최소 입력</td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="soon">M1-L5b1</span> → <span class="soon">M1-L5b2</span> → <span class="soon">M2-L0a</span> → <span class="soon">M2-L0b</span> → <span class="soon">M2-L1a</span></td>
+<td style="text-align: right;">265</td>
+<td>M1 직후 <span class="soon">② 파서 수정</span> 35분</td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="soon">M2-L1b</span> → <span class="soon">M2-L2a</span> → <span class="soon">M2-L2b</span> → <span class="soon">M2-L3a</span> → <span class="soon">M2-L3b</span></td>
+<td style="text-align: right;">300</td>
+<td>평균을 구하는 축 예측</td>
+</tr>
+<tr>
+<td>7</td>
+<td><span class="soon">M2-L4a</span> → <span class="soon">M2-L4b1</span> → <span class="soon">M2-L4b2</span></td>
+<td style="text-align: right;">175</td>
+<td><span class="soon">P1 표 결합</span> 55분 → <span class="soon">P2 짝과 효과</span> 70분</td>
+</tr>
+<tr>
+<td>8</td>
+<td><span class="soon">M1-L4a1</span> → <span class="soon">M1-L4a2</span></td>
+<td style="text-align: right;">130</td>
+<td>클래스 전에 <span class="soon">P3 다중검정</span> 55분 → <span class="soon">③ 발현표 분석</span> 80분</td>
+</tr>
+<tr>
+<td>9</td>
+<td><span class="soon">M1-L4b</span> → <span class="soon">M3-L1a</span> → <span class="soon">M3-L1b</span> → <span class="soon">M3-L2a</span> → <span class="soon">M3-L2b</span></td>
+<td style="text-align: right;">285</td>
+<td>기울기의 방향을 손으로 설명</td>
+</tr>
+<tr>
+<td>10</td>
+<td><span class="soon">M3-L3a</span> → <span class="soon">M3-L3b</span> → <span class="soon">M3-L4a</span></td>
+<td style="text-align: right;">260</td>
+<td>학습 루프와 평가 경로 구별</td>
+</tr>
+<tr>
+<td>11</td>
+<td><span class="soon">M3-L4b1</span> → <span class="soon">M3-L4b2</span> → <span class="soon">M3-L4c</span> → <span class="soon">M9-L0b</span> → <span class="soon">M9-L2a</span></td>
+<td style="text-align: right;">300</td>
+<td>저장 셀 실행 · 평가 단위 결정</td>
+</tr>
+<tr>
+<td>12</td>
+<td><span class="soon">M9-L2b1</span> → <span class="soon">M9-L2b2</span> → <span class="soon">M6-L1a</span> → <span class="soon">M6-L1b 앞 25분</span></td>
+<td style="text-align: right;">235</td>
+<td>평가 후 아래 환자 누출 점검 5분 → <span class="soon">④ 복원 과제</span> 55분 → M6</td>
+</tr>
+<tr>
+<td>13</td>
+<td><span class="soon">M6-L1b 나머지</span> → <span class="soon">M6-L2a</span> → <span class="soon">M6-L2b</span></td>
+<td style="text-align: right;">295</td>
+<td>첫 멈춤 · padding 위치를 바꿔 보기</td>
+</tr>
+<tr>
+<td>14</td>
+<td><span class="soon">M6-L3a</span> → <span class="soon">M6-L3b</span></td>
+<td style="text-align: right;">265</td>
+<td>head 결합 전후의 축 기록</td>
+</tr>
+<tr>
+<td>15</td>
+<td><span class="soon">M6-L4a1</span> → <span class="soon">M6-L4a2</span> → <span class="soon">M6-L4b</span></td>
+<td style="text-align: right;">260</td>
+<td>두 번째 멈춤 · loss가 반영되는 위치 설명</td>
+</tr>
+<tr>
+<td>16</td>
+<td><span class="soon">M6-L5a1</span> → <span class="soon">M6-L5a2</span> → <span class="soon">M6-L5b</span></td>
+<td style="text-align: right;">300</td>
+<td>가족 분할과 기준 모델 비교</td>
+</tr>
+<tr>
+<td>17</td>
+<td><span class="soon">M6-L5c</span> → <span class="soon">M9-L0a</span> → <span class="soon">M9-L1 앞 80분</span></td>
+<td style="text-align: right;">300</td>
+<td>수업만 진행하고 시험 자료는 열지 않는다.</td>
+</tr>
+<tr>
+<td>18</td>
+<td><span class="soon">M9-L1 나머지</span></td>
+<td style="text-align: right;">35</td>
+<td><span class="soon">⑤ 시험</span> · 사전 설계 10분 + 진단 25분 + 구현·보고 210분 + 자기평가 20분 → <a href="%EA%B3%B5%ED%86%B5/%EC%B1%84%EC%A0%90%ED%91%9C.html">채점</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>시간표</strong> 서열 기준 64강 74시간 + P 3편 3시간 + 필수 과제 7시간 30분 + 설치·점검·복습 5시간 30분 = 90시간이다. 주당 5시간은 목표다. 60분 초과 강의의 중간 멈춤에서 나눠 듣는다. M6-L1b는 12주에 앞 25분, 13주에 65분을 듣는다. M9-L1은 17주에 첫 80분, 18주에 35분이다. 8주에는 P3와 ③을 마친 뒤 클래스 단원으로 이동한다. 시간이 넘치면 선택 연습부터 줄이고 필수 내용이 90시간보다 길어지면 20~22주로 연장한다. 110시간을 넘으면 편성을 재검토한다.</p>
+<h2>12주 · 새 환자를 예측하려면</h2>
+<p>환자 A와 B에서 조직 조각을 두 개씩 측정했다. A1과 B1을 학습에 넣고 A2와 B2로 평가하면 처음 보는 환자에게 통할까? 두 환자가 양쪽에 모두 있다. 새 환자가 목표라면 한 환자의 모든 조각을 한쪽에만 넣는다. 두 환자 예시는 원리만 보여 준다. 실제 평가에서는 양쪽의 개체 수와 라벨 분포를 먼저 확인한다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">train</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">}</span>
+<span class="n">test</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">train</span> <span class="o">&amp;</span> <span class="n">test</span><span class="p">)</span>  <span class="c1"># B가 양쪽에 있다</span>
+</code></pre></div>
+
+<p>B를 한쪽으로 옮긴 뒤 교집합을 다시 확인한다. 서열에서는 같은 출처 또는 가까운 가족, 영상에서는 같은 환자나 원본 사진이 이 역할을 한다. <span class="soon">누출과 증강</span>은 추가 설명이다.</p>
+<h2>분야 선택과 종합</h2>
+<p>정규 운영에서는 ④ 다음에 한 분야를 택한다. 서열은 M6, 영상은 M4 → M5, 그래프는 M7이다. 영상과 그래프의 일정과 장비 요건은 별도 시범이 필요하다. M9-L0a에서 이미 익힌 부분은 줄이고 M9-L1은 공통 부분과 서열·영상의 코드 A 또는 그래프의 코드 B를 읽는다. 이후 ⑤에서 해당 분야를 고른다. M2-S, M8과 <span class="soon">심화</span>는 선택이다.</p>
+<h2>기존 연습과 필수 제출물 구분</h2>
+<p><span class="soon">표 결합</span> · <span class="soon">학습 루프</span> · <span class="soon">서열 가족</span> · <span class="soon">반복 측정</span>은 선택 연습이다. 이 네 개는 수료 과제를 대신하지 않는다. ①~④는 도움 없이 다시 실행한 노트북을 보관한다. ⑤는 AI와 힌트 없이 새 자료로 수행하며 <a href="%EA%B3%B5%ED%86%B5/%EC%B1%84%EC%A0%90%ED%91%9C.html">최소점과 총점</a>을 모두 충족해야 한다.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>

@@ -1,0 +1,414 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M0-L2. 환경 만들기와 첫 셀 — 내 컴퓨터에서 코드 한 줄을 실행한다</title><link rel="stylesheet" href="../style.css"></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 보는 표기</a><a href="../공통/환경설치.html">환경 설치</a></nav><div class="wrap"><h1>M0-L2. 환경 만들기와 첫 셀 — 내 컴퓨터에서 코드 한 줄을 실행한다</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/M0_L2_%ED%99%98%EA%B2%BD_%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80_%EC%B2%AB_%EC%85%80_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고 사본에서 실습한다.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누른다. 받은 week01.zip을 압축을 풀지 않은 채 고른다. 내 컴퓨터에서 실습할 때도 이 ZIP을 쓴다.</p></details>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모듈·순서</td>
+<td>M0 시작하기 · 2/5</td>
+</tr>
+<tr>
+<td>먼저 볼 강의</td>
+<td>M0-L1</td>
+</tr>
+<tr>
+<td>난이도·시간</td>
+<td>★ · 혼자 하면 40분 (읽기 15 · 실습 15 · 문제 10). 설치 시간은 따로다(처음이면 30–60분)</td>
+</tr>
+<tr>
+<td>필요한 패키지</td>
+<td>없음 (Python에 처음부터 들어 있는 것만 쓴다)</td>
+</tr>
+<tr>
+<td>실습 파일</td>
+<td><code>M0_L2_환경_만들기와_첫_셀_실습.ipynb</code>(학습판)</td>
+</tr>
+</tbody>
+</table>
+<p>코드를 한 번도 써 본 적이 없어도 된다. 이 강의는 "코드 한 줄을 실행하고 결과를 본다"까지만 한다.</p>
+<h2>시작 전 점검</h2>
+<p>M0-L1에서 배운 것이다. 답을 가리고 먼저 답해 본다.</p>
+<ol>
+<li>어떤 모델 코드를 읽을 때 늘 던지는 네 질문 가운데 둘을 말해 본다.</li>
+<li>이 과정에서 원자료는 모델에 넣기 전에 무엇을 거치는가?</li>
+</ol>
+<p>답: ① state(무엇이 바뀌는가), shape(데이터의 모양), 각 부품의 입력과 출력, 내 문제에 맞게 바꿀 곳 가운데 둘 ② 표현(숫자 모양)으로 바꾸고, 변환을 거쳐 모델 입력이 된다
+하나라도 막히면 M0-L1를 다시 본다.</p>
+<h2>핵심 질문</h2>
+<p>내 컴퓨터에서 코드 한 줄을 어떻게 실행하고, 제대로 준비됐는지 어떻게 아는가?</p>
+<h2>오늘 배우는 것</h2>
+<ul>
+<li>노트북, 셀, 커널이 무엇인지 실험실 말로 설명한다.</li>
+<li>코드 셀을 <code>Shift+Enter</code>로 실행하고, <code>print</code>로 글자와 숫자를 화면에 보여 준다.</li>
+<li>확인 셀의 출력 두 줄을 읽고, 준비가 덜 됐으면 무엇을 할지 안다.</li>
+</ul>
+<h2>생물학 장면에서 시작하기</h2>
+<p>새 실험실에 처음 출근한 날을 떠올린다. 실험부터 하지 않는다.
+먼저 내 자리와 내 피펫을 확인한다. 실험 노트를 받고, 첫 장에 날짜를 적는다.
+그리고 물로 피펫 연습을 한 번 한다. 결과가 중요한 것이 아니다. "내 손과 도구가 맞게 움직이는가"를 보는 것이다.</p>
+<p>코딩도 똑같이 시작한다. 오늘은 분석을 하지 않는다.
+실험 노트에 해당하는 <strong>노트북</strong>을 열고, 한 칸에 코드 한 줄을 적어 실행해 본다.
+그리고 내 도구가 맞게 준비됐는지 확인하는 칸을 하나 실행한다. 여기까지 되면 오늘은 성공이다.</p>
+<h2>쉬운 설명</h2>
+<h3>0. 먼저 할 일: 설치</h3>
+<p>설치 방법은 <code>공통/환경설치.md</code>에 차례대로 적혀 있다. 그 문서를 "커널 고르기" 절까지 따라 한 뒤 여기로 돌아온다.
+설치가 어려우면 그 문서의 "Colab에서 하기" 절을 따라도 된다.</p>
+<p>설치를 마쳤으면 실습 노트북 <code>M0_L2_환경_만들기와_첫_셀_실습.ipynb</code>를 연다. 아래 설명과 같은 내용이 노트북 안에도 적혀 있다. 그래서 노트북만 보고 따라 해도 된다.</p>
+<h3>1. 노트북과 셀</h3>
+<p><strong>노트북</strong>(notebook)은 코드와 설명과 실행 결과를 한 파일에 담는 문서다. 파일 이름이 <code>.ipynb</code>로 끝난다. 실험 노트와 같다고 생각하면 된다.</p>
+<p>노트북은 <strong>셀</strong>(cell)이라는 칸이 위에서 아래로 쌓여 있다. 셀은 두 종류다.</p>
+<table>
+<thead>
+<tr>
+<th>셀 종류</th>
+<th>무엇을 적나</th>
+<th>실험 노트라면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>글 셀</td>
+<td>설명, 메모</td>
+<td>실험 목적과 관찰을 적은 줄</td>
+</tr>
+<tr>
+<td>코드 셀</td>
+<td>Python에게 시킬 일</td>
+<td>실제로 한 조작 한 단계</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>글 셀은 더블클릭하면 고칠 수 있다. 다 고치면 <code>Shift+Enter</code>를 눌러 닫는다.</li>
+<li>코드 셀은 실행하면 바로 아래에 결과가 나온다.</li>
+<li>셀을 새로 만들려면 VS Code에서는 <code>+ Code</code>(또는 <code>+ 코드</code>) 단추, JupyterLab에서는 위쪽의 <code>+</code> 단추를 누른다.</li>
+</ul>
+<h3>2. 첫 셀 실행하기</h3>
+<p>코드 셀을 실행하는 방법은 하나만 외운다. <strong>셀을 한 번 클릭하고 <code>Shift+Enter</code>.</strong> (<code>Shift</code>를 누른 채 <code>Enter</code>를 누른다.)</p>
+<p>먼저 화면에 글자를 보여 주는 명령을 써 본다. 물로 하는 피펫 연습에 해당한다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"안녕, 세포"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>안녕, 세포
+</code></pre></div>
+
+<ul>
+<li><code>print( )</code>: 괄호 안에 넣은 것을 화면에 보여 주는 명령이다.</li>
+<li><code>"안녕, 세포"</code>: 따옴표(<code>" "</code>)로 감싼 글자는 적힌 그대로 나온다. 따옴표 자체는 나오지 않는다.</li>
+<li>실행이 끝나면 셀 왼쪽의 <code>[ ]</code>가 <code>[1]</code>처럼 숫자로 바뀐다. 이 숫자는 "몇 번째로 실행했는가"다. <code>[*]</code>는 아직 실행 중이라는 뜻이다.</li>
+</ul>
+<h3>3. <code>print</code>로 값 보여 주기</h3>
+<p>따옴표가 있으면 글자이고, 없으면 계산이다. 예를 들어 <code>2 + 3</code>을 따옴표 없이 넣으면 Python이 더해서 5를 보여 준다. 따옴표로 감싸면 글자 다섯 개를 그대로 보여 준다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2 + 3"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>5
+2 + 3
+</code></pre></div>
+
+<ul>
+<li><code>print(2 + 3)</code>: 따옴표가 없다. 2 더하기 3을 계산해서 결과를 보여 준다.</li>
+<li><code>print("2 + 3")</code>: 따옴표가 있다. 글자 그대로 보여 준다.</li>
+<li>한 셀에 여러 줄을 쓰면 위에서 아래로 차례로 실행된다.</li>
+</ul>
+<p><code>print</code> 괄호 안에는 쉼표(<code>,</code>)로 여러 개를 넣을 수 있다. 시료가 12개라는 것을 설명과 함께 보여 주고 싶을 때 쓴다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"시료 수:"</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GC"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"개"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>시료 수: 12
+GC 3 개
+</code></pre></div>
+
+<ul>
+<li><code>print("시료 수:", 12)</code>: 글자 하나와 숫자 하나를 쉼표로 나눠 넣었다.</li>
+<li>쉼표 자리마다 화면에는 <strong>빈칸 하나</strong>가 들어간다. 그래서 둘째 줄은 <code>3</code>과 <code>개</code> 사이가 떨어져 있다.</li>
+</ul>
+<h3>4. 커널과 확인 셀</h3>
+<p>코드 셀을 실제로 실행하는 것은 노트북 화면이 아니다. 뒤에서 돌고 있는 Python이 한다. 이것을 <strong>커널</strong>(kernel)이라고 한다.
+실험실에 비유하면 노트북은 실험 노트이고, 커널은 실제로 손을 움직이는 실험자다.</p>
+<p>컴퓨터에는 Python이 여러 개 깔려 있을 수 있다. 이 과정은 <code>.venv</code>라는 폴더에 든 Python을 쓴다. 이 폴더를 <strong>가상환경</strong>(virtual environment)이라고 한다. 이 과정만 쓰는 전용 실험대라고 생각하면 된다.
+그래서 노트북을 처음 열 때 "커널은 <code>.venv</code>로 한다"고 골라 줘야 한다. 고르는 방법은 <code>공통/환경설치.md</code>의 "커널 고르기" 절에 있다.</p>
+<p>맞게 골랐는지는 아래 <strong>확인 셀</strong>로 본다. 이 셀의 코드는 지금 읽지 못해도 된다. 실행해서 출력 두 줄만 읽는다.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python 버전:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"가상환경 안에서 실행 중인가:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">prefix</span> <span class="o">!=</span> <span class="n">sys</span><span class="o">.</span><span class="n">base_prefix</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>Python 버전: 3.13.6
+가상환경 안에서 실행 중인가: True
+</code></pre></div>
+
+<ul>
+<li><code>import sys</code>, <code>import platform</code>: Python에 처음부터 들어 있는 도구 두 개를 꺼내 온다. 뜻은 M1-L5b2에서 배운다.</li>
+<li>출력 첫째 줄: Python 버전이다. <code>3.11</code> 이상이면 된다. 위 숫자와 똑같지 않아도 된다.</li>
+<li>출력 둘째 줄: <code>True</code>(참)가 나오면 <code>.venv</code> 커널로 돌고 있다는 뜻이다. <strong>이 줄이 <code>True</code>면 준비가 끝난 것이다.</strong></li>
+</ul>
+<p><strong>실패하면</strong> 아래 표에서 내 증상을 찾는다.</p>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>뜻</th>
+<th>할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>둘째 줄이 <code>False</code></td>
+<td>다른 Python이 커널로 골라졌다</td>
+<td><code>공통/환경설치.md</code>의 "커널 고르기" 절대로 <code>.venv</code>를 다시 고르고, 확인 셀을 다시 실행한다</td>
+</tr>
+<tr>
+<td>둘째 줄이 <code>False</code>인데 Colab을 쓰고 있다</td>
+<td>Colab은 가상환경을 쓰지 않는다</td>
+<td>정상이다. 그대로 진행한다</td>
+</tr>
+<tr>
+<td>커널을 고르는 목록에 <code>.venv</code>가 없다</td>
+<td>가상환경을 아직 만들지 않았거나, 다른 폴더를 열었다</td>
+<td><code>공통/환경설치.md</code>의 "가상환경 만들기" 절부터 다시 본다</td>
+</tr>
+<tr>
+<td>셀이 <code>[*]</code>인 채로 1분이 넘게 끝나지 않는다</td>
+<td>커널이 멈췄거나 아직 연결되지 않았다</td>
+<td>커널을 다시 시작한다(5절)</td>
+</tr>
+<tr>
+<td><code>Shift+Enter</code>를 눌렀는데 줄만 바뀐다</td>
+<td>글 셀을 고치는 중이거나 <code>Enter</code>만 눌렀다</td>
+<td>코드 셀을 클릭하고 <code>Shift</code>를 누른 채 <code>Enter</code>를 누른다</td>
+</tr>
+<tr>
+<td>버전이 <code>3.10</code> 이하</td>
+<td>Python이 오래됐다</td>
+<td><code>공통/환경설치.md</code>의 "가상환경 만들기" 절에서 Python 설치부터 다시 한다</td>
+</tr>
+</tbody>
+</table>
+<h3>5. 커널은 실행한 것을 기억한다</h3>
+<p>커널은 앞에서 실행한 셀을 기억한다. 예를 들어 확인 셀에서 꺼내 온 <code>platform</code>은 다른 셀에서도 쓸 수 있다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">())</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>3.13.6
+</code></pre></div>
+
+<ul>
+<li>이 셀에는 <code>import platform</code>이 없다. 그래도 돌아간다. 커널이 확인 셀을 기억하고 있기 때문이다.</li>
+</ul>
+<p>커널을 <strong>다시 시작</strong>하면 기억이 모두 지워진다. 노트북에 적힌 글과 코드는 그대로 남는다. 지워지는 것은 커널의 기억뿐이다.</p>
+<p>직접 해 본다.</p>
+<ol>
+<li>커널을 다시 시작한다. VS Code는 노트북 위쪽의 <code>Restart</code>(다시 시작), JupyterLab은 메뉴 <code>Kernel → Restart Kernel…</code>이다.</li>
+<li>위의 셀 <strong>하나만</strong> 실행한다. 빨간 글씨가 나오고, 마지막 줄은 이렇다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>NameError: name 'platform' is not defined
+</code></pre></div>
+
+<p>"<code>platform</code>이라는 이름은 정해진 적이 없다"는 뜻이다. 커널이 잊어버렸기 때문이다.
+3. 맨 위 셀부터 차례로 다시 실행한다. VS Code는 <code>Run All</code>(모두 실행), JupyterLab은 메뉴 <code>Run → Run All Cells</code>다. 오류가 사라진다. 단, 강의 노트북에는 <strong>일부러 오류를 내는 셀</strong>이 있는 것이 있어 모두 실행이 거기서 멈춘다. 그 오류는 정상이다. 바로 아래 셀을 누르고 "아래 셀 모두 실행"(VS Code <code>Execute Cell and Below</code>)으로 이어 간다.</p>
+<p>이 "다시 시작하고 맨 위부터 실행"은 앞으로 막힐 때마다 가장 먼저 하는 일이다.</p>
+<h2>그림·표로 보기</h2>
+<p><img alt="노트북과 커널" src="../공통/figures/m0_l2_notebook_kernel.png" /></p>
+<p><code>Shift+Enter</code>를 누르면 코드 셀의 코드가 커널로 가고, 커널이 실행한 결과가 셀 아래에 나온다.</p>
+<table>
+<thead>
+<tr>
+<th>낱말</th>
+<th>한 줄 뜻</th>
+<th>실험실 비유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>노트북</td>
+<td>코드·설명·결과를 담는 문서(<code>.ipynb</code>)</td>
+<td>실험 노트</td>
+</tr>
+<tr>
+<td>셀</td>
+<td>노트북의 한 칸. 글 셀과 코드 셀이 있다</td>
+<td>노트의 한 단계</td>
+</tr>
+<tr>
+<td>커널</td>
+<td>코드 셀을 실제로 실행하는 Python</td>
+<td>손을 움직이는 실험자</td>
+</tr>
+<tr>
+<td>가상환경</td>
+<td>이 과정만 쓰는 Python 폴더(<code>.venv</code>)</td>
+<td>전용 실험대</td>
+</tr>
+<tr>
+<td><code>Shift+Enter</code></td>
+<td>지금 셀을 실행한다</td>
+<td>"이 단계 수행"</td>
+</tr>
+<tr>
+<td><code>print( )</code></td>
+<td>괄호 안의 것을 화면에 보여 준다</td>
+<td>결과를 노트에 적기</td>
+</tr>
+</tbody>
+</table>
+<h2>네 질문으로 정리</h2>
+<p>M0-L1에서 본 네 질문을 오늘 내용에 맞춰 본다. 아직 모델도 배열도 없으므로 답이 단순하다.</p>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state</td>
+<td>커널의 기억이다. 셀을 실행할 때마다 늘어나고, 커널을 다시 시작하면 비워진다</td>
+</tr>
+<tr>
+<td>shape</td>
+<td>해당 없음. 아직 배열을 쓰지 않는다</td>
+</tr>
+<tr>
+<td>component 입출력</td>
+<td><code>print</code>: 글자나 숫자를 받아 화면에 보여 준다. 확인 셀: 아무것도 받지 않고 두 줄(버전, <code>True</code>/<code>False</code>)을 보여 준다</td>
+</tr>
+<tr>
+<td>내 문제에 맞게 바꿀 곳</td>
+<td><code>print</code>의 따옴표 안 글자와 쉼표 뒤의 숫자</td>
+</tr>
+</tbody>
+</table>
+<h2>따라 하기</h2>
+<p><code>M0_L2_환경_만들기와_첫_셀_실습.ipynb</code> (코드 셀 13개, 약 15분)</p>
+<ol>
+<li>노트북을 열고 커널로 <code>.venv</code>를 고른다.</li>
+<li>1절의 글 셀을 더블클릭해 오늘 날짜를 적고 <code>Shift+Enter</code>로 닫는다.</li>
+<li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교한다.</li>
+<li>4절 확인 셀의 둘째 줄이 <code>True</code>인지 본다. 아니면 위의 "실패하면" 표를 본다.</li>
+<li>5절의 "커널 다시 시작" 실험을 한다.</li>
+<li>연습문제를 푼다. 제출 후 별도로 받은 정답판과 비교한다.</li>
+</ol>
+<h2>막히면</h2>
+<p>아래 순서대로 한다.</p>
+<ol>
+<li><strong>커널을 다시 시작하고 맨 위 셀부터 모두 실행한다.</strong> 모두 실행은 <strong>일부러 오류를 내는 셀</strong>에서 멈춘다. 그 오류는 정상이다. 바로 아래 셀을 누르고 "아래 셀 모두 실행"(VS Code <code>Execute Cell and Below</code>, JupyterLab <code>Run → Run Selected Cell and All Below</code>)으로 이어 간다. 셀을 건너뛰었거나 순서를 바꿔 실행해서 생긴 문제는 이것으로 풀린다.</li>
+<li><strong>오류의 마지막 줄을 읽는다.</strong> 빨간 글씨가 길어도 마지막 줄만 먼저 본다. 마지막 줄은 늘 <code>오류 이름: 설명</code> 꼴이다.</li>
+<li><strong>아래 "자주 하는 실수" 표에서 같은 오류 이름을 찾는다.</strong></li>
+<li><strong>그래도 안 되면 <code>공통/환경설치.md</code>로 돌아간다.</strong> "자주 막히는 곳" 절에 설치와 관련된 증상이 모여 있다.</li>
+</ol>
+<h2>자주 하는 실수</h2>
+<table>
+<thead>
+<tr>
+<th>증상(오류의 마지막 줄)</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameError: name 'prin' is not defined</code></td>
+<td><code>print</code>의 철자가 틀렸다</td>
+<td><code>print</code>로 고친다. 대문자 <code>Print</code>도 같은 오류가 난다</td>
+</tr>
+<tr>
+<td><code>NameError: name '안녕' is not defined</code></td>
+<td>글자를 따옴표로 감싸지 않았다</td>
+<td><code>print("안녕")</code>처럼 따옴표를 붙인다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: unterminated string literal (detected at line 1)</code></td>
+<td>닫는 따옴표가 없다</td>
+<td>글자 끝에 <code>"</code>를 붙인다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: '(' was never closed</code></td>
+<td>닫는 괄호가 없다</td>
+<td>줄 끝에 <code>)</code>를 붙인다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code></td>
+<td>값 사이에 쉼표가 없다</td>
+<td><code>print("시료 수:", 12)</code>처럼 쉼표를 넣는다</td>
+</tr>
+<tr>
+<td><code>NameError: name 'platform' is not defined</code></td>
+<td>커널을 다시 시작한 뒤 확인 셀을 건너뛰었다</td>
+<td>맨 위 셀부터 차례로 실행한다</td>
+</tr>
+<tr>
+<td>오류는 없는데 보여 줄 것이 안 나온다</td>
+<td>셀의 마지막 줄이 아닌 곳에 값만 적었거나(마지막 줄의 값은 노트북이 저절로 보여 준다), 대입(<code>=</code>)만 있는 셀이거나, 셀을 실행하지 않았다</td>
+<td>보여 줄 것을 <code>print( )</code>로 감싸고 <code>Shift+Enter</code>를 누른다</td>
+</tr>
+</tbody>
+</table>
+<p><code>SyntaxError</code>는 "문법 오류"라는 뜻이다. 괄호, 따옴표, 쉼표 같은 기호가 빠졌을 때 나온다.</p>
+<h2>연습문제</h2>
+<p>먼저 워밍업이다. 모두 "한 줄만 바꾸기"다. 노트북의 연습문제 칸에 시작 코드가 들어 있다.</p>
+<ul>
+<li><strong>워밍업 1.</strong> <code>print("안녕, 세포")</code>에서 따옴표 안의 글자를 <code>안녕, 나는 생물학자</code>로 바꿔 실행한다.</li>
+<li><strong>워밍업 2.</strong> <code>print("시료 수:", 12)</code>에서 <code>12</code>를 <code>96</code>으로 바꿔 실행한다.</li>
+<li><strong>워밍업 3.</strong> <code>print(2 + 3)</code>에서 <code>+</code>를 곱하기 기호 <code>*</code>로 바꿔 실행한다.</li>
+<li><strong>워밍업 4 (일부러 오류 내기).</strong> <code>print("안녕, 세포")</code>에서 <code>print</code>를 <code>prin</code>으로 바꿔 실행한다. 오류의 마지막 줄을 읽는다. 그다음 다시 고친다.</li>
+</ul>
+<p>이제 본 문제다.</p>
+<ol>
+<li>(예측형) 실행 전에 세 줄의 출력을 적는다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"10 - 4"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"10"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="2">
+<li>(예측형) 두 줄의 출력은 어디가 다른가?</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"튜브"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"개"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"튜브 3개"</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="3">
+<li>(고치기형) 아래 셀을 실행하면 <code>SyntaxError: invalid syntax. Perhaps you forgot a comma?</code>가 나온다. <code>시료 수: 12</code>가 나오도록 고친다.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"시료 수:"</span> <span class="mi">12</span><span class="p">)</span>
+</code></pre></div>
+
+<ol start="4">
+<li>(내 데이터에 적용) 빈 셀에 <code>print</code> 세 줄을 쓴다. ① 확인 셀에서 본 Python 버전 ② 내 실험의 시료 이름 하나 ③ 그 시료의 측정값 하나(숫자).
+   내 데이터가 없으면 <code>공통/data/samples.csv</code>를 쓴다. VS Code 왼쪽 파일 목록에서 클릭하면 열린다. 둘째 줄 <code>S01,control,0,B1,25190</code>에서 시료 이름은 <code>S01</code>, 측정값은 맨 끝의 <code>25190</code>(읽은 조각 수)이다.</li>
+</ol>
+<h2>한 장 요약</h2>
+<ul>
+<li>노트북은 셀이 쌓인 문서다. 코드 셀을 클릭하고 <code>Shift+Enter</code>로 실행한다.</li>
+<li><code>print( )</code>는 괄호 안의 것을 보여 준다. 따옴표가 있으면 글자, 없으면 계산이다.</li>
+<li>커널은 셀을 실행하는 Python이다. 확인 셀의 둘째 줄이 <code>True</code>면 준비가 끝난 것이다.</li>
+<li>막히면 커널을 다시 시작하고 맨 위부터 실행한다. 오류는 마지막 줄부터 읽는다.</li>
+<li>다음 강의(M0-L3a): 숫자와 글자에 이름을 붙이고 계산기처럼 쓴다. 이어서 M0-L3b에서 DNA 서열의 길이와 GC 함량을 계산한다.</li>
+</ul>
+<h2>공개 참고자료</h2>
+<ul>
+<li><a href="https://swcarpentry.github.io/python-novice-inflammation/">Software Carpentry · Programming with Python</a> — 작은 데이터로 값, 반복, 함수가 어떻게 연결되는지 살펴본다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾는다.</li>
+<li><a href="https://docs.python.org/ko/3/tutorial/introduction.html">Python 자습서 · 숫자, 문자열, 리스트</a></li>
+<li>VS Code에서 노트북 쓰기(공식 문서, 영어): <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">https://code.visualstudio.com/docs/datascience/jupyter-notebooks</a></li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>원 강의: 윤형기 대표님, K-BioX Python Upgrade for AI (2026). W01_입문_Python 소개.pdf 1장(1.7 대화형 프로그래밍), 노션 "Python 기초 (101)"(005_Python 기초 (101).md, 교재·영상 링크). 원 강의는 이 내용을 안다고 보고 시작한다. 설명 순서와 예시는 모두 새로 썼다. 원문 인용은 없다.</li>
+<li>새로 만든 부분: 실험실 첫날 장면, <code>print</code> 예제, 확인 셀, "실패하면" 표, 커널 다시 시작 실험, 그림 1장(<code>공통/figures/m0_l2_notebook_kernel.png</code>, <code>make_figures_m0_entry.py</code>), 연습문제와 해설, 실습 노트북 2개(학습판·정답판).</li>
+<li>데이터: 파일 데이터를 쓰지 않는다. 연습문제 4의 대안으로 <code>공통/data/samples.csv</code>(<code>make_data.py</code>로 만든 합성 데이터, 실제 측정값 아님)의 둘째 줄을 눈으로 읽는다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열린다. 그 전에 스스로 풀고 내 답안을 저장해 둔다.</p><div class="pn"><span><a href="M0_L1_%EA%B3%BC%EC%A0%95%EC%A7%80%EB%8F%84%EC%99%80_%EB%84%A4%EC%A7%88%EB%AC%B8.html">← 이전: M0-L1. 과정 지도와 네 질문</a></span><span><a href="M0_L3a_%EA%B0%92%EA%B3%BC_%EC%9D%B4%EB%A6%84.html">다음: M0-L3a. 값과 이름 →</a></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.</p></div></body></html>
