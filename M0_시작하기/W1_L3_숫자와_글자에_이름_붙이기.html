@@ -251,15 +251,15 @@
 <ol>
 <li>노트북을 여세요. 내 컴퓨터에서 한다면 커널이 <code>.venv</code>인지 확인합니다.</li>
 <li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교하세요. 특히 1절의 <code>(2 + 1) / 8</code>과 <code>2 + 1 / 8</code>은 손으로 먼저 계산해 보세요.</li>
-<li>하나 바꿔 보기: 2절의 <code>n_reads = 1520</code>을 다른 숫자로 바꾸고 <strong>맨 위부터 다시 실행</strong>하세요. 이름을 쓴 모든 곳이 따라 바뀌는지 보세요.</li>
+<li>하나 바꿔 보기: 2절의 <code>n_reads = 1520</code>을 다른 숫자로 바꾸고 <strong>맨 위부터 다시 실행</strong>하세요. <code>n_reads</code>에 2000을 넣기 전까지, 계산 결과가 어떻게 바뀌는지 보세요.</li>
 <li>연습문제를 푸세요. 정답이 열리면 정답 노트북과 비교하세요.</li>
 </ol>
 <h2>막힐 때</h2>
 <p>아래 순서대로 하세요.</p>
 <ol>
-<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀부터 이어서 실행하세요.</li>
 <li><strong>오류의 마지막 줄을 읽으세요.</strong> <code>오류 이름: 설명</code> 꼴입니다.</li>
 <li><strong>아래 "자주 하는 실수" 표에서 같은 오류 이름을 찾으세요.</strong></li>
+<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀부터 이어서 실행하세요.</li>
 <li><strong>그래도 안 되면 1주 2강으로 돌아가세요.</strong> 셀 실행과 커널 고르기를 다시 확인하세요.</li>
 </ol>
 <h2>자주 하는 실수</h2>
@@ -371,7 +371,7 @@
 </ol>
 <h2>오늘 배운 것 정리</h2>
 <ul>
-<li>따옴표가 있으면 문자열, 없으면 숫자입니다. 문자열끼리 <code>+</code>는 이어 붙입니다.</li>
+<li><code>3</code>은 숫자이고 <code>"3"</code>은 문자열입니다. <code>seq</code>처럼 이름을 쓰면, 그 이름이 가리키는 값에 따라 정해집니다. 문자열끼리 <code>+</code>는 이어 붙입니다.</li>
 <li><code>=</code>는 값에 이름을 붙입니다. 이름은 영어 글자·숫자·밑줄로 짓고, 숫자로 시작할 수 없고, 대문자와 소문자는 다릅니다.</li>
 <li>같은 이름에 <code>=</code>를 다시 쓰면 새 값으로 옮겨 갑니다. 계산만 하면 이름의 값은 바뀌지 않습니다.</li>
 <li><code>type( )</code>은 값의 종류(<code>str</code>, <code>int</code>, <code>float</code>)를 알려 줍니다.</li>

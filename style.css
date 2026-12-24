@@ -1,5 +1,6 @@
 body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;color:#222;margin:0;background:#fafafa}
 .wrap{max-width:860px;margin:0 auto;padding:16px 20px 80px;background:#fff;min-height:100vh}
+html{scroll-padding-top:80px}
 nav.top{position:sticky;top:0;background:#1f4e79;color:#fff;padding:8px 14px;font-size:15px;display:flex;gap:14px;flex-wrap:wrap;z-index:5}
 nav.top a{color:#fff;text-decoration:none}nav.top a:hover{text-decoration:underline}
 h1{font-size:1.6em;border-bottom:3px solid #1f4e79;padding-bottom:6px}h2{font-size:1.3em;margin-top:2em;border-bottom:1px solid #ddd;padding-bottom:4px}h3{font-size:1.12em}
