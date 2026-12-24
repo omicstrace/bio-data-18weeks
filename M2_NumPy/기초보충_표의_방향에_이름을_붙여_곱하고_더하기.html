@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기초보충. 표의 방향에 이름을 붙여 곱하고 더하기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>기초보충. 표의 방향에 이름을 붙여 곱하고 더하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M2_NumPy/M2_S_einsum%EB%A7%9B%EB%B3%B4%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/option_%EA%B8%B0%EC%B4%88%EB%B3%B4%EC%B6%A9.zip">기초보충 ZIP 받기</a>를 누르세요. 받은 option_기초보충.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기초보충. 표의 방향에 이름을 붙여 곱하고 더하기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>기초보충. 표의 방향에 이름을 붙여 곱하고 더하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M2_NumPy/%EA%B8%B0%EC%B4%88%EB%B3%B4%EC%B6%A9_%ED%91%9C%EC%9D%98_%EB%B0%A9%ED%96%A5%EC%97%90_%EC%9D%B4%EB%A6%84%EC%9D%84_%EB%B6%99%EC%97%AC_%EA%B3%B1%ED%95%98%EA%B3%A0_%EB%8D%94%ED%95%98%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/option_%EA%B8%B0%EC%B4%88%EB%B3%B4%EC%B6%A9.zip">기초보충 ZIP 받기</a>를 누르세요. 받은 option_기초보충.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
 <p><strong>배우는 말</strong> · einsum</p>
 <table>
 <thead>
@@ -26,11 +26,11 @@
 </tr>
 <tr>
 <td>실습 파일</td>
-<td><code>M2_S_einsum맛보기_실습.ipynb</code>(실습 노트북)</td>
+<td><code>기초보충_표의_방향에_이름을_붙여_곱하고_더하기_실습.ipynb</code>(실습 노트북)</td>
 </tr>
 </tbody>
 </table>
-<p>이 강의는 선택이다. 건너뛰어도 모델 학습 강의로 갈 수 있다. 서열 강의(Transformer)와 심화 A2를 볼 계획이면 먼저 본다.</p>
+<p>이 강의는 선택이다. 건너뛰어도 모델 학습 강의로 갈 수 있다. 서열 강의(Transformer)와 나중에 여는 강의를 볼 계획이면 먼저 본다.</p>
 <h2>시작하기 전에 확인하기</h2>
 <p>7주 1강·7주 2강~3강에서 배운 것이다. 답을 가리고 먼저 답해 본다.</p>
 <ol>
@@ -170,8 +170,8 @@ True
 
 <ul>
 <li>l(자리)과 c(염기)가 출력에 없으니 둘 다 곱해 더해진다. 같은 자리에 같은 염기면 1 × 1 = 1, 다르면 0이다. 그래서 <code>same[b, r]</code>은 "서열 b와 r이 같은 자리에 같은 염기를 가진 수"다. 대각선은 길이 60이다.</li>
-<li>F000 가족 4개끼리는 60자리 중 54개 이상이 같다. 다른 가족 서열과는 25개 안팎이다. 이렇게 거의 같은 서열이 학습용과 시험용에 나뉘어 들어가면 점수가 부풀려진다(선택 서열 10강에서 다룬다).</li>
-<li>2차원 행렬곱으로 쓰려면 <code>onehot.reshape(5, 240) @ onehot.reshape(5, 240).T</code>처럼 축을 합쳐야 한다. einsum은 축 이름만으로 같은 계산을 적는다. Transformer의 attention 코드에서 이 표기를 자주 만난다(선택 서열 2강).</li>
+<li>F000 가족 4개끼리는 60자리 중 54개 이상이 같다. 다른 가족 서열과는 25개 안팎이다. 이렇게 거의 같은 서열이 학습용과 시험용에 나뉘어 들어가면 점수가 부풀려진다(나중에 여는 강의에서 다룬다).</li>
+<li>2차원 행렬곱으로 쓰려면 <code>onehot.reshape(5, 240) @ onehot.reshape(5, 240).T</code>처럼 축을 합쳐야 한다. einsum은 축 이름만으로 같은 계산을 적는다. Transformer의 attention 코드에서 이 표기를 자주 만난다.</li>
 </ul>
 <h2>그림과 표로 보기</h2>
 <p>이 강의만의 그림은 없다. 표본 닮음 표의 그림은 7주 3강의 <code>m2_s_similarity.png</code>를 다시 본다.</p>
@@ -278,7 +278,7 @@ True
 </tbody>
 </table>
 <h2>따라 해 보기</h2>
-<p><code>M2_S_einsum맛보기_실습.ipynb</code> (코드 셀 6개와 연습문제, 약 20분)</p>
+<p><code>기초보충_표의_방향에_이름을_붙여_곱하고_더하기_실습.ipynb</code> (코드 셀 6개와 연습문제, 약 20분)</p>
 <ol>
 <li>einsum 셀마다 "출력에 없는 글자"에 동그라미를 친 뒤 결과 shape를 적고 실행한다.</li>
 <li>3절 <code>same</code> 표에서 가족끼리 같은 수가 몇일지 짐작한다(<code>공통/data/README.md</code> 2절: 가족끼리 모티프 밖 염기 3개씩만 다르다).</li>
@@ -388,7 +388,7 @@ True
 <li>입력에 있고 출력에 없는 이름은 곱해 더해져 사라진다. 출력의 이름은 남는다.</li>
 <li>줄이기(<code>"sg-&gt;g"</code>), 내적(<code>"i,i-&gt;"</code>), 행렬곱(<code>"sg,tg-&gt;st"</code>), 전치(<code>"sg-&gt;gs"</code>)가 모두 같은 규칙이다.</li>
 <li>축이 셋 이상이어도 이름만으로 적는다. <code>"blc,rlc-&gt;br"</code>는 자리·염기를 한 번에 더한다.</li>
-<li>다음 강의(9주 2강): 배열 생각 그대로 PyTorch tensor로 넘어간다. einsum은 선택 서열 2강 attention과 심화 A2에서 다시 만난다.</li>
+<li>다음 강의(9주 2강): 배열 생각 그대로 PyTorch tensor로 넘어간다. einsum은 나중에 여는 강의 attention과 나중에 여는 강의에서 다시 만난다.</li>
 </ul>
 <h2>더 읽어 보기</h2>
 <ul>
