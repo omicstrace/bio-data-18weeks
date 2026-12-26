@@ -204,7 +204,8 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 <h3>5-7. 나중에 필요할 때 볼 것</h3>
 <p>지금은 읽지 않아도 됩니다. 아래 일이 생기면 찾아보세요.</p>
 <ul>
-<li><strong>실행하다가 멈췄습니다.</strong> 강의에는 일부러 오류를 내는 셀이 있습니다. 셀 위의 설명에 그렇게 적혀 있으면 정상입니다. 그 아래 셀부터 이어서 실행하세요.</li>
+<li><strong>빨간 오류가 나왔습니다.</strong> 강의에는 일부러 오류를 내는 셀이 있습니다. 셀 위의 설명에 그렇게 적혀 있으면 정상입니다. 그 자리에서 멈췄으면 바로 아래 셀부터 이어서 실행하세요.</li>
+<li><strong>자료 파일을 눈으로 보고 싶습니다.</strong> 첫 셀을 실행한 뒤 화면 왼쪽의 폴더 그림을 누르세요. 이번 주 폴더(1주는 <code>week01</code>) 안의 <code>공통</code> → <code>data</code>에 있습니다. 파일 이름을 두 번 누르면 열립니다.</li>
 <li><strong>시간이 지나 연결이 끊겼습니다.</strong> 첫 셀부터 하던 곳까지 차례로 다시 실행하세요.</li>
 <li><strong>"준비 완료" 대신 주소가 나왔습니다.</strong> 자료를 자동으로 받지 못한 것입니다. 나온 주소를 눌러 ZIP 파일을 받고, 압축을 풀지 않은 채 아래의 파일 선택 단추로 고르세요. 주소가 열리지 않고 404가 보이면 <a href="../%EC%8A%A4%ED%84%B0%EB%94%94_18%EC%A3%BC.html">18주 학습표</a> 맨 아래의 고친 기록을 보고 새 사본을 만드세요. 다른 오류면 몇 분 뒤 첫 셀을 다시 실행하세요.</li>
 <li><strong>맥의 사파리에서 받은 ZIP이 보이지 않습니다.</strong> 사파리가 압축을 저절로 풀었을 수 있습니다. 사파리 메뉴 <strong>설정 → 일반</strong>에서 <strong>다운로드 후 "안전한" 파일 열기</strong>를 끄고 다시 받거나, 크롬으로 받으세요.</li>
@@ -241,8 +242,8 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </tr>
 <tr>
 <td><code>FileNotFoundError: ../공통/data/…</code></td>
-<td>노트북을 다른 폴더로 옮겼습니다</td>
-<td>노트북을 원래 자리(<code>04_강의자료/M?_…/</code>)에 두고 여세요</td>
+<td>Colab: 준비 셀을 실행하지 않았습니다. 내 컴퓨터: 노트북을 다른 폴더로 옮겼습니다</td>
+<td>Colab: 맨 위 준비 셀을 다시 실행하세요. 내 컴퓨터: 노트북을 원래 자리(<code>04_강의자료/M?_…/</code>)에 두고 여세요</td>
 </tr>
 <tr>
 <td>PowerShell에서 <code>Activate.ps1</code>이 막힙니다</td>
@@ -251,13 +252,13 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </tr>
 <tr>
 <td>Colab에 “세션이 너무 많음”이 뜹니다</td>
-<td>앞에서 연 노트북이 아직 켜져 있습니다</td>
+<td>앞에서 연 노트북이 아직 켜져 있습니다. 무료 Colab에서는 하나만 켜져 있어도 이 창이 뜰 수 있습니다</td>
 <td>앞 노트북에서 만든 파일을 먼저 내려받으세요. <strong>세션 관리</strong>를 눌러 그 노트북 줄 오른쪽의 휴지통 단추로 끄고 다시 연결하세요</td>
 </tr>
 <tr>
 <td>그림의 한글이 네모로 나옵니다</td>
 <td>한글 글꼴이 없습니다(주로 Linux·Colab)</td>
-<td>노트북의 그림 셀은 맥 <code>AppleGothic</code>, 윈도우 <code>Malgun Gothic</code>, <code>NanumGothic</code> 가운데 있는 것을 스스로 고릅니다. 셋 다 없으면 네모로 나옵니다. Colab은 새 셀에 <code>!apt -y install fonts-nanum</code> 실행 → 런타임 다시 시작. 숫자와 모양은 그대로라 공부에는 지장이 없습니다. 이 강의의 PNG는 이미 그려져 있어 영향이 없습니다</td>
+<td>노트북의 그림 셀은 맥 <code>AppleGothic</code>, 윈도우 <code>Malgun Gothic</code>, <code>NanumGothic</code> 가운데 있는 것을 스스로 고릅니다. Colab에서는 노트북 위쪽의 글꼴 셀이 한글 글꼴을 받아 옵니다. 네모로 나오면 맨 위 준비 셀과 글꼴 셀을 다시 실행하고, 그림 셀도 다시 실행하세요. 숫자와 모양은 그대로라 공부에는 지장이 없습니다. 이 강의의 PNG는 이미 그려져 있어 영향이 없습니다</td>
 </tr>
 </tbody>
 </table>
@@ -300,7 +301,7 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </code></pre></div>
 
 <p>오류 없이 끝나면 <code>Executing …</code> 두 줄만 나옵니다. 셀에서 오류가 나면 <code>CellExecutionError</code>와 함께 그 셀이 찍힙니다.
-(일부러 오류를 내는 셀에는 <code>raises-exception</code> 표시가 붙어 있어서 멈추지 않습니다.)</p>
+일부러 오류를 내는 셀에는 <code>raises-exception</code>이라는 표시가 붙어 있습니다. 이 명령은 그 셀에서 멈추지 않고 끝까지 실행합니다. VS Code나 JupyterLab 화면에서 모두 실행할 때는 그 셀에서 멈출 수 있습니다.</p>
 <h2>더 볼 곳</h2>
 <ul>
 <li><a href="https://docs.python.org/ko/3/tutorial/">Python 공식 자습서 · 인터프리터와 기초 문법</a></li>

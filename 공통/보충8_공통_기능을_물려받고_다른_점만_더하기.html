@@ -1,0 +1,447 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보충 8강. 공통 기능을 물려받고 다른 점만 더하기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>보충 8강. 공통 기능을 물려받고 다른 점만 더하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/%EB%B3%B4%EC%B6%A98_%EA%B3%B5%ED%86%B5_%EA%B8%B0%EB%8A%A5%EC%9D%84_%EB%AC%BC%EB%A0%A4%EB%B0%9B%EA%B3%A0_%EB%8B%A4%EB%A5%B8_%EC%A0%90%EB%A7%8C_%EB%8D%94%ED%95%98%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p>
+<p><strong>배우는 말</strong> · 상속</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>묶음</td>
+<td>파이썬으로 데이터 다루기</td>
+</tr>
+<tr>
+<td>먼저 볼 강의</td>
+<td>보충 7강 (선택 강의입니다. 보지 않아도 과정을 마칠 수 있습니다)</td>
+</tr>
+<tr>
+<td>난이도·시간</td>
+<td>★★ · 혼자 하면 70분 (읽기 35 · 실습 20 · 문제 15)</td>
+</tr>
+<tr>
+<td>필요한 패키지</td>
+<td>없음 (Python에 처음부터 들어 있는 것만 씁니다)</td>
+</tr>
+<tr>
+<td>실습 파일</td>
+<td><code>보충8_공통_기능을_물려받고_다른_점만_더하기_실습.ipynb</code>(실습 노트북)</td>
+</tr>
+</tbody>
+</table>
+<h2>시작하기 전에 확인하기</h2>
+<p>보충 7강에서 배운 것입니다. 답을 가리고 먼저 답해 봅니다.</p>
+<ol>
+<li><code>__init__</code>은 언제 불리나요?</li>
+<li><code>self.km = km</code>은 무슨 일을 하나요?</li>
+<li><code>a.rate(2.0)</code>을 길게 쓰면?</li>
+</ol>
+<p>답: ① 인스턴스를 만들 때(<code>Enzyme(...)</code>) 자동으로 한 번 ② 바로 이 객체에 <code>km</code>이라는 속성을 답니다 ③ <code>Enzyme.rate(a, 2.0)</code>.
+하나라도 막히면 보충 7강을 다시 보세요.</p>
+<h2>오늘의 질문</h2>
+<p>비슷한 클래스 여럿에서 같은 코드를 되풀이하지 않으려면 어떻게 하나요?</p>
+<h2>오늘의 목표</h2>
+<ul>
+<li>부모 클래스를 물려받는 자식 클래스를 만들고, 자식이 무엇을 거저 얻는지 말합니다.</li>
+<li><code>Sequence</code>를 물려받는 <code>DNA</code>·<code>RNA</code>·<code>Protein</code> 클래스를 만들고 <code>transcribe()</code>로 다른 객체를 돌려줍니다.</li>
+<li><code>super().__init__(...)</code>으로 자식만의 속성을 더합니다.</li>
+</ul>
+<h2>연구하다 이런 일이 있다면</h2>
+<p>DNA, RNA, 단백질 서열을 다룹니다. 셋 다 이름이 있고 글자의 줄이고 길이를 잽니다.
+처음에는 클래스 세 개를 따로 썼습니다. 길이를 재는 코드를 세 번 썼습니다.
+"허용되지 않는 글자를 막자"는 결정이 나자 세 곳을 모두 고쳐야 했습니다. 한 곳을 빠뜨렸습니다.</p>
+<p>실험실의 표준 절차서처럼 공통 절차는 한 곳에 두고, 시료 종류마다 다른 점만 덧붙이면 됩니다.
+코드에서는 이것을 상속이라고 합니다.</p>
+<h2>하나씩 알아보기</h2>
+<h3>1. 물려받기를 가장 작게</h3>
+<p>먼저 서열과 이름만 담는 부모 클래스를 만듭니다. 자식 <code>Peptide</code>는 괄호 안에 부모 이름을 적기만 합니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 준비: 보충 7강에서 배운 문법(클래스, __init__, self, 메서드)으로 새로 만든다</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Seq</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Peptide</span><span class="p">(</span><span class="n">Seq</span><span class="p">):</span>      <span class="c1"># 괄호 안이 부모</span>
+    <span class="k">pass</span>                 <span class="c1"># 더 쓸 것이 없다는 뜻</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">Peptide</span><span class="p">(</span><span class="s2">"MKT"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">seq</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Peptide</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Seq</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>MKT 3
+True True
+</code></pre></div>
+
+<ul>
+<li><code>Peptide</code>에는 <code>__init__</code>도 <code>size</code>도 없습니다. 부모 <code>Seq</code>의 것을 그대로 씁니다. 이것을 상속(inheritance)이라고 합니다.</li>
+<li><code>pass</code>는 "여기에는 아무것도 없다"는 자리 채우기입니다.</li>
+<li><code>isinstance(x, Seq)</code>는 "<code>x</code>가 <code>Seq</code>의 한 종류인가"를 묻습니다. 자식 객체는 부모의 한 종류입니다.</li>
+</ul>
+<h3>2. 부모에게 확인 일을 맡기기: 부품 세 개</h3>
+<p>완성된 <code>Sequence</code> 클래스를 보기 전에, 그 안에서 쓰는 부품을 하나씩 해 봅니다.</p>
+<p><strong>부품 1. 허용 안 되는 글자 찾기.</strong> <code>set(문자열)</code>은 글자의 종류만 모읍니다. <code>-</code>는 "왼쪽에는 있고 오른쪽에는 없는 것"입니다(차집합, 3주 5강 1절).</p>
+<div class="codehilite"><pre><span></span><code><span class="n">allowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACGTN"</span><span class="p">)</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ATGX"</span><span class="p">)</span> <span class="o">-</span> <span class="n">allowed</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bad</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"허용 안 되는 글자가 있다"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>{'X'} ['X']
+허용 안 되는 글자가 있다
+</code></pre></div>
+
+<ul>
+<li><code>sorted(bad)</code>는 집합(set)을 정렬한 리스트(list)로 바꿉니다.</li>
+<li><code>if bad:</code> 빈 집합은 거짓, 하나라도 있으면 참입니다.</li>
+</ul>
+<p><strong>부품 2. 클래스 속성.</strong> <code>self.</code> 없이 클래스 바로 아래 적은 값은 클래스의 모든 인스턴스가 함께 씁니다. 자식이 같은 이름으로 다시 적으면 자식 것이 이깁니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="p">:</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="s2">"?"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">alphabet</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="s2">"ACGT"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Base</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">(),</span> <span class="n">Child</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">())</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>? ACGT
+</code></pre></div>
+
+<ul>
+<li><code>show</code>는 <code>Base</code>에 한 번만 썼습니다. 그런데 <code>Child</code> 객체에서는 <code>Child</code>의 <code>alphabet</code>을 봅니다. 부모는 틀을, 자식은 값을 정합니다.</li>
+</ul>
+<p><strong>부품 3. 특별 메서드 <code>__len__</code>.</strong> 밑줄 두 개로 둘러싼 이름은 Python이 특별한 때 부릅니다. <code>__len__</code>을 만들면 <code>len(객체)</code>를 쓸 수 있습니다. 문자열의 <code>.upper()</code>는 대문자로 바꾼 새 문자열을 줍니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Strand</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+<span class="n">s</span> <span class="o">=</span> <span class="n">Strand</span><span class="p">(</span><span class="s2">"acgt"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">seq</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ACGT 4
+</code></pre></div>
+
+<h3>3. 부품을 모아 Sequence → DNA, RNA, Protein</h3>
+<p>DNA·RNA·단백질 서열은 공통점이 많습니다. 이름이 있고, 글자의 줄이고, 길이를 잽니다. 다른 점은 허용되는 글자와 할 수 있는 일입니다.
+공통 부분을 부모 클래스 <code>Sequence</code>에 두고, 자식 클래스가 물려받습니다(상속, 상속).</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sequence</span><span class="p">:</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>                      <span class="c1"># 허용 글자. 자식 클래스가 채운다</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq_id</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+        <span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seq</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq_id</span><span class="si">}</span><span class="s2">: 빈 서열이다"</span><span class="p">)</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">alphabet</span>
+        <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq_id</span><span class="si">}</span><span class="s2">: 허용되지 않는 글자 </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq_id</span> <span class="o">=</span> <span class="n">seq_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                    <span class="c1"># len(객체)가 부르는 메서드</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                   <span class="c1"># 객체를 찍을 때 보이는 모습</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">seq_id</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2"> letters)"</span>
+</code></pre></div>
+
+<ul>
+<li><code>alphabet</code>은 부품 2의 클래스 속성입니다. 자식 클래스가 채웁니다.</li>
+<li><code>__init__</code>은 부품 1로 입력 약속을 확인합니다(4주 2강 3절). 허용 안 되는 글자가 있으면 객체를 만들지 않고 <code>raise</code>로 오류를 냅니다.</li>
+<li><code>__len__</code>은 부품 3입니다. <code>__repr__</code>은 <strong>안은 읽지 않아도 되는 도구</strong>입니다. 객체를 <code>print</code>하면 <code>DNA('promoter_1', 17 letters)</code>처럼 "클래스 이름(ID, 글자 수)" 꼴로 보이게 한다는 것만 알면 됩니다. 궁금하면: <code>type(self).__name__</code>은 이 객체의 클래스 이름이고, <code>!r</code>은 따옴표까지 붙여 보여 달라는 뜻입니다.</li>
+</ul>
+<p>자식 클래스에서 새로 쓰는 문자열 도구 두 개를 먼저 해 봅니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">dna</span> <span class="o">=</span> <span class="s2">"ATGGC"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dna</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">),</span> <span class="n">dna</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="s2">"U"</span><span class="p">),</span> <span class="n">dna</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>2 AUGGC ATGGC
+</code></pre></div>
+
+<ul>
+<li><code>.count("G")</code>는 <code>G</code>가 몇 번 나오는지 셉니다. <code>.replace("T", "U")</code>는 <code>T</code>를 <code>U</code>로 바꾼 <strong>새 문자열</strong>을 줍니다. 원본 <code>dna</code>는 그대로입니다(문자열은 불변).</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DNA</span><span class="p">(</span><span class="n">Sequence</span><span class="p">):</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACGTN"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">gc_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">transcribe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                 <span class="c1"># 코딩 가닥 DNA → 같은 서열의 RNA(T를 U로). 주형 가닥이면 먼저 역상보해야 한다</span>
+        <span class="k">return</span> <span class="n">RNA</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq_id</span> <span class="o">+</span> <span class="s2">"_rna"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="s2">"U"</span><span class="p">))</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RNA</span><span class="p">(</span><span class="n">Sequence</span><span class="p">):</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACGUN"</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Protein</span><span class="p">(</span><span class="n">Sequence</span><span class="p">):</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACDEFGHIKLMNPQRSTVWY"</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>class DNA(Sequence):</code> 괄호 안이 부모입니다. <code>DNA</code>는 <code>__init__</code>을 따로 쓰지 않았으므로 부모의 것을 그대로 씁니다.</li>
+<li><code>gc_content()</code>는 전체 길이로 나눕니다. <code>N</code>(어떤 염기인지 못 읽은 자리)도 분모에 들어가므로 <code>N</code>이 많으면 비율이 낮게 나옵니다. <code>N</code>을 빼고 셀지는 4주 2강처럼 분석 목적에 맞게 정합니다. 빈 서열은 <code>Sequence</code>가 미리 막으므로 0으로 나누는 일은 없습니다.</li>
+<li><code>transcribe()</code>는 자기 자신을 바꾸지 않고 새 <code>RNA</code> 객체를 돌려줍니다. 원본 DNA는 그대로입니다(4주 2강 2절의 부작용 없는 함수).</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"promoter_1"</span><span class="p">,</span> <span class="s2">"ttgacaATGCGTATAAT"</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">transcribe</span><span class="p">()</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Protein</span><span class="p">(</span><span class="s2">"pep_1"</span><span class="p">,</span> <span class="s2">"MKTAYIAK"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">DNA</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>DNA('promoter_1', 17 letters) RNA('promoter_1_rna', 17 letters) Protein('pep_1', 8 letters)
+17 0.294 UUGACAAUGCGUAUAAU
+True False
+</code></pre></div>
+
+<ul>
+<li>소문자로 넣은 글자도 <code>upper()</code> 덕분에 대문자로 저장됐습니다.</li>
+<li><code>isinstance(d, Sequence)</code>가 <code>True</code>입니다. DNA는 Sequence의 한 종류입니다(is-a). 단백질은 DNA가 아닙니다.</li>
+</ul>
+<p>약속이 깨진 입력과, 없는 기능을 부른 경우를 봅니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">DNA</span><span class="p">(</span><span class="s2">"bad_read"</span><span class="p">,</span> <span class="s2">"ATGXU"</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>ValueError: bad_read: 허용되지 않는 글자 ['U', 'X']
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="n">p</span><span class="o">.</span><span class="n">gc_content</span><span class="p">()</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>AttributeError: 'Protein' object has no attribute 'gc_content'
+</code></pre></div>
+
+<ul>
+<li>첫 오류는 <code>__init__</code>의 확인이 냈습니다. DNA에 <code>X</code>와 <code>U</code>는 없습니다.</li>
+<li>둘째 오류: <code>Protein</code>에는 <code>gc_content</code>가 없습니다. 메서드는 자기 클래스와 부모 클래스에서만 찾습니다. 단백질에 GC 함량은 뜻이 없으니 맞는 결과입니다.</li>
+</ul>
+<p>자식이 자기 속성을 더하려면 <code>__init__</code>을 새로 쓰고, 그 안에서 <code>super().__init__(...)</code>으로 부모의 준비 작업을 먼저 부릅니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Primer</span><span class="p">(</span><span class="n">DNA</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq_id</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">tm</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">seq_id</span><span class="p">,</span> <span class="n">seq</span><span class="p">)</span>   <span class="c1"># 부모의 확인·저장을 먼저 한다</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tm</span> <span class="o">=</span> <span class="n">tm</span>                    <span class="c1"># 프라이머만의 속성: 녹는 온도(°C)</span>
+
+<span class="n">fwd</span> <span class="o">=</span> <span class="n">Primer</span><span class="p">(</span><span class="s2">"fwd_1"</span><span class="p">,</span> <span class="s2">"AGCTTGCATGCC"</span><span class="p">,</span> <span class="n">tm</span><span class="o">=</span><span class="mf">58.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fwd</span><span class="p">,</span> <span class="n">fwd</span><span class="o">.</span><span class="n">tm</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fwd</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>Primer('fwd_1', 12 letters) 58.2 0.583
+</code></pre></div>
+
+<ul>
+<li><code>Primer</code>는 <code>DNA</code>를 물려받으므로 <code>gc_content()</code>도 그대로 씁니다. 부모의 부모(<code>Sequence</code>)의 <code>__repr__</code>도 씁니다.</li>
+<li>모든 관계를 이렇게 물려받기로 만들지는 않습니다. "~을 가진다" 관계는 보충 9강 1절의 조합으로 만듭니다.</li>
+</ul>
+<blockquote>
+<p><strong>중간 멈춤</strong> 지금까지 계산한 값 하나와 그 뜻을 적습니다. 다음에 시작할 때는 해당 출력이 나온 이유를 설명하고 이어갑니다.</p>
+</blockquote>
+<h2>그림과 표로 보기</h2>
+<p>해당 없음(새 그림 없음. 상속과 조합을 나란히 그린 그림은 보충 9강에 있습니다). 표로 모읍니다.</p>
+<table>
+<thead>
+<tr>
+<th>쓰는 것</th>
+<th>뜻</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class 자식(부모):</code></td>
+<td>부모의 속성·메서드를 물려받습니다</td>
+<td><code>class DNA(Sequence):</code></td>
+</tr>
+<tr>
+<td>클래스 속성</td>
+<td>클래스 전체가 함께 쓰는 값. 자식이 다시 정할 수 있습니다</td>
+<td><code>alphabet = set("ACGTN")</code></td>
+</tr>
+<tr>
+<td>특별 메서드</td>
+<td>Python이 특별한 때 부릅니다</td>
+<td><code>__len__</code> → <code>len(d)</code></td>
+</tr>
+<tr>
+<td><code>super().__init__(...)</code></td>
+<td>부모의 준비 작업을 먼저 부릅니다</td>
+<td><code>Primer(seq_id, seq, tm)</code></td>
+</tr>
+</tbody>
+</table>
+<h2>네 가지 질문으로 코드 읽기</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바뀌는 값(state)</td>
+<td>인스턴스 속성 <code>d.seq</code>, <code>d.seq_id</code>, <code>fwd.tm</code>. 클래스 속성 <code>alphabet</code>은 클래스 전체가 함께 씁니다</td>
+</tr>
+<tr>
+<td>데이터의 모양(shape)</td>
+<td>객체의 "모양"은 어떤 속성을 가졌는가입니다: <code>DNA</code> = <code>seq_id</code> + <code>seq</code>, <code>Primer</code> = <code>seq_id</code> + <code>seq</code> + <code>tm</code></td>
+</tr>
+<tr>
+<td>넣는 것과 나오는 것</td>
+<td><code>Sequence(seq_id, seq)</code>: 허용 안 되는 글자가 있으면 <code>ValueError</code>. <code>DNA.transcribe()</code>: DNA 객체 → 새 RNA 객체(원본 그대로). <code>gc_content()</code>: DNA → 0–1 사이 비율</td>
+</tr>
+<tr>
+<td>내 연구에 맞게 바꿀 곳</td>
+<td>종류가 여럿인 대상(표본 종류, 서열 종류)의 공통 부분을 부모 클래스로 올리고, 다른 값(<code>alphabet</code> 같은 것)과 다른 일만 자식에 둡니다</td>
+</tr>
+</tbody>
+</table>
+<h2>따라 해 보기</h2>
+<p><code>보충8_공통_기능을_물려받고_다른_점만_더하기_실습.ipynb</code> (본문 코드 셀 11개, 약 20분)</p>
+<ol>
+<li>노트북을 여세요. Colab이면 맨 위 준비 셀을 실행해 "준비 완료"를 보세요. 내 컴퓨터라면 커널이 <code>.venv</code>인지 확인하세요. 위에서부터 차례로 실행하세요.</li>
+<li>3절 출력(<code>print(d, r, p)</code>)과 두 오류 셀의 마지막 줄을 실행 전에 짐작하세요.</li>
+<li>하나 바꿔 보기: <code>Protein</code>에 아미노산 개수를 세는 메서드 <code>count(self, aa)</code>를 더해 <code>p.count("K")</code>가 2인지 확인하세요. 그다음 <code>Sequence</code>에 같은 메서드를 옮기면 <code>DNA</code>에서도 <code>d.count("A")</code>가 되는지 보세요. 클래스를 고친 뒤에는 그 셀부터 아래로 다시 실행해야 합니다.</li>
+</ol>
+<h2>자주 하는 실수</h2>
+<table>
+<thead>
+<tr>
+<th>증상(오류의 마지막 줄 또는 이상한 출력)</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AttributeError: 'Primer' object has no attribute 'seq'</code></td>
+<td>자식의 <code>__init__</code>에서 <code>super().__init__(...)</code>을 부르지 않았습니다. 부모가 채우던 속성이 없습니다</td>
+<td>자식 <code>__init__</code>의 첫 줄에 <code>super().__init__(seq_id, seq)</code></td>
+</tr>
+<tr>
+<td><code>AttributeError: 'Protein' object has no attribute 'gc_content'</code></td>
+<td>그 클래스와 부모 클래스에 없는 메서드를 불렀습니다</td>
+<td>메서드를 어느 클래스에 두었는지 봅니다. 모든 자식이 써야 하면 부모에 둡니다</td>
+</tr>
+<tr>
+<td>허용 글자인데 모두 <code>ValueError</code>가 납니다</td>
+<td>자식에서 <code>alphabet</code>을 채우지 않아 부모의 빈 집합이 쓰였습니다</td>
+<td>자식 클래스에 <code>alphabet = set(...)</code>을 적습니다</td>
+</tr>
+<tr>
+<td>클래스를 고쳤는데 결과가 그대로입니다</td>
+<td>고치기 전에 만든 객체를 계속 쓰고 있습니다</td>
+<td>클래스 셀부터 아래로 다시 실행합니다</td>
+</tr>
+</tbody>
+</table>
+<h2>막힐 때</h2>
+<p>아래 순서대로 합니다.</p>
+<ol>
+<li><strong>오류의 마지막 줄을 읽습니다.</strong> 이 강의에서는 <code>ValueError</code>(허용 안 되는 글자)와 <code>AttributeError</code>(그 속성·메서드가 없습니다)가 많습니다.</li>
+<li><strong>위 "자주 하는 실수" 표에서 같은 오류 메시지를 찾습니다.</strong></li>
+<li><strong>처음부터 다시 실행합니다.</strong> Colab 메뉴에서 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>을 누릅니다. 맨 위 준비 셀부터 다시 실행됩니다. 파일을 찾지 못한다는 <code>FileNotFoundError</code>도 대개 이렇게 풀립니다. 모두 실행은 <strong>일부러 오류를 내는 셀</strong>(연습문제 3 "고치기 전" 등)에서 멈출 수 있습니다. 그 오류는 정상입니다. 멈췄으면 바로 아래 셀을 누르고 거기서부터 이어 실행합니다(Colab <strong>런타임 → 셀 및 하위 셀 실행</strong>, VS Code <code>Execute Cell and Below</code>, JupyterLab <code>Run → Run Selected Cell and All Below</code>). 3절의 <code>DNA</code>·<code>Protein</code> 셀은 바로 위의 <code>Sequence</code> 셀이, <code>Primer</code> 셀은 <code>DNA</code> 셀이 먼저 실행돼야 합니다. 순서가 어긋나면 <code>NameError: name 'Sequence' is not defined</code>가 납니다. 3절의 오류 셀 두 개는 일부러 오류를 냅니다.</li>
+<li><strong>바로 앞 셀의 객체를 찍어 봅니다.</strong> <code>print(type(d), d.seq)</code>, <code>print(vars(fwd))</code>, <code>print(isinstance(fwd, DNA))</code>.</li>
+<li><strong>그래도 안 되면 앞 강의로 돌아갑니다.</strong> 클래스·<code>self</code>는 보충 7강 2절, 입력 확인과 <code>raise</code>는 4주 2강 3절, 집합 차집합은 3주 5강 1절을 다시 봅니다.</li>
+</ol>
+<h2>연습문제</h2>
+<p>먼저 준비 문제입니다. 모두 "한 줄만 바꾸기"입니다. 아래 코드를 노트북의 준비 문제 칸에 붙여 넣고, 말한 한 줄만 바꿔 실행하세요. 본문 셀을 위에서부터 먼저 실행해 둡니다.</p>
+<ul>
+<li><strong>준비 문제 1.</strong> <code>Peptide("MKT")</code>를 <code>Peptide("MKTAY")</code>로 바꾸세요. 첫 줄은?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="n">Peptide</span><span class="p">(</span><span class="s2">"MKT"</span><span class="p">)</span>      <span class="c1"># 이 줄을 바꾼다</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">seq</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+</code></pre></div>
+
+<ul>
+<li><strong>준비 문제 2.</strong> <code>set("ATGX")</code>를 <code>set("ATGC")</code>로 바꾸세요. <code>if</code> 안의 줄이 찍히나요?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">allowed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACGTN"</span><span class="p">)</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ATGX"</span><span class="p">)</span> <span class="o">-</span> <span class="n">allowed</span>      <span class="c1"># 이 줄을 바꾼다</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bad</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"허용 안 되는 글자가 있다"</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>준비 문제 3.</strong> 3절의 DNA 서열을 <code>"ggccat"</code>으로 바꾸세요. 둘째 줄에 무엇이 찍히나요?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"promoter_1"</span><span class="p">,</span> <span class="s2">"ttgacaATGCGTATAAT"</span><span class="p">)</span>     <span class="c1"># 이 줄을 바꾼다</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">transcribe</span><span class="p">()</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Protein</span><span class="p">(</span><span class="s2">"pep_1"</span><span class="p">,</span> <span class="s2">"MKTAYIAK"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">DNA</span><span class="p">))</span>
+</code></pre></div>
+
+<p>이제 본 문제입니다.</p>
+<ol>
+<li>(예측형) 3절의 <code>DNA</code> 클래스로 실행하세요. 한 줄의 출력을 적으세요.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">d2</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"atgcgc"</span><span class="p">)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">transcribe</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="n">r2</span><span class="o">.</span><span class="n">seq</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">r2</span><span class="p">,</span> <span class="n">DNA</span><span class="p">))</span>
+</code></pre></div>
+
+<ol start="2">
+<li>(예측형) 한 줄의 출력을 적으세요.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sample</span><span class="p">:</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="s2">"unknown"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">label</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"group "</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">group</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Control</span><span class="p">(</span><span class="n">Sample</span><span class="p">):</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="s2">"control"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Sample</span><span class="p">()</span><span class="o">.</span><span class="n">label</span><span class="p">(),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">Control</span><span class="p">()</span><span class="o">.</span><span class="n">label</span><span class="p">())</span>
+</code></pre></div>
+
+<ol start="3">
+<li>(고치기형) 프라이머 클래스를 새로 썼는데 길이를 재면 오류가 납니다. 고치세요.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Primer2</span><span class="p">(</span><span class="n">DNA</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq_id</span><span class="p">,</span> <span class="n">seq</span><span class="p">,</span> <span class="n">tm</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tm</span> <span class="o">=</span> <span class="n">tm</span>
+
+<span class="nb">len</span><span class="p">(</span><span class="n">Primer2</span><span class="p">(</span><span class="s2">"rev_1"</span><span class="p">,</span> <span class="s2">"ggatcc"</span><span class="p">,</span> <span class="n">tm</span><span class="o">=</span><span class="mf">55.0</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>AttributeError: 'Primer2' object has no attribute 'seq'
+</code></pre></div>
+
+<ol start="4">
+<li>(내 데이터에 적용) 내 연구에서 "종류는 다르지만 공통 틀이 있는 대상" 두 가지를 골라 부모 클래스 하나와 자식 클래스 하나를 써 보세요. 자식은 <code>super().__init__</code>으로 속성 하나를 더합니다.
+   내 데이터가 없으면 부모 <code>Sample</code>(표본 ID), 자식 <code>TreatedSample</code>(약물 농도 추가)로 답해도 됩니다.</li>
+</ol>
+<h2>오늘 배운 것 정리</h2>
+<ul>
+<li>상속은 "~의 한 종류다"(Sequence → DNA). 공통 코드는 부모에 한 번만 씁니다.</li>
+<li>클래스 속성은 클래스 전체가 함께 쓰고, 자식이 다시 정할 수 있습니다.</li>
+<li><code>__len__</code> 같은 특별 메서드는 <code>len()</code> 같은 기본 기능이 부릅니다.</li>
+<li>자식이 속성을 더하면 <code>super().__init__(...)</code>을 먼저 부릅니다.</li>
+<li>다음 강의(보충 9강): "~을 가진다" 관계를 조합으로 만들고, 기록용 클래스를 <code>@dataclass</code>로 짧게 씁니다.</li>
+</ul>
+<h2>더 읽어 보기</h2>
+<ul>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾습니다.</li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>새로 만든 부분: <code>Seq</code>·<code>Peptide</code>, <code>Sequence</code>·<code>DNA</code>·<code>RNA</code>·<code>Protein</code>·<code>Primer</code>, <code>Sample</code>·<code>TreatedSample</code> 예제, 연습문제와 해설, 실습 노트북 2개.</li>
+<li>데이터: 파일을 쓰지 않습니다. 서열, 녹는 온도, 농도는 예시로 지어낸 값입니다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>

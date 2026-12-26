@@ -1,0 +1,462 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보충 9강. 물려받는 대신 부품을 모아 만들기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>보충 9강. 물려받는 대신 부품을 모아 만들기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/%EB%B3%B4%EC%B6%A99_%EB%AC%BC%EB%A0%A4%EB%B0%9B%EB%8A%94_%EB%8C%80%EC%8B%A0_%EB%B6%80%ED%92%88%EC%9D%84_%EB%AA%A8%EC%95%84_%EB%A7%8C%EB%93%A4%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p>
+<p><strong>배우는 말</strong> · 조합(composition), 데이터 클래스(dataclass)</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>묶음</td>
+<td>파이썬으로 데이터 다루기</td>
+</tr>
+<tr>
+<td>먼저 볼 강의</td>
+<td>보충 8강 (선택 강의입니다. 보지 않아도 과정을 마칠 수 있습니다)</td>
+</tr>
+<tr>
+<td>난이도·시간</td>
+<td>★★ · 혼자 하면 70분 (읽기 25 · 실습 25 · 문제 20)</td>
+</tr>
+<tr>
+<td>필요한 패키지</td>
+<td>표준 라이브러리만 (<code>dataclasses</code>, <code>csv</code>)</td>
+</tr>
+<tr>
+<td>실습 파일</td>
+<td><code>보충9_물려받는_대신_부품을_모아_만들기_실습.ipynb</code>(실습 노트북)</td>
+</tr>
+</tbody>
+</table>
+<h2>시작하기 전에 확인하기</h2>
+<p>보충 7강·8강에서 배운 것입니다. 답을 가리고 먼저 답해 봅니다.</p>
+<ol>
+<li><code>a.rate(2.0)</code>은 무엇의 줄임말인가요?</li>
+<li><code>class DNA(Sequence):</code>에서 괄호 안의 <code>Sequence</code>는 무엇인가요?</li>
+<li><code>__init__</code> 안에서 <code>self.name = name</code> 대신 <code>name = name</code>이라고 쓰면 어떻게 되나요?</li>
+</ol>
+<p>답: ① <code>Enzyme.rate(a, 2.0)</code> ② 부모 클래스(DNA가 물려받는 클래스) ③ 객체에 <code>name</code> 속성이 붙지 않습니다. 나중에 <code>a.name</code>을 찾으면 <code>AttributeError</code>가 납니다.
+하나라도 막히면 보충 7강·8강을 다시 보세요.</p>
+<h2>오늘의 질문</h2>
+<p>"~을 가진다" 관계는 어떻게 클래스로 만들고, 값을 담는 것이 주인인 클래스는 어떻게 짧게 쓰나요?</p>
+<h2>오늘의 목표</h2>
+<ul>
+<li>다른 객체를 속성으로 가져서 더 큰 객체를 만듭니다(조합). 부품을 갈아 끼워 비교합니다.</li>
+<li>PyTorch 모델 코드가 "상속 한 번 + 조합"이라는 같은 문법이라는 것을 미리 봅니다.</li>
+<li><code>@dataclass</code>로 표본 기록 클래스를 짧게 쓰고, 파일의 60줄을 기록 객체 60개로 읽습니다.</li>
+</ul>
+<h2>연구하다 이런 일이 있다면</h2>
+<p>GFP 발현 컨스트럭트를 두 개 만듭니다. 코딩 서열은 같고, 프로모터만 강한 것과 약한 것으로 바꿔 끼웁니다.
+실험 노트에는 "c1 = 강한 프로모터 + GFP, c2 = 약한 프로모터 + GFP"라고 적습니다.</p>
+<p>컨스트럭트는 DNA의 한 종류일까요? 그렇게 볼 수도 있습니다. 하지만 실험하는 사람의 머릿속에서 컨스트럭트는 <strong>부품을 가진</strong> 물건입니다.
+프로모터를 갈아 끼우고, 코딩 서열을 갈아 끼웁니다. 부품은 그대로 두고 조합만 바꿉니다.</p>
+<p>표본 기록도 비슷한 고민이 있습니다. 3주 3강에서는 딕셔너리(dict)로 적었습니다. 열 이름을 잘못 쓰면 다른 칸이 새로 생겨도 모릅니다.
+오늘은 부품을 가지는 클래스와, 값을 담는 기록용 클래스를 만듭니다.</p>
+<h2>하나씩 알아보기</h2>
+<h3>1. 물려받기보다 가지기: 조합</h3>
+<p>보충 8강 3절의 <code>Sequence</code>와 <code>DNA</code>를 다시 만듭니다. 이 강의만 열어도 실행되도록 첫 셀에 넣었습니다. 이 강의에서 쓰지 않는 <code>transcribe()</code>와 <code>RNA</code>·<code>Protein</code>은 뺐습니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 준비: 보충 7강·8강에서 만든 것 (Sequence, DNA)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sequence</span><span class="p">:</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seq_id</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+        <span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">alphabet</span>
+        <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seq_id</span><span class="si">}</span><span class="s2">: 허용되지 않는 글자 </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq_id</span> <span class="o">=</span> <span class="n">seq_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">seq_id</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2"> letters)"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DNA</span><span class="p">(</span><span class="n">Sequence</span><span class="p">):</span>
+    <span class="n">alphabet</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"ACGTN"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">gc_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">DNA</span><span class="p">(</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"atgc"</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>DNA('check', 4 letters)
+</code></pre></div>
+
+<ul>
+<li><code>DNA</code>는 <code>Sequence</code>를 물려받습니다(상속, 보충 8강 3절). 마지막 줄은 두 클래스가 잘 만들어졌는지 확인하는 줄입니다.</li>
+</ul>
+<p>모든 관계가 "~의 한 종류다"는 아닙니다. 발현 컨스트럭트는 DNA의 한 종류라기보다 <strong>프로모터와 코딩 서열을 가진</strong> 물건입니다.
+다른 객체를 속성으로 가져서 더 큰 객체를 만드는 것을 조합(composition)이라고 합니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Construct</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""발현 컨스트럭트 = 프로모터 + 코딩 서열. DNA 객체 두 개를 가진다."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">promoter</span><span class="p">,</span> <span class="n">cds</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">promoter</span> <span class="o">=</span> <span class="n">promoter</span>     <span class="c1"># DNA 객체</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cds</span> <span class="o">=</span> <span class="n">cds</span>               <span class="c1"># DNA 객체</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">full</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">DNA</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">promoter</span><span class="o">.</span><span class="n">seq</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">cds</span><span class="o">.</span><span class="n">seq</span><span class="p">)</span>
+
+<span class="n">strong</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"pStrong"</span><span class="p">,</span> <span class="s2">"TTGACAATTAATCATCGGCTCGTATAATG"</span><span class="p">)</span>
+<span class="n">weak</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"pWeak"</span><span class="p">,</span> <span class="s2">"TTTACAATTAATAATAAACTCGTATGTTG"</span><span class="p">)</span>
+<span class="n">gfp_5p</span> <span class="o">=</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"gfp_5p"</span><span class="p">,</span> <span class="s2">"ATGAGTAAAGGAGAAGAACTTTTC"</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><code>class Construct:</code> 괄호가 없습니다. 아무것도 물려받지 않습니다.</li>
+<li><code>self.promoter</code>, <code>self.cds</code>에 DNA 객체를 답니다. 속성 값이 숫자나 글자가 아니라 객체여도 됩니다.</li>
+<li><code>full()</code>은 두 부품의 <code>.seq</code>(글자)를 이어 붙여 새 DNA 객체를 만듭니다.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">c1</span> <span class="o">=</span> <span class="n">Construct</span><span class="p">(</span><span class="s2">"c1"</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">gfp_5p</span><span class="p">)</span>
+<span class="n">c2</span> <span class="o">=</span> <span class="n">Construct</span><span class="p">(</span><span class="s2">"c2"</span><span class="p">,</span> <span class="n">weak</span><span class="p">,</span> <span class="n">gfp_5p</span><span class="p">)</span>     <span class="c1"># 프로모터만 바꿔 끼웠다</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">full</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">full</span><span class="p">()</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c2</span><span class="o">.</span><span class="n">full</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c2</span><span class="o">.</span><span class="n">full</span><span class="p">()</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">cds</span> <span class="ow">is</span> <span class="n">c2</span><span class="o">.</span><span class="n">cds</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>DNA('c1', 53 letters) 0.34
+DNA('c2', 53 letters) 0.264
+True
+</code></pre></div>
+
+<ul>
+<li><code>Construct</code>는 <code>DNA</code>를 물려받지 않았습니다. 대신 <code>self.promoter</code>, <code>self.cds</code>에 DNA 객체를 가집니다.</li>
+<li>프로모터만 바꿔 끼워도 <code>Construct</code> 코드는 그대로입니다. 바꿔 끼우는 부품이 같은 모습(<code>.seq</code>를 가진 DNA)이기 때문입니다. 겉에서 쓰는 방법이 같으면 안쪽 부품은 바꿔도 됩니다. 이런 성질을 교체 가능성(replaceability)이라고 합니다.</li>
+<li><code>c1.cds is c2.cds</code>가 <code>True</code>입니다. 두 컨스트럭트가 같은 DNA 객체를 함께 가리킵니다(3주 1강 2절). <code>full()</code>이 새 객체를 만들 뿐 부품을 변경하지 않으므로 함께 써도 안전합니다.</li>
+</ul>
+<p>이 모양은 모델 학습 강의에서 PyTorch 모델로 그대로 나옵니다. 아래는 미리 보기입니다(읽기용, 실행 안 함). 실습 노트북에는 넣지 않았습니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ExpressionClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>              <span class="c1"># nn.Module을 물려받는다</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_genes</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>                          <span class="c1"># 부모의 준비 작업</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">n_genes</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>   <span class="c1"># 부품을 가진다 (조합)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">act</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>                           <span class="c1"># 입력 x → 출력</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">encoder</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+</code></pre></div>
+
+<ul>
+<li>상속은 딱 한 번, <code>nn.Module</code>에서만 씁니다. 모델의 실제 구조는 <code>__init__</code>에서 부품(층)을 <strong>가지는</strong> 조합으로 만듭니다.</li>
+<li><code>super().__init__()</code>, <code>self.부품 = …</code>, 입력을 받아 출력을 돌려주는 메서드. 보충 7강·8강과 오늘 배운 문법 그대로입니다. 모델 속 부품은 이렇게 조합으로 모읍니다.</li>
+</ul>
+<p>마지막으로, 조합과 상속의 차이를 <code>isinstance</code>로 확인합니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">DNA</span><span class="p">),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">promoter</span><span class="p">,</span> <span class="n">DNA</span><span class="p">))</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>False True
+</code></pre></div>
+
+<ul>
+<li><code>c1</code>은 DNA를 물려받지 않았으므로 DNA의 한 종류가 아닙니다(<code>False</code>). <code>c1</code>이 <strong>가진</strong> 부품 <code>c1.promoter</code>가 DNA입니다(<code>True</code>).</li>
+</ul>
+<h3>2. 기록용 클래스는 dataclass로 짧게</h3>
+<p>표본 기록처럼 "값을 담는 것이 주인" 클래스는 <code>@dataclass</code>를 붙이면 <code>__init__</code>과 <code>__repr__</code>을 자동으로 만들어 줍니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SampleRecord</span><span class="p">:</span>
+    <span class="n">sample_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">batch</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">library_size</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>   <span class="c1"># 표본마다 새 리스트 (4주 2강 1절의 기본값 함정 피하기)</span>
+
+<span class="n">s1</span> <span class="o">=</span> <span class="n">SampleRecord</span><span class="p">(</span><span class="s2">"S01"</span><span class="p">,</span> <span class="s2">"control"</span><span class="p">,</span> <span class="s2">"B1"</span><span class="p">,</span> <span class="mi">25190</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="o">.</span><span class="n">library_size</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>SampleRecord(sample_id='S01', condition='control', batch='B1', library_size=25190, notes=[])
+25.19
+</code></pre></div>
+
+<ul>
+<li><code>@dataclass</code>는 바로 아래 클래스에 기능을 덧붙이는 표시입니다. 이런 <code>@</code> 표시를 데코레이터(decorator)라고 합니다. 지금은 "자동으로 <code>__init__</code>을 만들어 주는 표시"로만 알면 됩니다.</li>
+<li>칸 이름과 종류만 적으면 됩니다. <code>s1.library_size</code>처럼 점으로 꺼냅니다. 딕셔너리의 <code>s["library_size"]</code>보다 짧고, 읽을 때 칸 이름을 잘못 쓰면 <code>AttributeError</code>가 납니다.</li>
+<li><code>notes: list = []</code>로 쓰면 dataclass가 오류를 내서 막아 줍니다. 표본마다 새 리스트(list)가 필요하면 <code>field(default_factory=list)</code>로 씁니다(4주 2강 1절의 기본값 함정).</li>
+</ul>
+<p>칸 이름을 잘못 썼을 때 무슨 일이 생기는지 봅니다. 읽을 때와 넣을 때가 다릅니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">t</span> <span class="o">=</span> <span class="n">SampleRecord</span><span class="p">(</span><span class="s2">"T01"</span><span class="p">,</span> <span class="s2">"control"</span><span class="p">,</span> <span class="s2">"B1"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">t</span><span class="o">.</span><span class="n">libary_size</span> <span class="o">=</span> <span class="mi">999</span>                   <span class="c1"># r이 하나 빠졌다. 오류가 나지 않는다</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">library_size</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">libary_size</span><span class="p">)</span>  <span class="c1"># 원래 칸은 그대로고, 새 칸이 생겼다</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>100 999
+</code></pre></div>
+
+<ul>
+<li>값을 넣을 때 이름을 틀리면 새 칸이 조용히 생깁니다. 원래 칸 <code>library_size</code>는 100 그대로입니다. 딕셔너리와 같은 함정입니다.</li>
+<li>이것까지 막으려면 <code>@dataclass(slots=True)</code>로 만듭니다. 적어 둔 칸 말고는 만들 수 없게 되어 <code>AttributeError</code>가 납니다.</li>
+</ul>
+<p><code>공통/data/samples.csv</code>의 60줄을 <code>SampleRecord</code> 60개로 읽습니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"../공통/data/samples.csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">[</span><span class="n">SampleRecord</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"sample_id"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"library_size"</span><span class="p">]))</span>
+               <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">),</span> <span class="n">records</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">deep</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">sample_id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">library_size</span> <span class="o">&gt;</span> <span class="mi">40000</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">deep</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>60 SampleRecord(sample_id='S60', condition='treated', batch='B3', library_size=27888, notes=[])
+['S04', 'S48']
+</code></pre></div>
+
+<ul>
+<li><code>csv.DictReader(f)</code>가 한 줄을 딕셔너리 하나로 줍니다(3주 5강 2절). 한 줄 반복으로 그 딕셔너리를 <code>SampleRecord</code>로 바꿨습니다.</li>
+<li>읽을 때 <code>int(...)</code>로 바꿔 두었으므로 <code>r.library_size &gt; 40000</code> 비교가 바로 됩니다. 3주 5강의 "파일 값은 문자열" 문제를 한 곳에서 처리했습니다.</li>
+</ul>
+<h2>그림과 표로 보기</h2>
+<p><img alt="물려받기(is-a)와 가지기(has-a)" src="../공통/figures/m1_l4_inheritance_composition.png" /></p>
+<p>왼쪽: <code>DNA</code>·<code>RNA</code>·<code>Protein</code>은 <code>Sequence</code>의 한 종류입니다(보충 8강). 오른쪽: <code>Construct</code>는 DNA 두 개를 가집니다. 모델 코드는 대부분 오른쪽 모양입니다.</p>
+<table>
+<thead>
+<tr>
+<th>이럴 때</th>
+<th>고를 것</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>종류가 여럿인데 공통 틀이 있습니다</td>
+<td>상속</td>
+<td><code>Sequence</code> → <code>DNA</code>·<code>Protein</code> (보충 8강)</td>
+</tr>
+<tr>
+<td>부품을 모아 더 큰 것을 만들고, 부품을 갈아 끼웁니다</td>
+<td>조합</td>
+<td><code>Construct(promoter, cds)</code>, 모델 = 층 + 층 + 머리</td>
+</tr>
+<tr>
+<td>값을 담는 기록이 주인입니다</td>
+<td><code>@dataclass</code></td>
+<td><code>SampleRecord</code></td>
+</tr>
+<tr>
+<td>기록마다 새 리스트가 필요합니다</td>
+<td><code>field(default_factory=list)</code></td>
+<td><code>notes</code></td>
+</tr>
+</tbody>
+</table>
+<h2>네 가지 질문으로 코드 읽기</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 강의의 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바뀌는 값(state)</td>
+<td><code>c1.promoter</code>, <code>c1.cds</code>(부품 객체), <code>records</code>(<code>SampleRecord</code> 60개의 리스트), <code>s1.notes</code>(표본마다 따로인 리스트)</td>
+</tr>
+<tr>
+<td>데이터의 모양(shape)</td>
+<td>아직 배열은 없습니다. 객체의 "모양"은 어떤 속성을 가졌는가입니다: <code>Construct</code> = <code>promoter</code>(DNA) + <code>cds</code>(DNA). 부품의 모양이 같아야 갈아 끼울 수 있습니다. <code>records</code>는 60개</td>
+</tr>
+<tr>
+<td>넣는 것과 나오는 것</td>
+<td><code>Construct.full()</code>: 부품 두 개 → 이어 붙인 새 DNA 객체(부품은 그대로). <code>SampleRecord(…)</code>: 칸 값 네 개 → 기록 객체 하나</td>
+</tr>
+<tr>
+<td>내 연구에 맞게 바꿀 곳</td>
+<td>부품을 바꿔 비교하고 싶은 대상(컨스트럭트, 실험 구성)은 조합으로 만듭니다. 표본 기록은 내 표의 열 이름으로 <code>@dataclass</code> 칸을 적습니다</td>
+</tr>
+</tbody>
+</table>
+<h2>따라 해 보기</h2>
+<p><code>보충9_물려받는_대신_부품을_모아_만들기_실습.ipynb</code> (코드 셀 6개, 약 15분)</p>
+<ol>
+<li>노트북을 여세요. Colab이면 맨 위 준비 셀을 실행해 "준비 완료"를 보세요. 내 컴퓨터라면 커널이 <code>.venv</code>인지 확인하세요. 첫 셀(준비)을 먼저 실행하세요.</li>
+<li>1절의 <code>c1.cds is c2.cds</code> 결과를 실행 전에 짐작하세요.</li>
+<li>하나 바꿔 보기: <code>gfp_5p</code> 대신 다른 코딩 서열(예: <code>DNA("mcherry_5p", "ATGGTGAGCAAGGGCGAGGAG")</code>)을 만들어 <code>c3 = Construct("c3", strong, …)</code>를 만드세요. <code>Construct</code> 클래스는 한 글자도 고치지 않습니다.</li>
+<li>하나 더: <code>SampleRecord</code>에 <code>rin: float = 0.0</code> 칸을 <code>notes</code> 앞에 더하고 다시 실행하세요. <code>print(s1)</code>이 어떻게 바뀌는지 보세요.</li>
+</ol>
+<h2>자주 하는 실수</h2>
+<table>
+<thead>
+<tr>
+<th>증상(오류의 마지막 줄 또는 이상한 출력)</th>
+<th>원인</th>
+<th>고치는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError: unsupported operand type(s) for +: 'DNA' and 'DNA'</code></td>
+<td>부품 객체끼리 바로 <code>+</code>를 했습니다</td>
+<td>부품 안의 글자를 꺼내 잇습니다: <code>self.promoter.seq + self.cds.seq</code> (연습문제 3)</td>
+</tr>
+<tr>
+<td>"컨스트럭트는 프로모터의 한 종류"처럼 어색한 구조</td>
+<td>모든 관계를 상속으로 만들었습니다</td>
+<td>"가진다"가 자연스러우면 조합: <code>self.promoter = promoter</code></td>
+</tr>
+<tr>
+<td><code>ValueError: mutable default &lt;class 'list'&gt; for field notes is not allowed: use default_factory</code></td>
+<td>dataclass 칸의 기본값에 <code>[]</code>를 썼습니다</td>
+<td><code>notes: list = field(default_factory=list)</code></td>
+</tr>
+<tr>
+<td><code>TypeError: non-default argument 'batch' follows default argument 'rin'</code></td>
+<td>기본값이 있는 칸 뒤에 기본값이 없는 칸을 두었습니다</td>
+<td>기본값 없는 칸을 모두 앞에, 기본값 있는 칸을 뒤에 둡니다</td>
+</tr>
+<tr>
+<td><code>TypeError: '&gt;' not supported between instances of 'str' and 'int'</code></td>
+<td>파일 값을 <code>int()</code>로 바꾸지 않고 <code>SampleRecord</code>에 넣었습니다</td>
+<td>읽을 때 <code>int(r["library_size"])</code>로 바꿉니다. dataclass는 종류 표시(<code>: int</code>)를 보고 바꿔 주지 않습니다</td>
+</tr>
+<tr>
+<td>한 컨스트럭트의 부품을 고쳤는데 다른 컨스트럭트도 바뀝니다</td>
+<td>두 객체가 같은 부품 객체를 함께 가리킵니다(<code>is</code>가 <code>True</code>)</td>
+<td>부품을 변경하지 말고 새 객체를 만듭니다. 따로 써야 하면 부품을 새로 만듭니다</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>중간 멈춤</strong> 지금까지 계산한 값 하나와 그 뜻을 적습니다. 다음에 시작할 때는 해당 출력이 나온 이유를 설명하고 이어갑니다.</p>
+</blockquote>
+<h2>막힐 때</h2>
+<p>아래 순서대로 합니다.</p>
+<ol>
+<li><strong>오류의 마지막 줄을 읽습니다.</strong> <code>TypeError</code>면 콜론 뒤의 자료형 이름(<code>'DNA' and 'DNA'</code> 등)을 봅니다.</li>
+<li><strong>위 "자주 하는 실수" 표에서 같은 오류 메시지를 찾습니다.</strong></li>
+<li><strong>처음부터 다시 실행합니다.</strong> Colab 메뉴에서 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>을 누릅니다. 맨 위 준비 셀부터 다시 실행됩니다. 파일을 찾지 못한다는 <code>FileNotFoundError</code>도 대개 이렇게 풀립니다. 모두 실행은 <strong>일부러 오류를 내는 셀</strong>(연습문제 3 "고치기 전" 등)에서 멈출 수 있습니다. 그 오류는 정상입니다. 멈췄으면 바로 아래 셀을 누르고 거기서부터 이어 실행합니다(Colab <strong>런타임 → 셀 및 하위 셀 실행</strong>, VS Code <code>Execute Cell and Below</code>, JupyterLab <code>Run → Run Selected Cell and All Below</code>). 1절의 <code>Construct</code> 셀은 첫 셀(준비)의 <code>DNA</code>를 씁니다. 첫 셀을 건너뛰면 <code>NameError: name 'DNA' is not defined</code>가 납니다.</li>
+<li><strong>바로 앞 셀의 객체를 찍어 봅니다.</strong> <code>print(type(c1.promoter), c1.promoter.seq)</code>, <code>print(vars(c1))</code>, <code>print(type(records), len(records), type(records[0]))</code>. 부품이 DNA 객체인지, 글자인지 확인합니다.</li>
+<li><strong>그래도 안 되면 앞 강의로 돌아갑니다.</strong> 클래스·<code>self</code>·상속은 보충 7강 2절, 보충 8강 3절, <code>is</code>와 같은 객체는 3주 1강 2절, 기본값 함정은 4주 2강 1절, 파일 값이 문자열인 것은 3주 5강 2절을 다시 봅니다.</li>
+</ol>
+<h2>연습문제</h2>
+<p>먼저 준비 문제입니다. 모두 "한 줄만 바꾸기"입니다. 아래 코드를 노트북의 준비 문제 칸에 붙여 넣고, 말한 한 줄만 바꿔 실행하세요. 본문 셀을 위에서부터 먼저 실행해 둡니다.</p>
+<ul>
+<li><strong>준비 문제 1.</strong> <code>c2</code>의 프로모터 <code>weak</code>를 <code>strong</code>으로 바꾸세요. 둘째 줄은 무엇이 되나요?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">c1</span> <span class="o">=</span> <span class="n">Construct</span><span class="p">(</span><span class="s2">"c1"</span><span class="p">,</span> <span class="n">strong</span><span class="p">,</span> <span class="n">gfp_5p</span><span class="p">)</span>
+<span class="n">c2</span> <span class="o">=</span> <span class="n">Construct</span><span class="p">(</span><span class="s2">"c2"</span><span class="p">,</span> <span class="n">weak</span><span class="p">,</span> <span class="n">gfp_5p</span><span class="p">)</span>     <span class="c1"># 이 줄을 바꾼다</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">full</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">full</span><span class="p">()</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c2</span><span class="o">.</span><span class="n">full</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c2</span><span class="o">.</span><span class="n">full</span><span class="p">()</span><span class="o">.</span><span class="n">gc_content</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c1</span><span class="o">.</span><span class="n">cds</span> <span class="ow">is</span> <span class="n">c2</span><span class="o">.</span><span class="n">cds</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>준비 문제 2.</strong> <code>s1</code>의 <code>25190</code>을 <code>30000</code>으로 바꾸세요. 두 줄에 무엇이 찍히나요?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">s1</span> <span class="o">=</span> <span class="n">SampleRecord</span><span class="p">(</span><span class="s2">"S01"</span><span class="p">,</span> <span class="s2">"control"</span><span class="p">,</span> <span class="s2">"B1"</span><span class="p">,</span> <span class="mi">25190</span><span class="p">)</span>     <span class="c1"># 이 줄을 바꾼다</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="o">.</span><span class="n">library_size</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>준비 문제 3.</strong> <code>40000</code>을 <code>38000</code>으로 바꾸세요. 몇 개가 골라지나요?</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"../공통/data/samples.csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">[</span><span class="n">SampleRecord</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"sample_id"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"library_size"</span><span class="p">]))</span>
+               <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">),</span> <span class="n">records</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">deep</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">sample_id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">library_size</span> <span class="o">&gt;</span> <span class="mi">40000</span><span class="p">]</span>     <span class="c1"># 이 줄을 바꾼다</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">deep</span><span class="p">)</span>
+</code></pre></div>
+
+<p>이제 본 문제입니다.</p>
+<ol>
+<li>(예측형) 한 줄의 출력을 적으세요.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 1</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Tube</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">volume</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">volume</span>          <span class="c1"># µL</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rack</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tubes</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tubes</span> <span class="o">=</span> <span class="n">tubes</span>            <span class="c1"># Tube 객체의 리스트를 가진다</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">volume</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tubes</span><span class="p">)</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">Tube</span><span class="p">(</span><span class="s2">"A1"</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">rack1</span> <span class="o">=</span> <span class="n">Rack</span><span class="p">([</span><span class="n">t1</span><span class="p">,</span> <span class="n">Tube</span><span class="p">(</span><span class="s2">"A2"</span><span class="p">,</span> <span class="mi">30</span><span class="p">)])</span>
+<span class="n">rack2</span> <span class="o">=</span> <span class="n">Rack</span><span class="p">([</span><span class="n">t1</span><span class="p">])</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rack1</span><span class="o">.</span><span class="n">total</span><span class="p">(),</span> <span class="n">rack2</span><span class="o">.</span><span class="n">total</span><span class="p">(),</span> <span class="n">rack1</span><span class="o">.</span><span class="n">tubes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">rack2</span><span class="o">.</span><span class="n">tubes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+
+<p><code>sum(t.volume for t in self.tubes)</code>는 튜브마다 부피를 꺼내 더합니다. 풀어 쓰면 <code>total = 0</code> → <code>for t in self.tubes:</code> → <code>total += t.volume</code> → <code>return total</code> 네 줄입니다. 대괄호 없이 함수 괄호 안에 바로 쓴 <code>t.volume for t in …</code>을 생성식(generator expression)이라고 합니다. 읽는 법은 한 줄 반복(3주 4강 2절)과 같고, 리스트를 따로 만들지 않고 값을 하나씩 <code>sum</code>에 넘긴다는 점만 다릅니다.
+2. (예측형) 두 줄의 출력을 적으세요.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Well</span><span class="p">:</span>
+    <span class="n">row</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">sample</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"빈칸"</span>
+    <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+
+<span class="n">w1</span> <span class="o">=</span> <span class="n">Well</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"S01"</span><span class="p">)</span>
+<span class="n">w2</span> <span class="o">=</span> <span class="n">Well</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">w1</span><span class="o">.</span><span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"거품"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">w2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">w1</span><span class="o">.</span><span class="n">sample</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">w1</span><span class="o">.</span><span class="n">notes</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">w2</span><span class="o">.</span><span class="n">notes</span><span class="p">))</span>
+</code></pre></div>
+
+<ol start="3">
+<li>(고치기형) 선택 표지 카세트(프로모터 + 내성 유전자)를 조합으로 만들었습니다. 첫 셀(준비)의 <code>DNA</code>를 쓰세요. <code>full()</code>을 부르면 오류가 납니다. <code>DNA('kanR_cassette', 24 letters)</code>가 나오도록 고치세요.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 연습문제 3</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Cassette</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""선택 표지 카세트 = 프로모터 + 내성 유전자. DNA 객체 두 개를 가진다."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">promoter</span><span class="p">,</span> <span class="n">gene</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">promoter</span> <span class="o">=</span> <span class="n">promoter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gene</span> <span class="o">=</span> <span class="n">gene</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">full</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">DNA</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">promoter</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">gene</span><span class="p">)</span>
+
+<span class="n">cas</span> <span class="o">=</span> <span class="n">Cassette</span><span class="p">(</span><span class="s2">"kanR_cassette"</span><span class="p">,</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"pKan"</span><span class="p">,</span> <span class="s2">"TTGACAGCTAGC"</span><span class="p">),</span> <span class="n">DNA</span><span class="p">(</span><span class="s2">"kanR_5p"</span><span class="p">,</span> <span class="s2">"ATGAGCCATATT"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cas</span><span class="o">.</span><span class="n">full</span><span class="p">())</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>TypeError: unsupported operand type(s) for +: 'DNA' and 'DNA'
+</code></pre></div>
+
+<ol start="4">
+<li>(내 데이터에 적용) 내 연구에서 "부품을 가진" 대상 하나(컨스트럭트, 실험 구성, 키트, 플레이트 등)를 고르세요. ① 큰 객체와 부품을 그림이나 글로 적으세요 ② 부품 하나는 <code>@dataclass</code>로, 큰 객체는 부품을 속성으로 가지는 클래스로 씁니다 ③ 부품 하나를 바꿔 끼운 인스턴스를 두 개 만들어 비교하세요.
+   내 데이터가 없으면 "실험 = 세포주 여러 개를 가진다"로 답해도 됩니다(아래 해설의 예).</li>
+</ol>
+<h2>오늘 배운 것 정리</h2>
+<ul>
+<li>상속은 "~의 한 종류다", 조합은 "~을 가진다". 부품을 갈아 끼우고 싶으면 조합.</li>
+<li>조합: 다른 객체를 속성으로 답니다(<code>self.promoter = promoter</code>). 부품의 모양이 같으면 큰 객체 코드는 그대로입니다.</li>
+<li>PyTorch 모델은 <code>nn.Module</code> 상속 한 번 + 층을 가지는 조합입니다(모델 학습 강의).</li>
+<li>값을 담는 기록은 <code>@dataclass</code>. 가변 기본값은 <code>field(default_factory=list)</code>.</li>
+<li>본 과정으로 돌아가면 9주 2강에서 PyTorch tensor를 배웁니다.</li>
+</ul>
+<h2>더 읽어 보기</h2>
+<ul>
+<li><a href="https://docs.python.org/ko/3/tutorial/">Python 한국어 자습서</a> — 제어 흐름은 4장, 자료구조는 5장, 모듈과 파일은 6–7장, 예외와 클래스는 8–9장에서 찾습니다.</li>
+<li>biomini 저장소(MIT 라이선스): <a href="https://github.com/hk-yoon/biomini">https://github.com/hk-yoon/biomini</a> — 노트북 01–02(도메인 객체, 서열 추상화와 상속)가 이 강의 다음 단계입니다. <strong>더 해 보기</strong>: 저장소를 내려받아 노트북 01을 열어 봅니다(내려받기 필요).</li>
+<li>Python 공식 문서 <code>dataclasses</code>: <a href="https://docs.python.org/ko/3/library/dataclasses.html">https://docs.python.org/ko/3/library/dataclasses.html</a></li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li>새로 만든 부분: <code>Construct</code>, <code>SampleRecord</code>, <code>Tube</code>·<code>Rack</code>, <code>Well</code>, <code>Cassette</code>, <code>CellLine</code>·<code>Experiment</code> 예제, 연습문제와 해설, 노트북 2개(실습용·정답용).</li>
+<li>데이터: <code>공통/data/samples.csv</code> — <code>공통/data/make_data.py</code>로 만든 합성 데이터(실제 측정값 아님). 프로모터·카세트 서열, 튜브 부피, 세포주 계대 수는 예시로 지어낸 값입니다(<code>gfp_5p</code>는 GFP 코딩 서열 앞부분을 본뜬 예시).</li>
+<li>공개 자료: biomini <a href="https://github.com/hk-yoon/biomini">https://github.com/hk-yoon/biomini</a> (MIT 라이선스). 이 강의에는 코드를 옮기지 않고 링크만 적었습니다.</li>
+</ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>

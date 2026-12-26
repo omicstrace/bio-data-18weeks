@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주 5강. 같은 일을 여러 서열에 되풀이하기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>1주 5강. 같은 일을 여러 서열에 되풀이하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/W1_L5_%EA%B0%99%EC%9D%80_%EC%9D%BC%EC%9D%84_%EC%97%AC%EB%9F%AC_%EC%84%9C%EC%97%B4%EC%97%90_%EB%90%98%ED%92%80%EC%9D%B4%ED%95%98%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누르세요. 받은 week01.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
-<p><strong>배우는 말</strong> · for, 목록(list)</p>
+<p><strong>배우는 말</strong> · 되풀이(for), 리스트(list)</p>
 <table>
 <thead>
 <tr>
@@ -46,7 +46,7 @@
 <ul>
 <li><code>for</code>로 글자를 하나씩 꺼내 같은 일을 되풀이할 수 있습니다.</li>
 <li>들여쓰기로 되풀이할 줄을 정하고, 들여쓰기 오류를 고칠 수 있습니다.</li>
-<li>목록(<code>list</code>)에 값을 여러 개 담고, <code>range</code>로 번호를 차례로 만들 수 있습니다.</li>
+<li>리스트(<code>list</code>)에 값을 여러 개 담고, <code>range</code>로 번호를 차례로 만들 수 있습니다.</li>
 </ul>
 <h2>연구하다 이런 일이 있다면</h2>
 <p>1주 4강에서 프라이머 하나의 GC 함량을 쟀습니다. <code>count</code>가 G와 C를 대신 세어 줬습니다.</p>
@@ -141,10 +141,10 @@ IndentationError: expected an indented block after 'for' statement on line 1
 <li>그 위의 <code>line 2</code>와 <code>^</code> 표시는 문제가 생긴 자리입니다. 2번 줄의 <code>print</code> 앞을 가리킵니다.</li>
 <li><code>Cell In[3]</code>의 숫자는 그 셀을 몇 번째로 실행했는지를 뜻합니다. 내 화면에서는 다를 수 있습니다.</li>
 </ul>
-<p>고치려면 둘째 줄 앞에 빈칸 4개를 넣습니다. <code>Tab</code> 키를 한 번 누르면 빈칸 4개가 들어갑니다. 고친 코드는 1절의 첫 셀과 같습니다.</p>
-<h3>3. 목록: 여러 값을 한 줄로 세웁니다</h3>
+<p>고치려면 둘째 줄 앞에 빈칸 4개를 넣습니다. <code>Tab</code> 키를 누르면 빈칸이 한꺼번에 들어갑니다. Colab 설정에 따라 2개나 4개입니다. 몇 개든 한 묶음 안에서 똑같으면 실행되지만, 섞으면 오류가 납니다. 이 과정은 4개로 맞춥니다. 고친 코드는 1절의 첫 셀과 같습니다.</p>
+<h3>3. 리스트: 여러 값을 한 줄로 세웁니다</h3>
 <p>프라이머 후보가 세 개 있습니다. 이름을 <code>p1</code>, <code>p2</code>, <code>p3</code>처럼 따로 붙이면 수십 개일 때 감당이 안 됩니다.
-값 여러 개를 순서대로 담는 그릇이 <strong>목록</strong>(리스트, Python 이름은 <code>list</code>)입니다. 먼저 만들어서 통째로 찍습니다.</p>
+값 여러 개를 순서대로 담는 그릇이 <strong>리스트</strong>( Python 이름은 <code>list</code>)입니다. 먼저 만들어서 통째로 찍습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">primers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ATGCGT"</span><span class="p">,</span> <span class="s2">"GGCCGG"</span><span class="p">,</span> <span class="s2">"ATATAT"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">primers</span><span class="p">)</span>
 </code></pre></div>
@@ -154,7 +154,7 @@ IndentationError: expected an indented block after 'for' statement on line 1
 
 <ul>
 <li><code>["ATGCGT", "GGCCGG", "ATATAT"]</code>: 대괄호 <code>[ ]</code> 안에 값을 쉼표로 나눠 적습니다. 여기서는 문자열 세 개입니다.</li>
-<li>목록을 통째로 찍으면 대괄호와 따옴표가 함께 보입니다. 파이썬은 따옴표를 <code>'</code>로 보여 줍니다.</li>
+<li>리스트를 통째로 찍으면 대괄호와 따옴표가 함께 보입니다. 파이썬은 따옴표를 <code>'</code>로 보여 줍니다.</li>
 </ul>
 <p>개수를 세고, 번호로 하나씩 꺼냅니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">primers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ATGCGT"</span><span class="p">,</span> <span class="s2">"GGCCGG"</span><span class="p">,</span> <span class="s2">"ATATAT"</span><span class="p">]</span>
@@ -170,10 +170,10 @@ ATATAT
 </code></pre></div>
 
 <ul>
-<li><code>len(primers)</code>: 목록에 든 값의 개수입니다. 글자 수가 아닙니다.</li>
+<li><code>len(primers)</code>: 리스트에 든 값의 개수입니다. 글자 수가 아닙니다.</li>
 <li><code>primers[0]</code>, <code>primers[-1]</code>: 번호 쓰는 법은 문자열과 같습니다. 0번이 첫 값, −1번이 마지막 값입니다.</li>
 </ul>
-<p>문자열은 글자가 선 줄이고, 목록은 값이 선 줄입니다. 그래서 <code>for</code>도 똑같이 쓸 수 있습니다.</p>
+<p>문자열은 글자가 선 줄이고, 리스트는 값이 선 줄입니다. 그래서 <code>for</code>도 똑같이 쓸 수 있습니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primers</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
 </code></pre></div>
@@ -287,7 +287,7 @@ A
 </tr>
 <tr>
 <td>넣는 것과 나오는 것</td>
-<td><code>for</code> 덩어리: 줄(문자열, 목록, <code>range</code>) 하나 → 값마다 한 번씩의 실행</td>
+<td><code>for</code> 덩어리: 줄(문자열, 리스트, <code>range</code>) 하나 → 값마다 한 번씩의 실행</td>
 </tr>
 <tr>
 <td>내 연구에 맞게 바꿀 곳</td>
@@ -298,7 +298,7 @@ A
 <h2>따라 해 보기</h2>
 <p><code>W1_L5_같은_일을_여러_서열에_되풀이하기_실습.ipynb</code> (코드 셀 11개, 약 20분)</p>
 <ol>
-<li>노트북을 여세요. 내 컴퓨터에서 한다면 커널이 <code>.venv</code>인지 확인합니다.</li>
+<li>노트북을 여세요. Colab이면 맨 위 준비 셀을 실행해 "준비 완료"를 봅니다. 내 컴퓨터라면 커널이 <code>.venv</code>인지 확인합니다.</li>
 <li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교하세요.</li>
 <li>2절에는 일부러 오류를 내는 셀이 있습니다. 마지막 줄을 읽은 뒤, 들여쓰기를 넣어 고치고 다시 실행하세요.</li>
 <li>하나 바꿔 보기: 3절의 <code>primers</code>에 서열을 하나 더 넣고, 아래 셀들을 다시 실행해 줄 수가 늘어나는지 보세요.</li>
@@ -331,7 +331,7 @@ A
 </tr>
 <tr>
 <td><code>IndexError: list index out of range</code></td>
-<td>목록에 없는 번호를 꺼냈습니다. 값이 3개인데 <code>primers[3]</code>을 썼습니다</td>
+<td>리스트에 없는 번호를 꺼냈습니다. 값이 3개인데 <code>primers[3]</code>을 썼습니다</td>
 <td>마지막 번호는 개수 − 1입니다</td>
 </tr>
 <tr>
@@ -346,16 +346,16 @@ A
 <ol>
 <li><strong>오류의 마지막 줄을 읽으세요.</strong> <code>오류 이름: 설명</code> 꼴입니다. <code>line 2</code> 같은 표시는 문제가 생긴 줄입니다.</li>
 <li><strong>위 "자주 하는 실수" 표에서 같은 증상을 찾으세요.</strong></li>
-<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀부터 이어서 실행하세요.</li>
+<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀을 누르고 이어서 실행하세요(Colab은 <strong>런타임 → 셀 및 하위 셀 실행</strong>).</li>
 <li><strong>줄 앞의 빈칸이 몇 개인지 세어 보세요.</strong> 되풀이할 줄은 모두 빈칸 4개로 시작해야 합니다.</li>
 <li><strong>그래도 안 되면 1주 3강·4강으로 돌아가세요.</strong> 번호(<code>seq[i]</code>)는 1주 4강, 이름 붙이기(<code>=</code>)는 1주 3강에서 다시 보세요.</li>
 </ol>
 <h2>연습문제</h2>
 <p>먼저 가볍게 몸을 풉니다. 모두 한 줄만 바꾸면 됩니다. 노트북의 연습문제 칸에 쓰세요.</p>
 <ul>
-<li><strong>워밍업 1.</strong> 1절의 <code>"ATG"</code>를 <code>"GGCC"</code>로 바꿔 실행하세요. 몇 줄이 찍히나요?</li>
-<li><strong>워밍업 2.</strong> 3절의 <code>primers[0]</code>을 <code>primers[1]</code>로 바꿔 실행하세요. <code>primers = ["ATGCGT", "GGCCGG", "ATATAT"]</code>입니다.</li>
-<li><strong>워밍업 3.</strong> 4절의 <code>range(3)</code>을 <code>range(2, 5)</code>로 바꿔 실행하세요. 숫자를 두 개 넣으면 "시작, 끝"입니다.</li>
+<li><strong>준비 문제 1.</strong> 1절의 <code>"ATG"</code>를 <code>"GGCC"</code>로 바꿔 실행하세요. 몇 줄이 찍히나요?</li>
+<li><strong>준비 문제 2.</strong> 3절의 <code>primers[0]</code>을 <code>primers[1]</code>로 바꿔 실행하세요. <code>primers = ["ATGCGT", "GGCCGG", "ATATAT"]</code>입니다.</li>
+<li><strong>준비 문제 3.</strong> 4절의 <code>range(3)</code>을 <code>range(2, 5)</code>로 바꿔 실행하세요. 숫자를 두 개 넣으면 "시작, 끝"입니다.</li>
 </ul>
 <p>이제 본 문제입니다.</p>
 <ol>
@@ -389,14 +389,14 @@ A
 </code></pre></div>
 
 <ol start="4">
-<li>(내 데이터에 적용) 내 시료 이름이나 서열 세 개를 목록에 담고, ① 개수 ② <code>for</code>로 값마다 값과 글자 수를 찍으세요. 내 데이터가 없으면 이름을 지어내도 됩니다.</li>
+<li>(내 데이터에 적용) 내 시료 이름이나 서열 세 개를 리스트에 담고, ① 개수 ② <code>for</code>로 값마다 값과 글자 수를 찍으세요. 내 데이터가 없으면 이름을 지어내도 됩니다.</li>
 </ol>
 <h2>오늘 배운 것 정리</h2>
 <ul>
 <li><code>for 이름 in 줄:</code> 아래 들여 쓴 줄이 값마다 되풀이됩니다.</li>
-<li>문자열에서는 글자가, 목록에서는 값이, <code>range</code>에서는 번호가 하나씩 나옵니다.</li>
+<li>문자열에서는 글자가, 리스트에서는 값이, <code>range</code>에서는 번호가 하나씩 나옵니다.</li>
 <li>들여쓰기(빈칸 4개)가 안과 밖을 정합니다. 빼먹으면 <code>IndentationError</code>가 납니다.</li>
-<li>목록은 <code>[값, 값, 값]</code>입니다. <code>len</code>과 번호 쓰는 법은 문자열과 같습니다.</li>
+<li>리스트는 <code>[값, 값, 값]</code>입니다. <code>len</code>과 번호 쓰는 법은 문자열과 같습니다.</li>
 <li>다음 강의(2주 1강): <code>if</code>로 조건을 묻습니다. 이어서 2주 2강에서 맞는 것만 세고 모읍니다.</li>
 </ul>
 <h2>더 읽어 보기</h2>
@@ -407,6 +407,6 @@ A
 </ul>
 <h2>출처</h2>
 <ul>
-<li>새로 만든 부분: 손으로 짚는 장면, <code>for</code>·목록·<code>range</code> 예제, 일부러 내는 <code>IndentationError</code>, 연습문제와 해설, 노트북 2개(실습용·정답용).</li>
+<li>새로 만든 부분: 손으로 짚는 장면, <code>for</code>·리스트·<code>range</code> 예제, 일부러 내는 <code>IndentationError</code>, 연습문제와 해설, 노트북 2개(실습용·정답용).</li>
 <li>데이터: 파일 데이터를 쓰지 않습니다. 프라이머 세 개(<code>ATGCGT</code> 등)는 지어낸 짧은 서열입니다.</li>
 </ul><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><div class="pn"><span><a href="W1_L4_DNA_%EC%84%9C%EC%97%B4%EC%9D%98_%EA%B8%B8%EC%9D%B4%EC%99%80_GC_%ED%95%A8%EB%9F%89_%EA%B5%AC%ED%95%98%EA%B8%B0.html">← 이전: 1주 4강. DNA 서열의 길이와 GC 함량 구하기</a></span><span><span class="nb wait">다음 강의 · 준비 중</span></span></div><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>

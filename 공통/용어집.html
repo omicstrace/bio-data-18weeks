@@ -1,9 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>용어집</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>용어집</h1>
-<p>강의에 나오는 용어를 쉬운 말로 풀어 둔 표다. <strong>가나다순 표 하나</strong>로 관리한다.</p>
+<p>강의에 나오는 말을 쉽게 풀어 둔 표입니다. 이름은 가나다순입니다. 찾는 말이 있으면 <code>Ctrl+F</code>(맥은 <code>Cmd+F</code>)로 검색하세요. 영어로 검색해도 됩니다.</p>
 <ul>
-<li>표기: <code>한글(영어)</code>. 코드에 실제로 쓰는 이름은 괄호 안에 그대로(<code>list</code>, <code>dict</code>).</li>
-<li>"처음 나오는 강의"는 그 용어를 처음 풀어 설명하는 강의 번호다.</li>
-<li>행을 추가하는 방법은 <code>작성규칙.md</code> 7절. 이미 있는 용어는 새 행을 만들지 않고, 뜻이 다르게 쓰이면 기존 행의 뜻 칸에 "②…"로 덧붙인다(예: 배치).</li>
+<li><strong>이름 적는 법</strong> · 쉬운 한글 이름을 먼저 쓰고, 코드나 검색에 필요한 영어를 괄호 안에 함께 적습니다. 처음 나온 뒤에는 한글 이름만 씁니다.</li>
+<li><strong>약자</strong> · CPM, FASTA처럼 약자가 이름처럼 쓰이는 말은 약자를 그대로 씁니다.</li>
+<li><strong>처음 나오는 강의</strong> · 그 말을 처음 풀어 설명하는 강의입니다.</li>
 </ul>
 <table>
 <thead>
@@ -16,7 +16,7 @@
 <tbody>
 <tr>
 <td>1-최근접 이웃(1-NN)</td>
-<td>가장 닮은 학습 표본 하나의 라벨을 그대로 답하는 분류기. 외우기만 하므로 닮은 표본이 train에 있는지 재는 잣대로 쓴다. <code>KNeighborsClassifier(1)</code></td>
+<td>가장 닮은 학습 표본 하나의 정답을 그대로 답하는 분류기. 외우기만 하므로 닮은 표본이 학습용 자료에 있는지 재는 잣대로 쓴다. <code>KNeighborsClassifier(1)</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -31,12 +31,12 @@
 </tr>
 <tr>
 <td>CPM(counts per million)</td>
-<td>유전자의 read 수를 표본 전체 read 수로 나누고 1,000,000을 곱한 값. "백만 read당 몇 개". 깊이가 다른 표본끼리 비교할 때 쓴다</td>
+<td>유전자의 리드 수를 표본 전체 리드 수로 나누고 1,000,000을 곱한 값. "백만 리드당 몇 개". 깊이가 다른 표본끼리 비교할 때 쓴다</td>
 <td>4주 1강</td>
 </tr>
 <tr>
 <td>DDIM</td>
-<td>같은 노이즈 추정 모델로 걸음 수를 줄여(예: 100 → 20) 생성하는 scheduler. 새 노이즈를 더하지 않아 출발점이 같으면 결과도 같다</td>
+<td>같은 노이즈 추정 모델로 걸음 수를 줄여(예: 100 → 20) 생성하는 스케줄러. 새 노이즈를 더하지 않아 출발점이 같으면 결과도 같다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -46,7 +46,7 @@
 </tr>
 <tr>
 <td>F 통계량(F statistic)</td>
-<td>"두 군 평균이 얼마나 떨어져 있나 ÷ 군 안에서 얼마나 흩어져 있나". 클수록 두 군을 잘 가르는 특징이다. <code>f_classif</code>, <code>SelectKBest</code>가 이 값으로 특징을 고른다</td>
+<td>묶음 사이의 흩어짐이 묶음 안의 흩어짐보다 몇 배 큰지 나타낸 수. 묶음 평균이 서로 멀고 묶음 안의 값이 모여 있을수록 크다. 표본 수도 계산에 들어간다. <code>f_classif</code>, <code>SelectKBest</code>가 이 값으로 특징을 고른다</td>
 <td>11주 5강</td>
 </tr>
 <tr>
@@ -61,7 +61,7 @@
 </tr>
 <tr>
 <td>GAT(graph attention network)</td>
-<td>이웃마다 섞는 비율을 attention으로 학습하는 GNN 층. Transformer attention에 그래프 이웃 마스크를 씌운 것과 같은 생각</td>
+<td>이웃마다 섞는 비율을 어텐션으로 학습하는 GNN 층. Transformer 어텐션에 그래프 이웃 마스크를 씌운 것과 같은 생각</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -77,7 +77,7 @@
 <tr>
 <td>Michaelis–Menten 식</td>
 <td>효소 반응 속도 v = Vmax × S ÷ (Km + S). S가 커지면 v가 최대 속도 Vmax에 가까워진다</td>
-<td>8주 2강</td>
+<td>보충 7강</td>
 </tr>
 <tr>
 <td>None</td>
@@ -125,26 +125,6 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td><code>lambda</code>(이름 없는 함수)</td>
-<td>한 줄짜리 함수를 이름 없이 만든다. <code>c3 = lambda: nn.Conv2d(1, 1, 3, bias=False)</code>는 <code>def c3(): return nn.Conv2d(1, 1, 3, bias=False)</code>와 같다. 부를 때마다 새 층이 생긴다(<code>공통/자주_보는_표기.md</code>)</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td><code>log2</code></td>
-<td>"2를 몇 번 곱하면 그 수가 되나". <code>math.log2(4)</code>는 2.0, <code>math.log2(8)</code>은 3.0. 로그 전체는 "로그(logarithm)" 행</td>
-<td>8주 2강</td>
-</tr>
-<tr>
-<td><code>range</code></td>
-<td>번호를 차례로 내주는 도구. <code>range(3)</code>은 0, 1, 2. 끝 번호는 들어가지 않는다</td>
-<td>1주 5강</td>
-</tr>
-<tr>
-<td><code>repr()</code></td>
-<td>값을 따옴표까지 붙여 있는 그대로 보여 주는 함수. 빈 문자열·끝의 빈칸이 보인다</td>
-<td>4주 3강</td>
-</tr>
-<tr>
 <td>classifier-free guidance</td>
 <td>조건 있는 짐작과 없는 짐작의 차이를 <code>w</code>배로 살려 섞는 방법. <code>eu + w × (ec − eu)</code></td>
 <td>나중에 여는 강의</td>
@@ -160,19 +140,34 @@
 <td>16주 1강</td>
 </tr>
 <tr>
+<td><code>lambda</code>(이름 없는 함수)</td>
+<td>한 줄짜리 함수를 이름 없이 만든다. <code>c3 = lambda: nn.Conv2d(1, 1, 3, bias=False)</code>는 <code>def c3(): return nn.Conv2d(1, 1, 3, bias=False)</code>와 같다. 부를 때마다 새 층이 생긴다(<code>공통/자주_보는_표기.md</code>)</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td><code>log2</code></td>
+<td>"2를 몇 번 곱하면 그 수가 되나". <code>math.log2(4)</code>는 2.0, <code>math.log2(8)</code>은 3.0. 로그 전체는 "로그(logarithm)" 항목</td>
+<td>보충 7강</td>
+</tr>
+<tr>
 <td>log2 배수 변화(log2 fold change)</td>
 <td>두 조건의 발현 비를 log2로 적은 값 = log2 값끼리의 차이. 1이면 2배, 2면 4배, −1이면 절반, 0이면 변화 없음. 오름과 내림이 0을 가운데 두고 대칭이 된다</td>
 <td>3주 4강</td>
 </tr>
 <tr>
-<td>pair 편향(pair bias)</td>
-<td>pair 표현을 MSA 행 attention 점수에 더하는 항. shape <code>(B, H, N, N)</code></td>
-<td>나중에 여는 강의</td>
+<td>p값(p-value)</td>
+<td>실제로 차이가 없고 계산의 가정이 맞을 때, 이만큼이거나 더 큰 차이가 나올 확률. "차이가 없을 확률"이 아니다. 작다고 차이가 큰 것도 아니다</td>
+<td>8주 1강</td>
 </tr>
 <tr>
-<td>pair 표현(pair representation)</td>
-<td>잔기 쌍마다 특징 벡터를 둔 AF2의 표 <code>z (N, N, d_z)</code></td>
-<td>나중에 여는 강의</td>
+<td><code>range</code></td>
+<td>번호를 차례로 내주는 도구. <code>range(3)</code>은 0, 1, 2. 끝 번호는 들어가지 않는다</td>
+<td>1주 5강</td>
+</tr>
+<tr>
+<td><code>repr()</code></td>
+<td>값을 따옴표까지 붙여 있는 그대로 보여 주는 함수. 빈 문자열·끝의 빈칸이 보인다</td>
+<td>4주 3강</td>
 </tr>
 <tr>
 <td>spliced·unspliced RNA</td>
@@ -180,9 +175,9 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>z-score(표준 점수)</td>
-<td>(값 − 평균) ÷ 표준편차. "평균에서 표준편차 몇 개만큼 떨어졌나". 평균 6, 표준편차 2에서 9는 z = 1.5. 단위가 다른 값을 같은 잣대로 비교한다</td>
-<td>5주 4강</td>
+<td>t분포(t-distribution)</td>
+<td>값이 몇 개 안 될 때 쓰는, 종 모양보다 양쪽 끝이 두꺼운 분포. 자유도로 모양을 정한다. 짝지은 비교라면 자유도는 짝의 수 − 1이다</td>
+<td>8주 3강</td>
 </tr>
 <tr>
 <td>가까운 k개 그래프(k-nearest neighbor graph)</td>
@@ -205,13 +200,23 @@
 <td>1주 2강</td>
 </tr>
 <tr>
+<td>가장 많은 종류만 찍는 기준 모델(majority-class baseline)</td>
+<td>학습용 자료에서 가장 많은 종류를 찾아, 시험용 자료에 늘 그것만 답하는 모델. 학습용에서 종류 0이 가장 많고 시험용의 72%가 종류 0이면 정확도는 0.72다. 내 모델이 이보다 나은지 견준다. 종류별 개수가 다르면 정확도만으로 판단하지 않는다. 찍기 기준선이라고도 한다</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>가장자리 채우기(padding)</td>
+<td>사진 둘레에 값(보통 0)을 덧대는 것. <code>Conv2d(..., padding=1)</code>이면 3×3 합성곱 뒤에도 크기가 유지된다. 서열의 길이 채우기(16주 1강)와 영어 이름이 같지만 다른 일이다. 덧대기라고도 한다</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
 <td>가져오기(import)</td>
 <td>다른 모듈의 이름을 지금 코드에서 쓰게 하는 것. <code>import numpy as np</code>(별명), <code>from pathlib import Path</code>(이름 하나만)</td>
-<td>5주 2강</td>
+<td>5주 1강</td>
 </tr>
 <tr>
 <td>가족 단위 나누기(group split)</td>
-<td>서로 닮은 서열(같은 가족·군집)을 통째로 train이나 test 한쪽에만 넣는 나누기. <code>GroupShuffleSplit(groups=...)</code>. 그룹 나누기의 서열판이다</td>
+<td>서로 닮은 서열(같은 가족·군집)을 통째로 학습용이나 시험용 한쪽에만 넣는 나누기. <code>GroupShuffleSplit().split(X, y, groups=가족)</code>. 그룹 나누기의 서열판이다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -221,8 +226,13 @@
 </tr>
 <tr>
 <td>가중치(weight)</td>
-<td>① 모델 안에서 학습으로 고쳐지는 숫자들. 매개변수(parameter)라고도 한다. <code>nn.Linear(200, 2)</code>의 가중치 shape는 <code>(2, 200)</code>. ② attention에서는 softmax 뒤의 비율 <code>(L, L)</code>. 학습되는 값이 아니라 입력마다 계산된다</td>
+<td>① 모델 안에서 학습으로 고쳐지는 숫자들. 매개변수(parameter)라고도 한다. <code>nn.Linear(200, 2)</code>의 가중치 모양은 <code>(2, 200)</code>. ② 어텐션에서는 소프트맥스 뒤의 비율 <code>(L, L)</code>. 학습되는 값이 아니라 입력마다 계산된다</td>
 <td>1주 1강</td>
+</tr>
+<tr>
+<td>가짜 반복(pseudoreplication)</td>
+<td>독립이 아닌 측정을 독립인 것처럼 따로 세는 잘못. 쥐 한 마리를 세 번 재고 세 마리로 세면 결과가 실제보다 확실해 보인다</td>
+<td>8주 1강</td>
 </tr>
 <tr>
 <td>개체 분할(instance segmentation)</td>
@@ -230,24 +240,24 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>객체(object)</td>
+<td>메모리에 실제로 있는 값 덩어리. 숫자, 문자열, 리스트, 함수, 모델 모두 객체다</td>
+<td>3주 1강</td>
+</tr>
+<tr>
 <td>객체 번호(<code>id()</code>)</td>
 <td>Python이 객체마다 붙여 두는 번호. <code>a is b</code>는 <code>id(a) == id(b)</code>를 짧게 물은 것</td>
 <td>3주 1강</td>
 </tr>
 <tr>
-<td>객체(object)</td>
-<td>메모리에 실제로 있는 값 덩어리. 숫자, 문자열, list, 함수, 모델 모두 객체다</td>
-<td>3주 1강</td>
+<td>거듭제곱(power)</td>
+<td>같은 수를 여러 번 곱하는 것. Python에서는 <code>**</code>. <code>3 ** 2</code> = 9, <code>x ** 0.5</code> = 제곱근</td>
+<td>5주 3강</td>
 </tr>
 <tr>
 <td>거듭제곱 스위치(Hill 함수)</td>
 <td>H(n) = nʰ ÷ (Kʰ + nʰ). n = K이면 0.5이고, h가 클수록 K 아래는 0, 위는 1에 붙어 켜고 끄는 스위치처럼 된다. 예: h = 2, K = 0.4, n = 0.8 → 0.8</td>
 <td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>거듭제곱(power)</td>
-<td>같은 수를 여러 번 곱하는 것. Python에서는 <code>**</code>. <code>3 ** 2</code> = 9, <code>x ** 0.5</code> = 제곱근</td>
-<td>5주 3강</td>
 </tr>
 <tr>
 <td>거리 변환(distance transform)</td>
@@ -256,7 +266,7 @@
 </tr>
 <tr>
 <td>거리 분포(distogram)</td>
-<td>잔기 쌍마다 "거리가 어느 구간일까"를 확률로 낸 출력. AF2는 2–22 Å을 64칸으로 나눈다. shape <code>(N, N, 64)</code></td>
+<td>잔기 쌍마다 "거리가 어느 구간일까"를 확률로 낸 출력. AF2는 2–22 Å을 64칸으로 나눈다. 모양 <code>(N, N, 64)</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -265,13 +275,28 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>거짓 발견률(FDR, false discovery rate)</td>
+<td>차이가 있다고 고른 것 가운데 잘못 고른 것의 비율을, 같은 일을 되풀이했을 때의 평균으로 나타낸 것. 유전자를 많이 검사할 때 이 비율을 정한 값 아래로 맞춘다</td>
+<td>8주 4강</td>
+</tr>
+<tr>
 <td>건너뛰기 연결(skip connection)</td>
 <td>U-Net에서 줄이기 전 고해상도 특징을 올라온 특징 옆에 채널 방향으로 붙이는 연결. 경계 정보를 되살린다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>결측값(NaN)</td>
-<td>"숫자가 아님(Not a Number)". 측정 실패·빈칸을 실수 배열에 적는 값 <code>np.nan</code>. 평균이 통째로 <code>nan</code>이 되므로 <code>np.nanmean</code>, <code>np.isnan</code>으로 다룬다</td>
+<td>검증용 자료(validation)</td>
+<td>모델을 고르거나 학습을 멈출 때를 정하려고 보는 자료. 배우는 데는 쓰지 않는다</td>
+<td>11주 2강</td>
+</tr>
+<tr>
+<td>결합 키(merge key)</td>
+<td>두 표를 이을 때 짝을 찾는 기준이 되는 열. 생쥐 번호, 표본 번호처럼 서로 겹치지 않는 이름이 좋다. 빈칸이나 대소문자가 다르면 짝을 찾지 못한다</td>
+<td>6주 1강</td>
+</tr>
+<tr>
+<td>결합(merge)</td>
+<td>두 표에서 키가 같은 줄을 찾아 한 줄로 잇는 것. <code>mice.merge(sugar, on="mouse_id")</code>. 합치기 전과 뒤의 줄 수를 꼭 견준다</td>
 <td>6주 1강</td>
 </tr>
 <tr>
@@ -286,13 +311,18 @@
 </tr>
 <tr>
 <td>계산 그래프(computational graph)</td>
-<td>tensor 계산을 할 때마다 PyTorch가 이어 붙이는 "무엇으로 무엇을 만들었나" 기록. <code>backward()</code>가 이것을 거꾸로 따라간다</td>
+<td>텐서 계산을 할 때마다 PyTorch가 이어 붙이는 "무엇으로 무엇을 만들었나" 기록. <code>backward()</code>가 이것을 거꾸로 따라간다</td>
 <td>9주 4강</td>
 </tr>
 <tr>
 <td>계층 K겹 교차 검증(stratified k-fold)</td>
-<td>묶음마다 라벨 비율을 전체와 같게 맞춘 교차 검증. control 6 : treated 4를 두 묶음으로 나누면 묶음마다 3 : 2. <code>StratifiedKFold</code></td>
+<td>묶음마다 종류별 비율을 전체와 같게 맞춘 교차 검증. 대조군 6 : 처리군 4를 두 묶음으로 나누면 묶음마다 3 : 2. <code>StratifiedKFold</code></td>
 <td>11주 4강</td>
+</tr>
+<tr>
+<td>고르게 찍을 때의 손실(chance-level loss)</td>
+<td>종류 V개를 모두 1/V씩 고르게 찍을 때의 교차 엔트로피, ln V. 염기 4종이면 ln 4 ≈ 1.386, 두 종류면 ln 2 ≈ 0.693. 손실이 이보다 낮아야 무언가 배웠다고 말한다</td>
+<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>고른 간격 수열(linspace)</td>
@@ -311,7 +341,7 @@
 </tr>
 <tr>
 <td>과적합(overfitting)</td>
-<td>학습 표본은 점점 잘 맞히는데 처음 보는 표본은 오히려 못 맞히는 상태. 잡음까지 외운 것. 학습 곡선에서 train과 test 손실이 벌어진다</td>
+<td>학습 표본은 점점 잘 맞히는데 처음 보는 표본은 오히려 못 맞히는 상태. 잡음까지 외운 것. 학습 곡선에서 학습용 손실은 줄어드는데 검증용 손실은 커진다</td>
 <td>11주 2강</td>
 </tr>
 <tr>
@@ -325,23 +355,28 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>교란(confounding)</td>
+<td>알아보려는 원인과 다른 원인이 함께 달라져 비교가 틀어지는 것. 함께 달라진 그 원인을 교란 요인(confounder)이라고 한다. 처리군은 월요일에, 대조군은 화요일에 쟀다면 처리 때문인지 요일 때문인지 알 수 없다</td>
+<td>7주 3강</td>
+</tr>
+<tr>
 <td>교집합·합집합 기호(∩, ∪)</td>
 <td>마스크 둘 P, G에서 P ∩ G는 둘 다 1인 칸(<code>P &amp; G</code>), P ∪ G는 하나라도 1인 칸(<code>P \| G</code>). |P|는 P에서 1인 칸의 개수. Dice·IoU 식에 쓴다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>교차 검증(cross-validation)</td>
-<td>표본을 k묶음으로 나눠 한 묶음씩 돌아가며 평가용으로 쓰고 점수를 평균 내는 방법. 표본이 적을 때 점수 하나의 흔들림을 줄인다. <code>cross_val_score</code>. 표본 10개를 다섯 묶음으로 나누면 묶음마다 test 2개.</td>
+<td>표본을 k묶음으로 나눠 한 묶음씩 돌아가며 평가에 쓰고 점수를 평균 내는 방법. 표본이 적을 때 점수 하나의 흔들림을 줄인다. <code>cross_val_score</code>. 표본 10개를 다섯 묶음으로 나누면 한 번에 2개씩 평가한다</td>
 <td>11주 4강</td>
 </tr>
 <tr>
 <td>교차 엔트로피 손실(cross-entropy loss)</td>
-<td>분류의 표준 손실. logits <code>(B, K)</code>와 정답 번호 <code>(B,)</code> <code>int64</code>를 받아 숫자 하나를 낸다. <code>nn.CrossEntropyLoss</code>. = softmax → 정답 칸 확률의 −ln → 평균. 학습 전 K종류 분류는 ln K 근처(2종류 0.693, 4종류 1.386)에서 시작한다(10주 2강).</td>
+<td>분류의 표준 손실. 로짓 <code>(B, K)</code>와 정답 번호 <code>(B,)</code> <code>int64</code>를 받아 숫자 하나를 낸다. <code>nn.CrossEntropyLoss</code>. = 소프트맥스 → 정답 칸 확률의 −ln → 평균. 학습 전 K종류 분류는 ln K 근처(2종류 0.693, 4종류 1.386)에서 시작한다(10주 2강).</td>
 <td>10주 2강</td>
 </tr>
 <tr>
 <td>교차표(crosstab)</td>
-<td>두 목록의 값 조합(예: 실험 배치 × 라벨)마다 개수를 세어 만든 표. <code>pd.crosstab(batch[idx], y[idx])</code>. 나눈 표본에 배치와 조건이 겹쳐 있는지 볼 때 쓴다</td>
+<td>두 목록의 값 조합(예: 실험 배치 × 정답)마다 개수를 세어 만든 표. <code>pd.crosstab(batch[idx], y[idx])</code>. 나눈 표본에 배치와 조건이 겹쳐 있는지 볼 때 쓴다</td>
 <td>11주 3강</td>
 </tr>
 <tr>
@@ -355,18 +390,23 @@
 <td>11주 3강</td>
 </tr>
 <tr>
-<td>그래프 신경망(GNN, graph neural network)</td>
-<td>노드가 이웃에게서 정보를 모아 자기 표현을 고치는 층을 쌓은 신경망</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
 <td>그래프(graph)</td>
 <td>대상(노드)과 그 사이의 관계(엣지)를 함께 적은 자료. 단백질 상호작용망, 분자, 세포 이웃 관계</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>그래프 신경망(GNN, graph neural network)</td>
+<td>노드가 이웃에게서 정보를 모아 자기 표현을 고치는 층을 쌓은 신경망</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>그래프 요약(readout)</td>
+<td>노드별 출력 <code>(노드 수, F)</code>를 그래프 하나의 값 <code>(그래프 수, F)</code>로 줄이는 것(합·평균·최댓값). 분자 성질 예측에 필요. pooling이라고도 한다</td>
+<td>나중에 여는 강의 (지름길: 17주 2강)</td>
+</tr>
+<tr>
 <td>그룹 나누기(group split)</td>
-<td>서로 닮은 표본 묶음(환자, 서열 가족, 배치)이 train과 test에 갈라 들어가지 않게 묶음째 나누는 방법. <code>GroupKFold(groups=…)</code>. 사진 조각이면 표본 단위 나누기, 서열이면 가족 단위 나누기가 이것이다</td>
+<td>서로 닮은 표본 묶음(환자, 서열 가족, 배치)이 학습용과 시험용에 갈라 들어가지 않게 묶음째 나누는 방법. <code>GroupKFold(5).split(X, y, groups=묶음)</code>. 사진 조각이면 표본 단위 나누기, 서열이면 가족 단위 나누기가 이것이다</td>
 <td>11주 4강</td>
 </tr>
 <tr>
@@ -376,18 +416,23 @@
 </tr>
 <tr>
 <td>기본값(default)</td>
-<td>인자를 생략하면 대신 쓰는 값. <code>def f(x, ignore_n=True)</code>. 기본값의 list·dict는 정의할 때 한 번만 만들어져 호출끼리 공유되므로 <code>None</code>을 쓰고 안에서 만든다</td>
+<td>인자를 생략하면 대신 쓰는 값. <code>def f(x, ignore_n=True)</code>. 기본값의 리스트·딕셔너리는 정의할 때 한 번만 만들어져 호출끼리 공유되므로 <code>None</code>을 쓰고 안에서 만든다</td>
 <td>4주 2강</td>
-</tr>
-<tr>
-<td>기울기 기록(<code>create_graph=True</code>)</td>
-<td>기울기를 계산한 과정도 기록해, 그 기울기로 만든 loss를 다시 학습할 수 있게 하는 설정</td>
-<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>기울기(gradient)</td>
 <td>입력이나 매개변수를 아주 조금 바꿨을 때 출력(손실)이 얼마나, 어느 쪽으로 변하는지. <code>.grad</code>에 저장된다. ② 손으로 재는 법: 입력을 0.1, 0.01 올려 (출력의 변화) ÷ (올린 양)을 계산한다. 예: <code>v = 10S ÷ (2 + S)</code>에서 S = 3 → 3.1이면 0.0784 ÷ 0.1 = 0.784, 3.01이면 0.798로 0.8에 다가간다(9주 4강).</td>
 <td>9주 4강</td>
+</tr>
+<tr>
+<td>기울기 기록(<code>create_graph=True</code>)</td>
+<td>기울기를 계산한 과정도 기록해, 그 기울기로 만든 손실을 다시 학습할 수 있게 하는 설정</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>기울기(직선의 기울기, slope)</td>
+<td>가로 값이 1 늘 때 세로 값이 얼마나 느는지. 몸무게가 1 g 늘 때 간 무게가 0.04 g 는다면 기울기는 0.04다. 모델 학습에 나오는 기울기(gradient)도 같은 생각을 넓힌 것이다</td>
+<td>7주 5강</td>
 </tr>
 <tr>
 <td>기전 모델(mechanistic model)</td>
@@ -397,7 +442,12 @@
 <tr>
 <td>기준 모델(baseline)</td>
 <td>새 모델이 정말 나은지 비교하려고 같은 나누기·지표로 재는 단순한 모델. 로지스틱 회귀, 다수 클래스 찍기(11주 3강), 서열이면 k-mer 빈도 + 로지스틱 회귀·1-최근접 이웃</td>
-<td>11주 3강</td>
+<td>7주 5강</td>
+</tr>
+<tr>
+<td>길이 채우기(padding)</td>
+<td>길이가 다른 서열을 한 묶음으로 넣으려고 짧은 서열의 끝을 특수 토큰 <code>PAD</code>로 채우는 것. 긴 서열은 잘라 낸다(truncation). 사진 둘레의 가장자리 채우기와 영어 이름이 같지만 다른 일이다. 패딩이라고도 한다</td>
+<td>16주 1강</td>
 </tr>
 <tr>
 <td>깊은 복사(deep copy)</td>
@@ -406,13 +456,18 @@
 </tr>
 <tr>
 <td>난수 기계(torch.Generator)</td>
-<td>한 함수만 쓰는 무작위 수 발생기. <code>torch.Generator().manual_seed(0)</code>처럼 seed를 주면 늘 같은 수를 낸다. 다른 코드의 무작위 순서에 영향을 주지 않는다</td>
+<td>무작위 수를 차례로 내는 장치. <code>torch.Generator().manual_seed(0)</code>처럼 시드를 정하면 처음부터 같은 순서로 수가 나온다. 뽑을 때마다 다음 수로 넘어가므로, 같은 수를 다시 얻으려면 시드를 다시 정한다. 따로 만들어 쓰면 다른 코드의 무작위 순서를 건드리지 않는다</td>
 <td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>난수 시작값(시드, seed)</td>
+<td>무작위 수를 어디서부터 낼지 정하는 수. 같은 시드로 처음부터 다시 실행하면 같은 순서의 수가 나온다. <code>torch.manual_seed(0)</code></td>
+<td>10주 3강</td>
 </tr>
 <tr>
 <td>내적(dot product)</td>
 <td>두 벡터의 같은 자리끼리 곱해 모두 더한 값. 닮은 정도를 잰다. 표준화한 두 프로필의 내적 / 길이 = 상관계수. <code>a @ b</code>. 손 계산: [1.5, −0.5, 2.0]·[1, −1, 1] = 1.5 + 0.5 + 2.0 = 4.0</td>
-<td>7주 1강</td>
+<td>7주 3강</td>
 </tr>
 <tr>
 <td>노드(node)</td>
@@ -435,14 +490,9 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>누출(data leakage)</td>
-<td>평가용 표본의 정보가 학습 쪽에 직간접으로 들어가 점수가 부풀려지는 것. 전체 데이터로 정규화·유전자 선택, 닮은 표본이 양쪽에 들어가는 나누기 등. 같은 환자·슬라이드 조각이 학습·시험 양쪽에 들어가는 표본 누출, 닮은 서열이 양쪽에 들어가는 유사 서열 누출도 여기에 든다</td>
-<td>10주 3강</td>
-</tr>
-<tr>
 <td>뉴런(neuron)</td>
 <td>신경망의 가장 작은 계산 단위. 입력에 가중치를 곱해 더하고 편향을 더한다: <code>x @ w + b</code>. <code>nn.Linear(n, 1)</code>이 뉴런 하나다</td>
-<td>7주 1강</td>
+<td>7주 3강</td>
 </tr>
 <tr>
 <td>다시 붙이기(rebinding)</td>
@@ -450,13 +500,18 @@
 <td>3주 1강</td>
 </tr>
 <tr>
+<td>다시 뽑기(resampling)</td>
+<td>가진 자료에서 되풀이해 뽑아 값이 얼마나 흔들리는지 보는 방법. 부트스트랩이 대표적이다</td>
+<td>8주 1강</td>
+</tr>
+<tr>
 <td>다음 토큰 맞히기(next-token prediction)</td>
-<td>앞부분만 보고 다음 토큰을 맞히게 하는 학습 문제. 정답 = 입력을 한 칸 민 것. causal mask가 필요하다. GPT 계열</td>
+<td>앞부분만 보고 다음 토큰을 맞히게 하는 학습 문제. 정답 = 입력을 한 칸 민 것. 인과 마스크가 필요하다. GPT 계열</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>다중 서열 정렬(MSA, multiple sequence alignment)</td>
-<td>한 단백질과 닮은 서열 가족을 위치를 맞춰 쌓은 표. shape <code>(N_seq, N)</code></td>
+<td>한 단백질과 닮은 서열 가족을 위치를 맞춰 쌓은 표. 모양 <code>(N_seq, N)</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -470,6 +525,11 @@
 <td>3주 1강</td>
 </tr>
 <tr>
+<td>대조군(control)</td>
+<td>견줄 기준이 되는 묶음. 약을 넣지 않은 표본 등</td>
+<td>3주 3강</td>
+</tr>
+<tr>
 <td>더 쪼개짐(over-segmentation)</td>
 <td>실제 물체 하나가 여러 조각으로 갈린 분할 오류. 워터셰드 씨앗이 너무 많으면 생긴다</td>
 <td>나중에 여는 강의</td>
@@ -480,24 +540,24 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>덧대기(padding)</td>
-<td>사진 둘레에 값(보통 0)을 덧대는 것. <code>Conv2d(..., padding=1)</code>이면 3×3 합성곱 뒤에도 크기가 유지된다. 서열의 패딩(16주 1강)과 영어 이름이 같지만 다른 일이다</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
 <td>덮어쓰기 실험(in-silico knockout)</td>
-<td>서열의 일부(예: 모티프)를 다른 염기로 바꿔 넣고 예측이 얼마나 변하는지 보는 개입 실험. attention보다 직접적인 해석 근거</td>
+<td>서열의 일부(예: 모티프)를 다른 염기로 바꿔 넣고 예측이 얼마나 변하는지 보는 개입 실험. 어텐션보다 직접적인 해석 근거</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>데이터클래스(dataclass)</td>
 <td>값을 담는 것이 주인인 클래스를 짧게 쓰는 문법. <code>@dataclass</code>를 붙이고 칸 이름·종류만 적으면 <code>__init__</code>·<code>__repr__</code>이 생긴다</td>
-<td>9주 1강</td>
+<td>보충 9강</td>
+</tr>
+<tr>
+<td>데이터프레임(DataFrame)</td>
+<td>판다스에서 쓰는 표. 엑셀 시트 한 장처럼 가로줄과 열 이름이 있다. 5주에는 가로줄 하나가 생쥐 한 마리, 나중에 여는 강의에서는 세포 하나다. <code>pd.read_csv("mice.csv")</code></td>
+<td>5주 2강</td>
 </tr>
 <tr>
 <td>데코레이터(decorator)</td>
 <td>함수나 클래스 바로 위에 <code>@이름</code>으로 붙여 기능을 덧붙이는 표시. 예: <code>@dataclass</code>를 붙이면 <code>__init__</code>과 <code>__repr__</code>이 자동으로 생긴다</td>
-<td>9주 1강</td>
+<td>보충 9강</td>
 </tr>
 <tr>
 <td>도장 찍기(전치 합성곱의 계산)</td>
@@ -536,7 +596,7 @@
 </tr>
 <tr>
 <td>디버깅 사다리(debugging ladder)</td>
-<td>오류를 좁혀 가는 질문 순서. 무엇이 → 어디서 → 어느 변수 → 종류는 → 값은. 숫자 표 강의부터 shape·dtype이 더해진다</td>
+<td>오류를 좁혀 가는 질문 순서. 무엇이 → 어디서 → 어느 변수 → 종류는 → 값은. 숫자 표 강의부터 모양과 자료형이 더해진다</td>
 <td>4주 3강</td>
 </tr>
 <tr>
@@ -546,18 +606,18 @@
 </tr>
 <tr>
 <td>딕셔너리(dict)</td>
-<td>이름표(키)와 값의 짝을 모은 것. <code>{"A": 2, "T": 3}</code>. 사전이라고도 부른다(2주 4강·파이썬 강의). 16주 1강의 사전(vocabulary)과는 다른 뜻</td>
+<td>이름표(키)와 값의 짝을 모은 것. <code>{"A": 2, "T": 3}</code>. 다른 책에서는 사전이라고도 한다. 16주 1강의 사전(vocabulary)과는 다른 뜻</td>
 <td>2주 4강</td>
+</tr>
+<tr>
+<td>로그(logarithm)</td>
+<td>거듭제곱을 거꾸로 묻는 계산. log2(8) = 3은 "2를 세 번 곱하면 8". log2(1) = 0, log2(0.5) = −1. 0과 음수에는 없다. <code>math.log2</code>, <code>np.log2</code></td>
+<td>6주 2강</td>
 </tr>
 <tr>
 <td>로그 눈금(log scale)·log10</td>
 <td>10을 몇 제곱하면 그 수가 되나를 축으로 쓴 것. log10(10⁻⁸) = −8. 일정한 비율로 커지는 값이 곧은 선이 된다</td>
 <td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>로그(logarithm)</td>
-<td>거듭제곱을 거꾸로 묻는 계산. log2(8) = 3은 "2를 세 번 곱하면 8". log2(1) = 0, log2(0.5) = −1. 0과 음수에는 없다. <code>math.log2</code>, <code>np.log2</code></td>
-<td>5주 4강</td>
 </tr>
 <tr>
 <td>로지스틱 성장(logistic growth)</td>
@@ -571,7 +631,7 @@
 </tr>
 <tr>
 <td>로짓(logits)</td>
-<td>분류 모델이 종류마다 매긴 점수. 확률로 바꾸기 전 값. shape는 보통 <code>(표본 수, 종류 수)</code></td>
+<td>분류 모델이 종류마다 매긴 점수. 확률로 바꾸기 전 값. 모양은 보통 <code>(표본 수, 종류 수)</code></td>
 <td>1주 1강</td>
 </tr>
 <tr>
@@ -580,14 +640,14 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>리스트(list)</td>
-<td>순서가 있는 값의 줄. 목록이라고도 한다. <code>[1, 2, 3]</code>. 안을 바꿀 수 있다(가변)</td>
-<td>1주 5강</td>
+<td>리드(read)</td>
+<td>장비가 읽어 낸 짧은 서열 조각 하나. 유전자마다 리드가 몇 개인지 세면 발현량 표가 된다</td>
+<td>4주 1강</td>
 </tr>
 <tr>
-<td>매개변수 공유(parameter sharing)</td>
-<td>같은 필터를 사진의 모든 자리에서 다시 쓰는 것. 그래서 합성곱 층의 매개변수 수는 사진 크기와 무관하다</td>
-<td>나중에 여는 강의</td>
+<td>리스트(list)</td>
+<td>순서가 있는 값의 줄. <code>[1, 2, 3]</code>. 안을 바꿀 수 있다(가변)</td>
+<td>1주 5강</td>
 </tr>
 <tr>
 <td>매개변수(parameter)</td>
@@ -595,8 +655,8 @@
 <td>4주 1강</td>
 </tr>
 <tr>
-<td>멀티헤드 어텐션(multi-head attention)</td>
-<td>D를 H개로 나눠 attention을 나란히 계산한 뒤 다시 붙이는 것. 점수 shape <code>(B, H, L, L)</code></td>
+<td>매개변수 공유(parameter sharing)</td>
+<td>같은 필터를 사진의 모든 자리에서 다시 쓰는 것. 그래서 합성곱 층의 매개변수 수는 사진 크기와 무관하다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -620,9 +680,19 @@
 <td>1주 1강</td>
 </tr>
 <tr>
+<td>모듈(module)</td>
+<td>함수를 모아 둔 파이썬 파일(<code>.py</code>). <code>import</code>로 가져와 쓴다</td>
+<td>5주 1강</td>
+</tr>
+<tr>
 <td>무시 번호(ignore_index)</td>
-<td><code>cross_entropy</code>에서 "이 정답 번호인 자리는 loss에서 뺀다"는 약속. 관례로 −100을 쓴다. MLM에서 가리지 않은 자리를 뺄 때 쓴다</td>
+<td><code>cross_entropy</code>에서 "이 정답 번호인 자리는 손실 계산에서 뺀다"는 약속. 관례로 −100을 쓴다. MLM에서 가리지 않은 자리를 뺄 때 쓴다</td>
 <td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>묶기(groupby)</td>
+<td>같은 값을 가진 줄끼리 모아 무리마다 계산하는 것. <code>mice.groupby("diet")["body_g"].mean()</code>은 먹이마다 평균 몸무게를 준다</td>
+<td>6주 1강</td>
 </tr>
 <tr>
 <td>문법 오류(SyntaxError)</td>
@@ -635,29 +705,24 @@
 <td>1주 3강</td>
 </tr>
 <tr>
-<td>미니배치(mini-batch)</td>
-<td>학습 한 걸음에 쓰는 표본 몇 개의 묶음. <code>DataLoader(…, batch_size=8)</code></td>
-<td>10주 3강</td>
-</tr>
-<tr>
 <td>미분(derivative)</td>
 <td>기울기를 식으로 바로 구하는 방법. 이 과정에서는 "기울기"와 같은 뜻으로 쓴다. 공식을 몰라도 입력을 조금 올려 (출력의 변화) ÷ (올린 양)을 계산하면 같은 값에 다가간다</td>
 <td>9주 4강</td>
 </tr>
 <tr>
 <td>미세조정(fine-tuning)</td>
-<td>사전학습한 모델을 내 과제의 라벨로 이어서 학습시키는 것. 머리만, 위쪽 블록까지(부분), 전체를 학습하는 방식이 있다. 몸통을 풀 때는 작은 학습률을 쓴다</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>바깥곱 평균(outer product mean)</td>
-<td>MSA 두 열의 표현을 서열마다 바깥곱해 평균 낸 값으로 pair 표현을 갱신하는 연산. MSA → pair 통로</td>
+<td>사전학습한 모델을 내 과제의 정답으로 이어서 학습시키는 것. 머리만, 위쪽 블록까지(부분), 전체를 학습하는 방식이 있다. 몸통을 풀 때는 작은 학습률을 쓴다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>바깥곱(outer product)</td>
 <td>두 벡터의 모든 짝을 곱해 표로 만드는 것. 더하지 않는다. <code>np.einsum("i,j-&gt;ij", u, v)</code>, 길이 3과 3이면 <code>(3, 3)</code></td>
 <td>기초보충</td>
+</tr>
+<tr>
+<td>바깥곱 평균(outer product mean)</td>
+<td>MSA 두 열의 표현을 서열마다 바깥곱해 평균 낸 값으로 쌍 표현을 갱신하는 연산. MSA에서 쌍 표현으로 가는 통로다</td>
+<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>바이트 순서(byte order)</td>
@@ -670,7 +735,7 @@
 <td>1주 5강</td>
 </tr>
 <tr>
-<td>반사 덧대기(reflect padding)</td>
+<td>반사 채우기(reflect padding)</td>
 <td>둘레를 0이 아니라 가장자리 안쪽 값을 거울처럼 비춘 값으로 채우는 것. <code>F.pad(x, (0, 1, 0, 1), mode="reflect")</code></td>
 <td>나중에 여는 강의</td>
 </tr>
@@ -682,7 +747,7 @@
 <tr>
 <td>반포화 농도(Km)</td>
 <td>반응 속도가 최대 속도의 절반이 되는 기질 농도. S = Km이면 v = Vmax ÷ 2</td>
-<td>8주 2강</td>
+<td>9주 1강</td>
 </tr>
 <tr>
 <td>반환값(return value)</td>
@@ -690,14 +755,14 @@
 <td>2주 3강</td>
 </tr>
 <tr>
-<td>받은 attention(attention received)</td>
-<td>attention 가중치 표 <code>(query, key)</code>를 query 축으로 평균한 값. 위치마다 "평균 얼마나 주목받았나"다. 정보를 어디서 가져왔는지의 배분이지 중요도 자체는 아니다. 값이 큰 자리가 실제로 중요한지는 덮어쓰기 실험으로 확인한다</td>
+<td>받은 어텐션(attention received)</td>
+<td>어텐션 가중치 표 <code>(query, key)</code>를 쿼리 축으로 평균한 값. 위치마다 "평균 얼마나 주목받았나"다. 정보를 어디서 가져왔는지의 배분이지 중요도 자체는 아니다. 값이 큰 자리가 실제로 중요한지는 덮어쓰기 실험으로 확인한다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>배가 시간(doubling time)</td>
 <td>세포 수가 두 배가 되는 데 걸리는 시간. 48시간에 4배(두 번 배가)면 24시간. 코드로는 <code>hours / math.log2(n1 / n0)</code></td>
-<td>8주 2강</td>
+<td>보충 7강</td>
 </tr>
 <tr>
 <td>배경 비율(background rate)</td>
@@ -706,13 +771,13 @@
 </tr>
 <tr>
 <td>배수 변화(fold change)</td>
-<td>두 조건 값의 비율. treated ÷ control. 100 → 400이면 4배</td>
-<td>5주 4강</td>
+<td>두 조건 값의 비율. 처리군 ÷ 대조군. 100 → 400이면 4배</td>
+<td>6주 2강</td>
 </tr>
 <tr>
 <td>배열(ndarray)</td>
 <td>NumPy의 숫자 덩어리. 같은 종류(dtype)의 숫자가 빈틈없이 줄 서 있다. <code>* 2</code>가 칸마다 계산된다. <code>np.array([[1, 2], [3, 4]])</code></td>
-<td>5주 5강</td>
+<td>6주 3강</td>
 </tr>
 <tr>
 <td>배열의 모양(shape)</td>
@@ -723,11 +788,6 @@
 <td>배치 축(batch axis)</td>
 <td>모델 입력의 맨 앞 축. "몇 개를 한 번에 넣는가". 표본 하나 <code>(200,)</code>는 <code>unsqueeze(0)</code>로 <code>(1, 200)</code>을 만들어 넣는다</td>
 <td>9주 3강</td>
-</tr>
-<tr>
-<td>배치(batch)</td>
-<td>두 가지 뜻이 있다. ① 실험 배치: 같은 날·같은 장비로 처리한 시료 묶음(배치 효과). ② 학습 배치: 모델에 한 번에 넣는 표본 묶음(모델 학습 강의). 모델 입력의 맨 앞 축을 배치 축이라 한다(9주 3강). 문맥으로 구별한다</td>
-<td>3주 3강</td>
 </tr>
 <tr>
 <td>번호 밀기(offset)</td>
@@ -762,7 +822,7 @@
 <tr>
 <td>벡터화(vectorization)</td>
 <td>반복문 대신 배열 전체에 계산을 한 번에 거는 것. <code>(X - X.mean(axis=0)) / X.std(axis=0)</code>. 빠르고, 표 전체와 축을 보고 생각하게 된다</td>
-<td>6주 5강</td>
+<td>7주 2강</td>
 </tr>
 <tr>
 <td>변경(mutation)</td>
@@ -801,7 +861,7 @@
 </tr>
 <tr>
 <td>부작용(side effect)</td>
-<td>함수가 돌려주는 값 말고 바깥의 상태(예: 입력 list)를 바꾸는 것</td>
+<td>함수가 돌려주는 값 말고 바깥의 상태(예: 입력 리스트)를 바꾸는 것</td>
 <td>3주 2강</td>
 </tr>
 <tr>
@@ -842,7 +902,7 @@
 <tr>
 <td>불리언 마스크(boolean mask)</td>
 <td>칸마다 <code>True</code>/<code>False</code>가 든 배열. 대괄호에 넣으면 <code>True</code>인 칸만 고른다. <code>X[y == 1]</code>. 조건 둘은 <code>(…) &amp; (…)</code></td>
-<td>6주 2강</td>
+<td>6주 4강</td>
 </tr>
 <tr>
 <td>불변 객체(immutable)</td>
@@ -851,18 +911,13 @@
 </tr>
 <tr>
 <td>뷰(view)</td>
-<td>원본 배열의 칸을 함께 쓰는 창. 자르기(<code>X[:2, :3]</code>)로 고르면 view라 고치면 원본도 바뀐다. 따로 쓰려면 <code>.copy()</code></td>
-<td>6주 3강</td>
+<td>원본 배열의 칸을 함께 쓰는 창. 자르기(<code>X[:2, :3]</code>)로 고르면 뷰라 고치면 원본도 바뀐다. 따로 쓰려면 <code>.copy()</code></td>
+<td>6주 5강</td>
 </tr>
 <tr>
 <td>브로드캐스팅(broadcasting)</td>
-<td>shape가 다른 두 배열을 맞춰 칸마다 계산하는 규칙. 오른쪽 끝 축부터 비교해 같거나, 한쪽이 1이거나, 한쪽에 축이 없으면 된다. <code>(60, 200) - (200,)</code></td>
-<td>6주 4강</td>
-</tr>
-<tr>
-<td>비트 심도(bit depth)</td>
-<td>픽셀 하나가 가질 수 있는 값의 범위. 8-bit 0–255, 12-bit 0–4095, 16-bit 0–65535. 손계산: 8-bit는 2⁸ = 256단계(0–255), 12-bit는 2¹² = 4096단계(0–4095). 12-bit 값 2412를 8-bit로 비례해 바꾸면 2412 ÷ 4095 × 255 = 150.</td>
-<td>나중에 여는 강의</td>
+<td>모양이 다른 두 배열을 맞춰 칸마다 계산하는 규칙. 오른쪽 끝 축부터 비교해 같거나, 한쪽이 1이거나, 한쪽에 축이 없으면 된다. <code>(60, 200) - (200,)</code></td>
+<td>7주 1강</td>
 </tr>
 <tr>
 <td>비트(bit)</td>
@@ -870,8 +925,18 @@
 <td>9주 2강 · 보충 3강</td>
 </tr>
 <tr>
+<td>비트 심도(bit depth)</td>
+<td>픽셀 하나가 가질 수 있는 값의 범위. 8-bit 0–255, 12-bit 0–4095, 16-bit 0–65535. 손계산: 8-bit는 2⁸ = 256단계(0–255), 12-bit는 2¹² = 4096단계(0–4095). 12-bit 값 2412를 8-bit로 비례해 바꾸면 2412 ÷ 4095 × 255 = 150.</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>빠진 값(결측값, missing value)</td>
+<td>측정하지 못했거나 비어 있는 값. 0과 다르다. 실수 배열에는 <code>np.nan</code>(숫자가 아님, Not a Number)으로 적는다. 하나라도 섞이면 평균이 통째로 <code>nan</code>이 되므로 <code>np.nanmean</code>, <code>np.isnan</code>으로 다룬다</td>
+<td>5주 2강</td>
+</tr>
+<tr>
 <td>뼈대 나누기(scaffold split)</td>
-<td>분자의 뼈대(고리와 그것을 잇는 사슬)가 같은 분자를 train·test 한쪽에만 넣는 나누기. 무작위 나누기보다 정직한 점수를 준다. 누출 참조</td>
+<td>분자의 뼈대(고리와 그것을 잇는 사슬)가 같은 분자를 학습용·시험용 한쪽에만 넣는 나누기. 무작위 나누기보다 정직한 점수를 준다. 자료 누출 참조</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -886,18 +951,23 @@
 </tr>
 <tr>
 <td>사전학습(pretraining)</td>
-<td>라벨 없는 대량의 서열로 가린 토큰·다음 토큰 맞히기를 먼저 학습시키는 것. 배운 표현을 다른 과제로 가져간다</td>
+<td>정답 없는 대량의 서열로 가린 토큰·다음 토큰 맞히기를 먼저 학습시키는 것. 배운 표현을 다른 과제로 가져간다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>산점도(scatter plot)</td>
+<td>두 값을 가로와 세로에 놓고 한 건을 점 하나로 찍은 그림. 함께 커지는지, 외딴 점이 있는지 본다</td>
+<td>5주 4강</td>
+</tr>
+<tr>
 <td>삼각형 갱신(triangle update)</td>
-<td>pair 표현 (i, j)를 세 번째 잔기 k를 거친 (i, k)·(k, j) 정보로 고치는 연산. 거리의 삼각 부등식을 흉내 낸다</td>
+<td>쌍 표현 (i, j)를 세 번째 잔기 k를 거친 (i, k)·(k, j) 정보로 고치는 연산. 거리의 삼각 부등식을 흉내 낸다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>상관계수(Pearson correlation coefficient)</td>
 <td>두 값 묶음이 함께 오르내리는 정도. −1–1. 편차끼리 곱해 더한 값 ÷ √(편차 제곱합 × 편차 제곱합). p = [1, 2, 3], q = [1, 1, 4]면 3 ÷ √12 ≈ 0.866. 표준화한 두 프로필의 내적 ÷ 길이와 같다. <code>np.corrcoef</code></td>
-<td>7주 3강</td>
+<td>7주 4강</td>
 </tr>
 <tr>
 <td>상미분방정식(ODE)</td>
@@ -907,11 +977,16 @@
 <tr>
 <td>상속(inheritance)</td>
 <td>부모 클래스의 속성·메서드를 물려받는 것. "~는 ~의 한 종류다(is-a)". <code>class DNA(Sequence):</code>, 자식의 <code>__init__</code>에서 <code>super().__init__(…)</code></td>
-<td>8주 3강</td>
+<td>9주 1강</td>
 </tr>
 <tr>
 <td>상위 L/5 정밀도(top-L/5 precision)</td>
 <td>접촉 예측 평가법. 길이 L 단백질에서 모델이 가장 확신하는 L/5쌍 가운데 진짜 접촉의 비율. 양성이 드물어 정확도가 쓸모없을 때 쓴다</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>상자(bounding box)</td>
+<td>물체를 감싸는 가장 작은 직사각형. <code>(위, 왼, 아래, 오른)</code> 4개 숫자이고, 아래·오른은 마지막 줄·칸 + 1이다. 높이 = 아래 − 위. <code>regionprops</code>의 <code>bbox</code>. 탐지 모델의 정답·출력</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -923,11 +998,6 @@
 <td>상자그림(box plot)</td>
 <td>값을 작은 순서로 늘어놓은 요약 그림. 상자 가운데 선이 중앙값이고 상자 안에 가운데 절반이 들어 있다</td>
 <td>17주 1강</td>
-</tr>
-<tr>
-<td>상자(bounding box)</td>
-<td>물체를 감싸는 가장 작은 직사각형. <code>(위, 왼, 아래, 오른)</code> 4개 숫자이고, 아래·오른은 마지막 줄·칸 + 1이다. 높이 = 아래 − 위. <code>regionprops</code>의 <code>bbox</code>. 탐지 모델의 정답·출력</td>
-<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>상태(state)</td>
@@ -946,13 +1016,18 @@
 </tr>
 <tr>
 <td>생성식(generator expression)</td>
-<td>대괄호 없이 함수 괄호 안에 바로 쓴 한 줄 반복. <code>sum(t.volume for t in tubes)</code>. 읽는 법은 한 줄 반복과 같고, list를 만들지 않고 값을 하나씩 넘긴다</td>
-<td>9주 1강</td>
+<td>대괄호 없이 함수 괄호 안에 바로 쓴 한 줄 반복. <code>sum(t.volume for t in tubes)</code>. 읽는 법은 한 줄 반복과 같고, 리스트를 만들지 않고 값을 하나씩 넘긴다</td>
+<td>보충 9강</td>
 </tr>
 <tr>
 <td>선형 층(linear layer)</td>
-<td>숫자 n개를 받아 행렬곱 + 더하기로 m개를 내놓는 층. <code>nn.Linear(n, m)</code>, 가중치 shape <code>(m, n)</code>. 가중치 열 여러 개를 세운 행렬곱 <code>X @ W + b</code>(7주 2강에서 먼저 손으로 본다)</td>
+<td>숫자 n개를 받아 행렬곱 + 더하기로 m개를 내놓는 층. <code>nn.Linear(n, m)</code>이고, 안에 든 가중치 <code>W</code>의 모양은 <code>(m, n)</code>이다. 표본이 줄마다 놓인 <code>X (표본 수, n)</code>에는 <code>X @ W.T + b</code>로 계산한다. 7주 3강에서는 같은 계산을 가중치를 세로로 세워 <code>X @ W</code>로 먼저 해 본다</td>
 <td>10주 1강</td>
+</tr>
+<tr>
+<td>선형 회귀(linear regression)</td>
+<td>점들에 가장 잘 맞는 직선을 찾아 숫자를 예측하는 방법</td>
+<td>7주 5강</td>
 </tr>
 <tr>
 <td>셀(cell)</td>
@@ -961,13 +1036,13 @@
 </tr>
 <tr>
 <td>소프트맥스(softmax)</td>
-<td>점수(logits)를 0–1 사이, 합이 1인 값으로 바꾸는 함수. <code>torch.softmax(logits, dim=1)</code>. <code>CrossEntropyLoss</code>에는 씌우지 않고 넣는다. attention에서는 key 축(마지막 축)으로 한다. 손계산: 점수 [1, 2] → e를 씌워 2.718, 7.389 → 합 10.107로 나눠 0.269, 0.731. 점수가 같으면 반반(10주 1강).</td>
+<td>점수(logits)를 0–1 사이, 합이 1인 값으로 바꾸는 함수. <code>torch.softmax(logits, dim=1)</code>. <code>CrossEntropyLoss</code>에는 씌우지 않고 넣는다. 어텐션에서는 키 축(마지막 축)으로 한다. 손계산: 점수 [1, 2] → e를 씌워 2.718, 7.389 → 합 10.107로 나눠 0.269, 0.731. 점수가 같으면 반반(10주 1강).</td>
 <td>10주 1강</td>
 </tr>
 <tr>
 <td>속성(attribute)</td>
 <td>객체에 붙은 값. <code>self.km = km</code>으로 달고 <code>a.km</code>으로 꺼낸다</td>
-<td>8주 2강</td>
+<td>9주 1강</td>
 </tr>
 <tr>
 <td>손실(loss)</td>
@@ -990,6 +1065,11 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>순열 검정(permutation test)</td>
+<td>무리의 이름표를 여러 번 섞어, 차이가 없다고 가정했을 때 지금만큼 벌어지는 일이 얼마나 잦은지 세는 방법. 이름표 섞기라고도 한다</td>
+<td>8주 1강</td>
+</tr>
+<tr>
 <td>스케줄러(scheduler)</td>
 <td>생성 반복문에서 "모델이 예측한 노이즈로 다음 상태를 계산하는 규칙"을 맡은 부분. 모델(노이즈 예측)과 분리된다. DDPM, DDIM</td>
 <td>나중에 여는 강의</td>
@@ -1000,13 +1080,8 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>시그니처(signature)</td>
-<td>함수의 <code>def</code> 한 줄. 이름, 입력, 기본값, 출력 종류가 다 있다. 함수는 본문보다 이것부터 읽는다</td>
-<td>4주 1강</td>
-</tr>
-<tr>
 <td>시그모이드(sigmoid)</td>
-<td>점수 z 하나를 0–1 확률로 바꾸는 함수 <code>1 ÷ (1 + e^(−z))</code>. z = 0이면 0.5, z = 2면 0.881, z = −2면 0.119. 2종류 softmax와 같다. 로지스틱 회귀가 확률을 내는 마지막 단계다. <code>torch.sigmoid</code></td>
+<td>점수 z 하나를 0–1 확률로 바꾸는 함수 <code>1 ÷ (1 + e^(−z))</code>. z = 0이면 0.5, z = 2면 0.881, z = −2면 0.119. 2종류 소프트맥스와 같다. 로지스틱 회귀가 확률을 내는 마지막 단계다. <code>torch.sigmoid</code></td>
 <td>11주 3강</td>
 </tr>
 <tr>
@@ -1015,13 +1090,23 @@
 <td>3주 3강</td>
 </tr>
 <tr>
+<td>시험용 자료(test)</td>
+<td>모든 결정을 마친 뒤 마지막에 한 번 점수를 재는 자료. 이 점수를 보고 모델을 고치면 더는 시험용이 아니다</td>
+<td>10주 3강</td>
+</tr>
+<tr>
 <td>식별 가능성(identifiability)</td>
 <td>측정 자료로 모델 계수가 하나로 정해지는가. 여러 계수 조합이 같은 곡선을 만들면 식별되지 않는다. 해결은 측정 계획</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>신뢰구간(confidence interval)</td>
+<td>같은 방법으로 자료를 모아 구간을 만드는 일을 되풀이할 때, 참값을 담는 비율이 정한 값(예: 95%)이 되게 만든 구간. 좁을수록 추정이 덜 흔들린다</td>
+<td>8주 1강</td>
+</tr>
+<tr>
 <td>신뢰도 점수(pLDDT)</td>
-<td>AF2가 잔기마다 내는 "이 자리 구조를 얼마나 믿나" 점수(0–100). shape <code>(N,)</code></td>
+<td>AF2가 잔기마다 내는 "이 자리 구조를 얼마나 믿나" 점수(0–100). 모양 <code>(N,)</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1035,13 +1120,33 @@
 <td>1주 3강</td>
 </tr>
 <tr>
+<td>실험 단위(experimental unit)</td>
+<td>처리를 따로따로 받은 독립된 한 건. 쥐 한 마리에서 세포 100개를 재도 처리를 쥐에게 했다면 실험 단위는 100이 아니라 1이다</td>
+<td>8주 1강</td>
+</tr>
+<tr>
+<td>실험 배치(batch)</td>
+<td>같은 날, 같은 사람, 같은 장비로 함께 처리한 시료 묶음. 배치가 다르면 조건과 상관없이 값이 달라질 수 있다(배치 효과). 모델에 한 번에 넣는 표본 묶음도 영어로 batch지만 뜻이 다르다. 그것은 학습 묶음이라고 부른다</td>
+<td>3주 3강</td>
+</tr>
+<tr>
+<td>쌍 편향(pair bias)</td>
+<td>쌍 표현을 MSA 줄 어텐션 점수에 더하는 항. 모양 <code>(B, H, N, N)</code></td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>쌍 표현(pair representation)</td>
+<td>잔기 쌍마다 특징 벡터를 둔 AF2의 표 <code>z (N, N, d_z)</code></td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
 <td>아인슈타인 합 표기(einsum)</td>
 <td>계산을 축 이름표로 적는 방법. <code>np.einsum("sg,tg-&gt;st", A, B)</code>. 입력에 있고 출력에 없는 이름은 곱해 더해져 사라진다</td>
 <td>기초보충</td>
 </tr>
 <tr>
 <td>약속(contract)</td>
-<td>함수·부품이 받을 입력과 돌려줄 출력의 조건(종류, 모양, 뜻, 값의 범위). 독스트링에 적고 <code>raise</code>·<code>assert</code>로 확인한다. 배열이면 shape·dtype·축의 뜻이 들어간다</td>
+<td>함수·부품이 받을 입력과 돌려줄 출력의 조건(종류, 모양, 뜻, 값의 범위). 독스트링에 적고 <code>raise</code>·<code>assert</code>로 확인한다. 배열이면 모양·자료형·축의 뜻이 들어간다</td>
 <td>4주 1강</td>
 </tr>
 <tr>
@@ -1051,7 +1156,12 @@
 </tr>
 <tr>
 <td>어텐션(attention)</td>
-<td>각 토큰이 다른 토큰들을 얼마나 참고할지 비율(가중치)을 계산해 정보를 섞는 연산. 점수 → softmax → value 가중합. 계산 요약 표는 나중에 여는 강의</td>
+<td>각 토큰이 다른 토큰들을 얼마나 참고할지 비율(가중치)을 계산해 정보를 섞는 연산. 점수 → 소프트맥스 → 값(value)의 가중합. 계산 요약 표는 나중에 여는 강의</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>어텐션 갈래(head)</td>
+<td>여러 갈래 어텐션에서 벡터를 나눠 따로 계산하는 어텐션 하나. 벡터 길이 D를 H개로 나누면 갈래마다 길이가 D / H다. 헤드라고도 한다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1066,13 +1176,18 @@
 </tr>
 <tr>
 <td>에포크(epoch)</td>
-<td>학습 표본 전체를 한 바퀴 도는 단위. 표본 45개, 미니배치 8개면 한 epoch는 여섯 걸음</td>
+<td>학습 표본 전체를 한 바퀴 도는 단위. 표본 45개, 학습 묶음 하나에 8개면 한 에포크는 여섯 걸음</td>
 <td>10주 3강</td>
 </tr>
 <tr>
 <td>엣지(edge)</td>
 <td>두 노드를 잇는 관계 하나. 연결 목록 <code>edge_index</code>는 <code>(2, E)</code> = (보내는 쪽·받는 쪽, 엣지 수). 방향 없는 관계는 양방향 두 줄로 적는다</td>
 <td>나중에 여는 강의 (지름길: 17주 2강)</td>
+</tr>
+<tr>
+<td>여러 갈래 어텐션(멀티헤드, multi-head attention)</td>
+<td>D를 H개로 나눠 어텐션을 나란히 계산한 뒤 다시 붙이는 것. 점수 모양 <code>(B, H, L, L)</code></td>
+<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>역상보 서열(reverse complement)</td>
@@ -1085,14 +1200,29 @@
 <td>9주 4강</td>
 </tr>
 <tr>
-<td>연결 성분 라벨링(connected-component labeling)</td>
+<td>연결 성분 번호 붙이기(connected-component labeling)</td>
 <td>마스크에서 서로 이어진 전경 픽셀 무리마다 번호를 붙이는 일. <code>measure.label</code>. 대각선을 이웃으로 볼지가 결과를 바꾼다</td>
+<td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>열(column)</td>
+<td>표의 세로 한 줄. 이름이 붙은 항목 하나(예: <code>body_g</code>)</td>
+<td>5주 2강</td>
+</tr>
+<tr>
+<td>예측층(head)</td>
+<td>모델 몸통이 만든 값을 받아 답을 내는 마지막 부분. 과제마다 바꿔 붙인다(분류, 다음 토큰 맞히기). 여러 층으로 된 것도 있다. 헤드라고도 한다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>오류 추적 기록(traceback)</td>
 <td>오류가 났을 때 Python이 보여 주는 빨간 기록. 마지막 줄 <code>오류종류: 설명</code>부터 읽는다</td>
 <td>1주 2강</td>
+</tr>
+<tr>
+<td>오버라이딩(overriding)</td>
+<td>자식 클래스가 부모의 메서드를 같은 이름으로 새로 적는 일. 자식 객체는 자식의 것을 쓴다</td>
+<td>9주 1강</td>
 </tr>
 <tr>
 <td>오버플로(overflow)</td>
@@ -1110,6 +1240,11 @@
 <td>12주 1강</td>
 </tr>
 <tr>
+<td>외삽(extrapolation)</td>
+<td>재 본 범위 밖을 예측하는 일. 직선이 그 밖에서도 이어진다는 보장이 없다</td>
+<td>7주 5강</td>
+</tr>
+<tr>
 <td>외톨이 노드(isolated node)</td>
 <td>이웃이 하나도 없는 노드. GNN에서 아무 메시지도 받지 못한다. <code>torch.bincount(ei[1], minlength=N) == 0</code>으로 센다</td>
 <td>나중에 여는 강의</td>
@@ -1117,7 +1252,7 @@
 <tr>
 <td>요약 통계 <code>describe()</code></td>
 <td>pandas 표의 열마다 개수(count), 평균(mean), 표준편차(std), 최솟값(min), 25%·50%·75%, 최댓값(max) 여덟 개를 한 번에 내는 함수. std는 n − 1로 나눈다</td>
-<td>나중에 여는 강의</td>
+<td>5주 2강</td>
 </tr>
 <tr>
 <td>워터셰드(watershed)</td>
@@ -1131,7 +1266,7 @@
 </tr>
 <tr>
 <td>원자료(raw scientific data)</td>
-<td>실험에서 나온 그대로의 측정값. 서열, read count 표, 현미경 사진 등. 데이터가 지나는 길의 첫 단계</td>
+<td>분석을 시작할 때 손에 든 자료. 서열, 유전자마다 읽힌 횟수를 센 표, 현미경 사진 등. RNA-seq에서는 장비가 낸 서열 파일을 맞추고 세어 만든 표에서 시작한다. 데이터가 지나는 길의 첫 단계</td>
 <td>1주 1강</td>
 </tr>
 <tr>
@@ -1147,11 +1282,11 @@
 <tr>
 <td>유사 개수(pseudo-count)</td>
 <td>0에도 log를 씌울 수 있게 모든 값에 더하는 작은 수. 보통 1. <code>log2(count + 1)</code>: 0 → 0</td>
-<td>5주 4강</td>
+<td>6주 2강</td>
 </tr>
 <tr>
 <td>유사 서열 누출(homology leakage)</td>
-<td>닮은 서열(같은 가족·상동 서열)이 train과 test에 함께 들어가 점수가 부풀려지는 <code>누출</code>. 서열 동일도 군집으로 나눠 막는다</td>
+<td>닮은 서열(같은 가족·상동 서열)이 학습용과 시험용에 함께 들어가 점수가 부풀려지는 <code>누출</code>. 서열 동일도 군집으로 나눠 막는다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1166,12 +1301,12 @@
 </tr>
 <tr>
 <td>은닉 상태(hidden state)</td>
-<td>모델 안에서 토큰마다 만들어진 중간 벡터. Transformer 몸통의 출력 <code>(B, L, D)</code>. 여기에 head를 붙여 과제 출력을 만든다</td>
+<td>모델 안에서 토큰마다 만들어진 중간 벡터. Transformer 몸통의 출력 <code>(B, L, D)</code>. 여기에 예측층을 붙여 과제 출력을 만든다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>음성 대조(negative control)</td>
-<td>효과가 없을 때 같은 절차가 내는 점수를 재는 것. 지킬 구조(배치) 안에서만 라벨을 섞어 같은 검증을 반복한다</td>
+<td>효과가 없을 때 같은 절차가 내는 점수를 재는 것. 지킬 구조(배치) 안에서만 정답을 섞어 같은 검증을 반복한다</td>
 <td>12주 1강</td>
 </tr>
 <tr>
@@ -1192,11 +1327,16 @@
 <tr>
 <td>이름공간(namespace)</td>
 <td>이름이 어느 모듈·객체에 속하는지의 구분. <code>np.mean</code>, <code>fasta_tools.count_records</code>의 점(<code>.</code>) 앞이 이름공간이다</td>
-<td>5주 2강</td>
+<td>5주 1강</td>
+</tr>
+<tr>
+<td>이름표 섞기(permutation test)</td>
+<td>두 무리의 이름표를 아무렇게나 섞어도 지금만큼 차이가 나는지 되풀이해 세는 방법. 그런 일이 드물면 우연만으로 보기 어렵다. 센 비율이 p값이다</td>
+<td>8주 1강</td>
 </tr>
 <tr>
 <td>이웃 더하기(index_add_)</td>
-<td><code>zeros_like(h).index_add_(0, ei[1], h[ei[0]])</code>: 엣지마다 받는 노드 행에 보내는 노드 값을 더한다. 같은 함수에 분자 번호 <code>g</code>를 주면 readout이 된다</td>
+<td><code>zeros_like(h).index_add_(0, ei[1], h[ei[0]])</code>: 엣지마다 받는 노드 행에 보내는 노드 값을 더한다. 같은 함수에 분자 번호 <code>g</code>를 주면 그래프 요약이 된다</td>
 <td>나중에 여는 강의 (지름길: 17주 2강)</td>
 </tr>
 <tr>
@@ -1222,7 +1362,7 @@
 <tr>
 <td>인스턴스(instance)</td>
 <td>클래스(설계도)로 만든 실제 객체 하나. <code>a = Enzyme("효소 A", vmax=12.0, km=1.5)</code></td>
-<td>8주 2강</td>
+<td>보충 7강</td>
 </tr>
 <tr>
 <td>인자(argument)</td>
@@ -1238,11 +1378,6 @@
 <td>인코더(encoder)</td>
 <td>앞뒤를 모두 보게 만든 모델. 서열 전체를 읽고 판단할 때 쓴다</td>
 <td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>읽어내기(readout)</td>
-<td>노드별 출력 <code>(노드 수, F)</code>를 그래프 하나의 값 <code>(그래프 수, F)</code>로 줄이는 것(합·평균·최댓값). 분자 성질 예측에 필요. pooling이라고도 한다</td>
-<td>나중에 여는 강의 (지름길: 17주 2강)</td>
 </tr>
 <tr>
 <td>임계값(threshold)</td>
@@ -1261,7 +1396,7 @@
 </tr>
 <tr>
 <td>자기지도 학습(self-supervised learning)</td>
-<td>사람이 붙인 라벨 없이 데이터 스스로에서 정답을 만들어 학습하는 것. 가린 토큰 맞히기, 다음 토큰 맞히기</td>
+<td>사람이 붙인 정답 없이 데이터 스스로에서 정답을 만들어 학습하는 것. 가린 토큰 맞히기, 다음 토큰 맞히기</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1275,8 +1410,13 @@
 <td>9주 4강</td>
 </tr>
 <tr>
+<td>자료 누출(data leakage)</td>
+<td>평가할 표본의 정보가 학습 쪽에 직간접으로 들어가 점수가 부풀려지는 것. 전체 데이터로 정규화·유전자 선택, 닮은 표본이 양쪽에 들어가는 나누기 등. 같은 환자·슬라이드 조각이 학습·시험 양쪽에 들어가는 표본 누출, 닮은 서열이 양쪽에 들어가는 유사 서열 누출도 여기에 든다</td>
+<td>10주 3강</td>
+</tr>
+<tr>
 <td>자료형(type)</td>
-<td>값의 종류. <code>int</code>(정수), <code>float</code>(실수), <code>str</code>(문자열) 등. <code>type(값)</code>으로 확인한다. ② 배열·tensor 칸의 숫자 종류는 <code>dtype</code>이라 부른다: <code>int64</code>, <code>float64</code>, <code>float32</code>, <code>bool</code>, 글자 <code>&lt;U…</code>. 정수 배열에 실수를 넣으면 경고 없이 잘린다. <code>astype</code>으로 바꾼다(5주 5강)</td>
+<td>값의 종류. <code>int</code>(정수), <code>float</code>(실수), <code>str</code>(문자열) 등. <code>type(값)</code>으로 확인한다. ② 배열·텐서 칸의 숫자 종류는 <code>dtype</code>이라 부른다: <code>int64</code>, <code>float64</code>, <code>float32</code>, <code>bool</code>, 글자 <code>&lt;U…</code>. 정수 배열에 실수를 넣으면 경고 없이 잘린다. <code>astype</code>으로 바꾼다(6주 3강)</td>
 <td>1주 3강</td>
 </tr>
 <tr>
@@ -1287,7 +1427,7 @@
 <tr>
 <td>자연로그(natural logarithm, ln)</td>
 <td>밑이 e(약 2.718)인 로그. "e를 몇 번 거듭제곱해야 그 수가 되나". ln 1 = 0, ln 2 ≈ 0.693, ln 0.5 = −0.693, ln(4) ≈ 1.386이고 −ln(1/4)도 1.386. 1보다 작은 수의 ln은 음수다. <code>math.log(x)</code>, <code>np.log</code>, <code>torch.log</code>. 손실(loss) 식, 상호정보량, 교차 엔트로피에 나온다</td>
-<td>5주 4강</td>
+<td>6주 2강</td>
 </tr>
 <tr>
 <td>잔차 연결(residual connection)</td>
@@ -1295,8 +1435,13 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>잔차(residual)</td>
+<td>실제값 − 예측값. 0이면 딱 맞힌 것이고, 양수면 실제가 더 크다</td>
+<td>7주 5강</td>
+</tr>
+<tr>
 <td>장치(device)</td>
-<td>tensor와 모델이 놓인 계산 장치. <code>cpu</code>, <code>cuda</code>(GPU). 함께 계산하는 것은 같은 장치에 있어야 한다. <code>.to(device)</code></td>
+<td>텐서와 모델이 놓인 계산 장치. <code>cpu</code>, <code>cuda</code>(GPU). 함께 계산하는 것은 같은 장치에 있어야 한다. <code>.to(device)</code></td>
 <td>9주 2강</td>
 </tr>
 <tr>
@@ -1330,14 +1475,14 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>전치 합성곱(transposed convolution)</td>
-<td>학습되는 방식으로 크기를 키우는 층. <code>nn.ConvTranspose2d(32, 16, 4, stride=2, padding=1)</code>은 <code>(B, 32, 32, 32)</code>를 <code>(B, 16, 64, 64)</code>로 만든다. 출력 크기 = (n − 1) × stride − 2 × padding + kernel. 32, kernel 4, stride 2, padding 1 → 64.</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
 <td>전치(transpose)</td>
 <td>배열의 축 순서를 뒤집는 것. <code>X.T</code>는 <code>(60, 200)</code> → <code>(200, 60)</code></td>
-<td>7주 2강</td>
+<td>7주 3강</td>
+</tr>
+<tr>
+<td>전치 합성곱(transposed convolution)</td>
+<td>학습되는 방식으로 크기를 키우는 층. <code>nn.ConvTranspose2d(32, 16, 4, stride=2, padding=1)</code>은 <code>(B, 32, 32, 32)</code>를 <code>(B, 16, 64, 64)</code>로 만든다. 출력 크기 = (n − 1) × 보폭 − 2 × 채우기 + 창 크기. 크기 32, 창 4, 보폭 2, 채우기 1 → 64.</td>
+<td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>절대 허용오차(absolute tolerance)</td>
@@ -1345,8 +1490,18 @@
 <td>보충 4강</td>
 </tr>
 <tr>
+<td>절편(intercept)</td>
+<td>가로 값이 0일 때 직선의 높이. 자료에 0 근처의 값이 없으면 그 자체로는 뜻이 없을 수 있다</td>
+<td>7주 5강</td>
+</tr>
+<tr>
+<td>점그림(strip plot)</td>
+<td>무리마다 값 하나를 점 하나로 찍은 그림. 막대그래프와 달리 몇 개를 쟀고 얼마나 흩어졌는지 보인다</td>
+<td>5주 4강</td>
+</tr>
+<tr>
 <td>점수(attention score)</td>
-<td>attention에서 query와 key의 내적을 √d로 나눈 값. softmax 전의 값. <code>Q @ K.T / sqrt(d)</code>, shape <code>(L, L)</code></td>
+<td>어텐션에서 쿼리와 키의 내적을 √d로 나눈 값. 소프트맥스 전의 값. <code>Q @ K.T / sqrt(d)</code>, 모양 <code>(L, L)</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1358,6 +1513,11 @@
 <td>정규분포(normal distribution)</td>
 <td>평균 근처 값이 가장 많고 멀어질수록 드물어지는 종 모양 분포. 평균 0, 표준편차 1이면 약 68%가 −1과 1 사이, 약 95%가 −2와 2 사이에 든다. <code>torch.randn</code>이 여기서 뽑는다</td>
 <td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>정답(label)</td>
+<td>모델이 맞혀야 할 값. 대조군이면 0, 처리군이면 1처럼 적는다. 다른 책에서는 라벨이라고도 한다</td>
+<td>1주 1강</td>
 </tr>
 <tr>
 <td>정밀도(precision)</td>
@@ -1381,7 +1541,7 @@
 </tr>
 <tr>
 <td>제거 실험(ablation)</td>
-<td>구성요소 하나를 빼고 다시 돌려 그것이 결과에 얼마나 기여했는지 보는 실험. attention 비율만으로는 원인을 말할 수 없다</td>
+<td>구성요소 하나를 빼고 다시 돌려 그것이 결과에 얼마나 기여했는지 보는 실험. 어텐션 비율만으로는 원인을 말할 수 없다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1402,7 +1562,7 @@
 <tr>
 <td>조합(composition)</td>
 <td>다른 객체를 속성으로 가져 더 큰 객체를 만드는 것. "~는 ~을 가진다(has-a)". 모델 = 층 + 층 + 머리. 같은 모양의 부품을 갈아 끼울 수 있다</td>
-<td>9주 1강</td>
+<td>보충 9강</td>
 </tr>
 <tr>
 <td>조화 평균(harmonic mean)</td>
@@ -1415,18 +1575,28 @@
 <td>1주 3강</td>
 </tr>
 <tr>
+<td>줄(행, row)</td>
+<td>표의 가로 한 줄. 파일의 한 줄도 줄이라고 부른다. 판다스 표에서는 보통 표본 하나나 유전자 하나</td>
+<td>5주 2강</td>
+</tr>
+<tr>
 <td>줄이기(reduction)</td>
 <td>여러 값을 하나로 요약하며 축을 없애는 계산. 합·평균·최댓값·표준편차. <code>X.mean(axis=0)</code>은 축 0이 사라져 <code>(200,)</code>. <code>keepdims=True</code>면 그 자리에 1이 남는다</td>
-<td>6주 4강</td>
+<td>7주 1강</td>
+</tr>
+<tr>
+<td>중복(duplicate)</td>
+<td>같은 것이 두 번 이상 적힌 줄. 내용까지 같은 줄은 하나만 남기고, 번호만 같고 내용이 다르면 원본을 확인한다</td>
+<td>5주 2강</td>
 </tr>
 <tr>
 <td>중앙값(median)</td>
-<td>값을 크기순으로 늘어놓았을 때 한가운데 값. 4.1, 5.2, 6.0, 7.9, 9.3이면 6.0. 개수가 짝수면 가운데 둘 중 하나(또는 둘의 평균)를 쓴다</td>
+<td>값을 크기순으로 늘어놓았을 때 한가운데 값. 4.1, 5.2, 6.0, 7.9, 9.3이면 6.0. 개수가 짝수면 가운데 두 값의 평균이다. 4.1, 5.2, 6.0, 7.9면 (5.2 + 6.0) ÷ 2 = 5.6</td>
 <td>4주 2강</td>
 </tr>
 <tr>
 <td>증강(augmentation)</td>
-<td>뒤집기·돌리기·밝기 바꾸기로 학습 데이터를 늘리는 것. "바꿔도 라벨은 그대로"라는 가정이다</td>
+<td>뒤집기·돌리기·밝기 바꾸기로 학습 데이터를 늘리는 것. "바꿔도 정답은 그대로"라는 가정이다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1436,7 +1606,7 @@
 </tr>
 <tr>
 <td>지수 함수(exponential, exp)</td>
-<td>e(≈ 2.718)의 거듭제곱 e^x. e⁰ = 1, e¹ = 2.718, e² = 7.389, e⁵ ≈ 148.4, e⁻¹ = 0.368. 음수도 양수로 바꾸고 큰 값을 더 크게 벌린다. softmax의 첫 단계이고, 성장·감쇠 곡선에도 쓴다. <code>torch.exp</code>, <code>np.exp</code></td>
+<td>e(≈ 2.718)의 거듭제곱 e^x. e⁰ = 1, e¹ = 2.718, e² = 7.389, e⁵ ≈ 148.4, e⁻¹ = 0.368. 음수도 양수로 바꾸고 큰 값을 더 크게 벌린다. 소프트맥스의 첫 단계이고, 성장·감쇠 곡선에도 쓴다. <code>torch.exp</code>, <code>np.exp</code></td>
 <td>10주 1강</td>
 </tr>
 <tr>
@@ -1460,13 +1630,8 @@
 <td>3주 4강</td>
 </tr>
 <tr>
-<td>찍기 기준 loss(chance-level loss)</td>
-<td>종류 V개를 모두 1/V씩 고르게 찍을 때의 교차 엔트로피, ln V. 염기 4종이면 ln 4 ≈ 1.386, 두 종류면 ln 2 ≈ 0.693. loss가 이보다 낮아야 무언가 배웠다고 말한다</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>찍기 기준선(majority-class baseline)</td>
-<td>아무것도 배우지 않고 test에서 가장 많은 라벨 하나만 답할 때의 정확도. 점수의 바닥이다. test 라벨이 72:28이면 72 ÷ 100 = 0.72, 52:48이면 0.52다. 모든 점수는 이 값과 견주어 읽는다. 11주 3강의 "늘 한 종류만 찍기"와 같은 생각이다</td>
+<td>차수(degree)</td>
+<td>노드 하나에 붙은 엣지 수, 곧 이웃 수. 이웃 평균을 낼 때 나누는 수</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1475,13 +1640,8 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>차수(degree)</td>
-<td>노드 하나에 붙은 엣지 수, 곧 이웃 수. 이웃 평균을 낼 때 나누는 수</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
 <td>차집합(<code>-</code>)</td>
-<td>왼쪽 set에는 있고 오른쪽에는 없는 것. <code>set("ATGX") - set("ACGTN")</code> → <code>{'X'}</code>. 이미 "집합(set)" 행이 있으면 합치지 않아도 된다</td>
+<td>왼쪽 set에는 있고 오른쪽에는 없는 것. <code>set("ATGX") - set("ACGTN")</code> → <code>{'X'}</code>.</td>
 <td>3주 5강</td>
 </tr>
 <tr>
@@ -1498,6 +1658,16 @@
 <td>창 훑기(sliding-window scan)</td>
 <td>일정한 길이(예: 6 bp)의 창을 한 칸씩 밀며 그 자리를 덮어쓰고 예측 변화를 재는 실험. 길이 60, 창 6이면 55번 잰다</td>
 <td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>채운 자리 마스크(padding mask)</td>
+<td>어느 자리가 진짜 토큰(True)이고 어느 자리가 PAD(False)인지 적은 <code>(B, L)</code> 참/거짓 표. 어텐션과 평균에서 PAD를 빼는 데 쓴다</td>
+<td>16주 1강</td>
+</tr>
+<tr>
+<td>처리군(treated)</td>
+<td>알아보려는 처리를 한 묶음. 약을 넣은 표본 등</td>
+<td>3주 3강</td>
 </tr>
 <tr>
 <td>최소 재현 예(minimal reproducible example)</td>
@@ -1520,18 +1690,18 @@
 <td>11주 1강</td>
 </tr>
 <tr>
-<td>축 attention(axial attention)</td>
-<td>2차원 표의 행 방향과 열 방향으로 따로 attention을 계산하는 방법. MSA 행 attention·열 attention</td>
+<td>축(axis)</td>
+<td>배열의 한 방향. 0번부터 센다. <code>X (60, 200)</code>에서 축 0 = 표본, 축 1 = 유전자. 축마다 뜻을 붙여 읽는다</td>
+<td>6주 3강</td>
+</tr>
+<tr>
+<td>축 어텐션(axial attention)</td>
+<td>2차원 표의 줄 방향과 열 방향으로 따로 어텐션을 계산하는 방법. MSA 줄 어텐션·열 어텐션</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
-<td>축(axis)</td>
-<td>배열의 한 방향. 0번부터 센다. <code>X (60, 200)</code>에서 축 0 = 표본, 축 1 = 유전자. 축마다 뜻을 붙여 읽는다</td>
-<td>5주 5강</td>
-</tr>
-<tr>
 <td>측정표(feature table)</td>
-<td>행 하나 = 물체 하나, 열 = 면적·밝기·모양 등 특징인 표. <code>regionprops_table</code> → <code>pd.DataFrame</code></td>
+<td>줄 하나 = 물체 하나, 열 = 면적·밝기·모양 등 특징인 표. <code>regionprops_table</code> → <code>pd.DataFrame</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1556,8 +1726,13 @@
 </tr>
 <tr>
 <td>쿼리·키·값(query·key·value)</td>
-<td>attention에서 같은 입력에 서로 다른 가중치 행렬을 곱해 만든 세 관점. Q = 찾는 것, K = 견주어지는 이름표, V = 건네줄 내용</td>
+<td>어텐션에서 같은 입력에 서로 다른 가중치 행렬을 곱해 만든 세 관점. Q = 찾는 것, K = 견주어지는 이름표, V = 건네줄 내용</td>
 <td>나중에 여는 강의</td>
+</tr>
+<tr>
+<td>클래스(class)</td>
+<td>객체를 찍어 내는 설계도. 값(속성)과 기능(메서드)을 한 덩어리로 묶는다. <code>__init__</code>이 처음 상태를 채운다</td>
+<td>9주 1강</td>
 </tr>
 <tr>
 <td>클래스 불균형(class imbalance)</td>
@@ -1567,12 +1742,7 @@
 <tr>
 <td>클래스 속성(class attribute)</td>
 <td><code>self.</code> 없이 클래스 바로 아래 적은 값. 모든 인스턴스가 함께 쓰고, 자식 클래스가 다시 정할 수 있다</td>
-<td>8주 3강</td>
-</tr>
-<tr>
-<td>클래스(class)</td>
-<td>객체를 찍어 내는 설계도. 값(속성)과 기능(메서드)을 한 덩어리로 묶는다. <code>__init__</code>이 처음 상태를 채운다</td>
-<td>8주 2강</td>
+<td>보충 8강</td>
 </tr>
 <tr>
 <td>키(key)</td>
@@ -1596,18 +1766,18 @@
 </tr>
 <tr>
 <td>탐침(forward hook)</td>
-<td>층이 계산될 때마다 불리는 함수를 달아 입출력 shape를 찍는 장치. 설명 없는 모델 읽기에 쓴다. <code>layer.register_forward_hook(…)</code> 다른 뜻: 프로브(probe)</td>
+<td>층이 계산될 때마다 불리는 함수를 달아 입출력 모양을 찍는 장치. 설명 없는 모델 읽기에 쓴다. <code>layer.register_forward_hook(…)</code> 다른 뜻: 프로브(probe)</td>
 <td>17주 3강</td>
-</tr>
-<tr>
-<td>텐서 약속(tensor contract)</td>
-<td>tensor를 부품에 넘길 때 맞아야 할 조건 묶음: shape와 축의 뜻, dtype, device, 값의 뜻, 기울기 필요 여부</td>
-<td>9주 2강</td>
 </tr>
 <tr>
 <td>텐서(tensor)</td>
 <td>PyTorch가 쓰는 배열. NumPy 배열과 비슷하고, 기울기 계산을 할 수 있다</td>
 <td>1주 1강</td>
+</tr>
+<tr>
+<td>텐서 약속(tensor contract)</td>
+<td>텐서를 부품에 넘길 때 맞아야 할 조건 묶음: 모양과 축의 뜻, 자료형, 장치, 값의 뜻, 기울기 필요 여부</td>
+<td>9주 2강</td>
 </tr>
 <tr>
 <td>토큰(token)</td>
@@ -1626,13 +1796,18 @@
 </tr>
 <tr>
 <td>튜플(tuple)</td>
-<td>순서가 있지만 고칠 수 없는 컬렉션. <code>("B", 7)</code>, 배열의 shape <code>(60, 200)</code>. dict의 키가 될 수 있다</td>
+<td>순서가 있지만 고칠 수 없는 컬렉션. <code>("B", 7)</code>, 배열의 모양 <code>(60, 200)</code>. 딕셔너리의 키가 될 수 있다</td>
 <td>3주 3강</td>
 </tr>
 <tr>
 <td>특별 메서드(special method)</td>
 <td><code>__init__</code>, <code>__len__</code>, <code>__repr__</code>처럼 밑줄 두 개로 둘러싼 메서드. Python이 특별한 때 부른다</td>
-<td>8주 3강</td>
+<td>보충 8강</td>
+</tr>
+<tr>
+<td>특징(feature)</td>
+<td>모델에 넣는 값. 표에서는 열 하나가 특징 하나인 경우가 많다. 유전자 200개의 발현량이면 특징이 200개다</td>
+<td>1주 1강</td>
 </tr>
 <tr>
 <td>특징 지도(feature map)</td>
@@ -1641,18 +1816,13 @@
 </tr>
 <tr>
 <td>파이프라인(pipeline)</td>
-<td>표준화·특징 선택·모델 같은 단계를 하나로 이은 것. 학습할 때 모든 단계가 train 표본으로만 맞춰져 누출을 막는다. <code>make_pipeline</code></td>
+<td>표준화·특징 선택·모델 같은 단계를 하나로 이은 것. 학습할 때 모든 단계가 학습용 표본으로만 맞춰져 누출을 막는다. <code>make_pipeline</code></td>
 <td>11주 4강</td>
 </tr>
 <tr>
-<td>패딩 마스크(padding mask)</td>
-<td>어느 자리가 진짜 토큰(True)이고 어느 자리가 PAD(False)인지 적은 <code>(B, L)</code> 참/거짓 표. attention과 평균에서 PAD를 빼는 데 쓴다</td>
-<td>16주 1강</td>
-</tr>
-<tr>
-<td>패딩(padding)</td>
-<td>길이가 다른 서열을 한 배치로 묶으려고 짧은 서열 끝을 특수 토큰 <code>PAD</code>로 채우는 것. 긴 서열은 잘라 낸다(truncation). 사진 둘레의 덧대기와 영어 이름이 같지만 다른 일이다</td>
-<td>16주 1강</td>
+<td>판다스(pandas)</td>
+<td>표를 다루는 파이썬 도구. <code>import pandas as pd</code>로 가져온다</td>
+<td>5주 2강</td>
 </tr>
 <tr>
 <td>패키지(package)</td>
@@ -1667,17 +1837,22 @@
 <tr>
 <td>편향(bias)</td>
 <td>뉴런·선형 층에서 곱해서 더한 값에 마지막으로 더하는 숫자 하나. "0보다 크면"의 문턱을 옮긴다. <code>x @ w + b</code>의 <code>b</code>. 직선 <code>w × c + b</code>의 절편과 같은 역할. <code>nn.Linear(200, 32)</code>의 <code>bias</code>는 <code>(32,)</code></td>
-<td>7주 1강</td>
+<td>7주 3강</td>
 </tr>
 <tr>
-<td>평균 제곱 오차(MSE)</td>
-<td>예측과 정답 차이의 제곱 평균. 연속값(회귀)의 표준 손실. <code>nn.MSELoss</code>. 출력과 정답 shape가 같아야 한다. 손계산 예: 차이 0, −1, −2 → 제곱 0, 1, 4 → 평균 1.667(9주 5강).</td>
-<td>9주 5강</td>
+<td>평균 절대 오차(MAE, mean absolute error)</td>
+<td>예측이 실제와 떨어진 거리의 평균. 부호를 떼고 평균 낸다. 단위가 원래 값과 같아 읽기 쉽다. 차이가 −2, 1, 3이면 (2 + 1 + 3) ÷ 3 = 2</td>
+<td>7주 5강</td>
 </tr>
 <tr>
 <td>평균(mean)</td>
 <td>값을 모두 더해 개수로 나눈 것. 3, 5, 6, 7, 9의 평균은 30 ÷ 5 = 6. <code>sum(values) / len(values)</code>, 배열은 <code>X.mean()</code></td>
 <td>1주 1강</td>
+</tr>
+<tr>
+<td>평균 제곱 오차(MSE)</td>
+<td>예측과 정답 차이의 제곱 평균. 연속값(회귀)의 표준 손실. <code>nn.MSELoss</code>. 출력과 정답 모양이 같아야 한다. 손계산 예: 차이 0, −1, −2 → 제곱 0, 1, 4 → 평균 1.667(9주 5강).</td>
+<td>9주 5강</td>
 </tr>
 <tr>
 <td>평형값(equilibrium value)</td>
@@ -1687,11 +1862,6 @@
 <tr>
 <td>포화(saturation)</td>
 <td>실제 빛이 측정 범위를 넘어 최댓값에 잘린 픽셀. 그 픽셀의 밝기는 정량 비교에 쓸 수 없다</td>
-<td>나중에 여는 강의</td>
-</tr>
-<tr>
-<td>표(DataFrame)</td>
-<td>pandas의 표. 엑셀 시트 한 장처럼 행과 열이 있다. 측정표에서는 행 = 세포 하나, 열 = 측정 항목 하나. <code>pd.DataFrame({"area": [400, 120]})</code>, 열 꺼내기 <code>df["area"]</code>, 조건으로 행 고르기 <code>df.loc[df["area"] &lt; 200, "label"]</code></td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1705,8 +1875,13 @@
 <td>1주 2강</td>
 </tr>
 <tr>
+<td>표준점수(z-score)</td>
+<td>(값 − 평균) ÷ 표준편차. "평균에서 표준편차 몇 개만큼 떨어졌나". 평균 6, 표준편차 2에서 9는 z = 1.5. 단위가 다른 값을 같은 잣대로 비교한다</td>
+<td>6주 2강</td>
+</tr>
+<tr>
 <td>표준편차(standard deviation)</td>
-<td>분산의 제곱근. 원래 단위로 "값들이 평균에서 보통 얼마나 떨어져 있나". 분산 4면 2, "6 ± 2"로 적는다. 분산 1.6이면 약 1.26. NumPy <code>X.std()</code>는 n으로, 엑셀 <code>STDEV</code>·PyTorch <code>.std()</code>는 기본으로 n − 1로 나눈다(표본 표준편차)</td>
+<td>분산의 제곱근. 원래 단위로 "값들이 평균에서 보통 얼마나 떨어져 있나". 분산 4면 2, 분산 1.6이면 약 1.26. 반복 측정의 흩어짐을 보고할 때는 n − 1로 나눈 값을 쓴다(5주 3강). NumPy <code>X.std()</code>는 n으로, 엑셀 <code>STDEV</code>·PyTorch <code>.std()</code>는 기본으로 n − 1로 나눈다(표본 표준편차)</td>
 <td>1주 1강</td>
 </tr>
 <tr>
@@ -1728,6 +1903,11 @@
 <td>풀어 담기(unpacking)</td>
 <td>컬렉션의 칸을 이름 여럿에 한 번에 나눠 붙이는 것. <code>row, col = ("B", 7)</code>, <code>at, gc = count_bases(seq)</code></td>
 <td>3주 3강</td>
+</tr>
+<tr>
+<td>품질 점검(QC, quality control)</td>
+<td>분석하기 전에 자료가 믿을 만한지 확인하는 일. 깊이가 유난히 얕은 표본, 빠진 값, 있을 수 없는 값을 찾는다</td>
+<td>7주 4강</td>
 </tr>
 <tr>
 <td>프레임(frame)</td>
@@ -1761,7 +1941,7 @@
 </tr>
 <tr>
 <td>학습 곡선(learning curve)</td>
-<td>epoch마다 train·validation(test) 손실이나 지표를 그린 그래프. 과적합·학습 부진을 진단한다</td>
+<td>에포크마다 학습용과 검증용 자료의 손실이나 점수를 그린 그래프. 과적합인지, 덜 배웠는지 살핀다. 언제 멈출지는 검증용으로 정하고, 시험용은 마지막에 한 번만 본다</td>
 <td>11주 2강</td>
 </tr>
 <tr>
@@ -1770,18 +1950,28 @@
 <td>10주 3강</td>
 </tr>
 <tr>
+<td>학습 묶음(미니배치, mini-batch)</td>
+<td>학습 한 걸음에 쓰는 표본 몇 개의 묶음. <code>DataLoader(…, batch_size=8)</code></td>
+<td>10주 3강</td>
+</tr>
+<tr>
 <td>학습률(learning rate)</td>
 <td>한 걸음에 매개변수를 얼마나 크게 옮길지 정하는 숫자 <code>lr</code>. 크면 튀고 작으면 느리다</td>
 <td>9주 5강</td>
 </tr>
 <tr>
+<td>학습용 자료(train)</td>
+<td>모델이 정답을 보며 배우는 자료. 평균·표준편차처럼 자료를 다듬는 기준도 여기에서만 구한다</td>
+<td>10주 3강</td>
+</tr>
+<tr>
 <td>한 그룹씩 빼기(leave-one-group-out)</td>
-<td>그룹(환자·배치)마다 하나씩 통째로 test로 두는 나누기. 그룹 수만큼 점수가 나온다. <code>LeaveOneGroupOut</code>, <code>groups=</code>를 꼭 넘긴다</td>
+<td>그룹(환자·배치)마다 하나씩 통째로 시험용으로 두는 나누기. 그룹 수만큼 점수가 나온다. <code>LeaveOneGroupOut</code>, <code>groups=</code>를 꼭 넘긴다</td>
 <td>11주 4강</td>
 </tr>
 <tr>
 <td>한 줄 반복(comprehension)</td>
-<td>꺼내서 조건 보고 모으기를 한 줄로 쓰는 문법. <code>[s["id"] for s in samples if s["batch"] == "B3"]</code>. 중괄호면 dict·set. 리스트 컴프리헨션(list comprehension)이라고도 부른다</td>
+<td>꺼내서 조건 보고 모으기를 한 줄로 쓰는 문법. <code>[s["id"] for s in samples if s["batch"] == "B3"]</code>. 중괄호면 딕셔너리·집합. 리스트 컴프리헨션(list comprehension)이라고도 부른다</td>
 <td>3주 4강</td>
 </tr>
 <tr>
@@ -1795,19 +1985,19 @@
 <td>2주 3강</td>
 </tr>
 <tr>
+<td>함수 첫 줄(시그니처, signature)</td>
+<td>함수의 <code>def</code> 한 줄. 이름, 입력, 기본값, 출력 종류가 다 있다. 함수는 본문보다 이것부터 읽는다</td>
+<td>4주 1강</td>
+</tr>
+<tr>
 <td>합성곱(convolution)</td>
 <td>작은 필터를 사진 위로 미끄러뜨리며 칸끼리 곱해 더하는 계산. 딥러닝 라이브러리는 필터를 뒤집지 않는다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
 <td>행렬곱(matrix multiplication)</td>
-<td>앞 배열의 줄과 뒤 배열의 칸을 곱해 더하는 계산. <code>(n, k) @ (k, m)</code> → <code>(n, m)</code>, 안쪽 축 k가 사라진다. <code>*</code>(자리끼리 곱)와 다르다. <code>X @ X.T</code>는 표본끼리 닮음 표</td>
-<td>7주 2강</td>
-</tr>
-<tr>
-<td>헤드(head)</td>
-<td>① multi-head attention에서 D를 나눠 따로 계산하는 attention 하나(d = D / H) ② 몸통의 은닉 상태 위에 붙이는 과제별 작은 층(분류 head, LM head)</td>
-<td>나중에 여는 강의</td>
+<td>앞 배열의 줄과 뒤 배열의 열을 곱해 더하는 계산. <code>(n, k) @ (k, m)</code> → <code>(n, m)</code>, 안쪽 축 k가 사라진다. <code>*</code>(자리끼리 곱)와 다르다. <code>X @ X.T</code>는 표본끼리 닮음 표</td>
+<td>7주 3강</td>
 </tr>
 <tr>
 <td>형태학 연산(morphology)</td>
@@ -1826,7 +2016,7 @@
 </tr>
 <tr>
 <td>혼동 행렬(confusion matrix)</td>
-<td>행 = 실제 종류, 열 = 예측 종류로 개수를 센 표. 어떤 종류를 무엇으로 틀렸는지 보인다</td>
+<td>줄 = 실제 종류, 열 = 예측 종류로 개수를 센 표. 어떤 종류를 무엇으로 틀렸는지 보인다</td>
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
@@ -1855,6 +2045,11 @@
 <td>나중에 여는 강의</td>
 </tr>
 <tr>
+<td>효과 크기(effect size)</td>
+<td>차이가 얼마나 큰지 나타낸 값. 두 묶음의 평균 차이, 배수 변화 등. p값과 함께 적는다</td>
+<td>8주 1강</td>
+</tr>
+<tr>
 <td>흐림(blur)</td>
 <td>픽셀마다 이웃과 평균을 내 잡음을 줄이는 것. 가우시안 흐림의 <code>sigma</code>가 클수록 넓게 섞는다</td>
 <td>나중에 여는 강의</td>
@@ -1862,7 +2057,7 @@
 <tr>
 <td>히스토그램(histogram)</td>
 <td>값을 구간으로 나누고 구간마다 몇 개인지 센 막대그래프. 영상에서는 밝기 값마다 픽셀 수를 센다. 위치 정보는 없다</td>
-<td>나중에 여는 강의, 17주 1강</td>
+<td>5주 4강, 나중에 여는 강의</td>
 </tr>
 </tbody>
 </table><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>

@@ -30,13 +30,13 @@
 </tr>
 <tr>
 <td>작성</td>
-<td>공개 문서를 참고해 예제와 연습을 새로 구성했다.</td>
+<td>공개 문서를 참고해 예제와 연습을 새로 구성했습니다.</td>
 </tr>
 </tbody>
 </table>
 <p><a href="%EC%8B%9C%EC%A6%8C2_%EB%B3%B4%EC%B6%A9.html">보충 학습표</a> · <a href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/%EA%B3%B5%ED%86%B5/%EB%B3%B4%EC%B6%A92_%EC%B8%A1%EC%A0%95_%EA%B8%B0%EB%A1%9D%EC%9D%84_%EB%91%90_%EA%B0%80%EC%A7%80_%ED%8C%8C%EC%9D%BC%EB%A1%9C_%EC%A0%80%EC%9E%A5%ED%95%98%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">실습 노트북</a></p>
 <h2>오늘의 질문</h2>
-<p>다른 사람이 같은 표본을 뽑고 같은 평균을 확인하려면 무엇을 남겨야 할까?</p>
+<p>다른 사람이 같은 표본을 뽑고 같은 평균을 확인하려면 무엇을 남겨야 할까요?</p>
 <h2>오늘의 목표</h2>
 <ul>
 <li>경로와 열의 자료형</li>
@@ -44,18 +44,18 @@
 <li>선택한 ID를 다시 읽기</li>
 </ul>
 <h2>연구하다 이런 일이 있다면</h2>
-<p>측정표에 007이라는 시료 번호가 있다.<br />
-번호를 정수로 읽으면 앞자리 0이 사라진다.<br />
-기록 시각에는 시간대도 붙어 있다.<br />
-검토용 표본을 두 개만 고른다.<br />
-다음 날에도 어떤 값으로 요약했는지 확인해야 한다.</p>
+<p>측정표에 007이라는 시료 번호가 있습니다.<br />
+번호를 정수로 읽으면 앞자리 0이 사라집니다.<br />
+기록 시각에는 시간대도 붙어 있습니다.<br />
+검토용 표본을 두 개만 고릅니다.<br />
+다음 날에도 어떤 값으로 요약했는지 확인해야 합니다.</p>
 <h2>하나씩 알아보기</h2>
 <h3>1. 경로와 열의 자료형</h3>
-<p>CSV는 열을 구분하지만 값의 자료형을 자동으로 정해 주지 않는다. ID는 문자열로 유지한다. 예제는 임시 폴더를 닫을 때 파일도 정리한다.</p>
+<p>CSV는 열을 구분하지만 값의 자료형을 자동으로 정해 주지 않습니다. ID는 문자열로 유지합니다. 예제는 지금 작업하는 폴더 안에 <code>내_기록</code> 폴더를 만들어 파일을 저장합니다.</p>
 <h3>2. 시각과 요약값</h3>
-<p>시간대가 있는 ISO 형식의 두 시각을 빼면 실제 경과 시간을 구할 수 있다. 표본분산은 관측값이 둘 이상일 때 계산한다.</p>
+<p>시간대가 있는 ISO 형식의 두 시각을 빼면 실제 경과 시간을 구할 수 있습니다. 표본분산은 관측값이 둘 이상일 때 계산합니다.</p>
 <h3>3. 선택한 ID를 다시 읽기</h3>
-<p>독립적인 난수 생성기를 만들면 다른 셀에서 난수를 뽑아도 영향을 덜 받는다. 순서나 구현 버전이 바뀔 수 있으므로 선택 결과도 기록한다.</p>
+<p>독립적인 난수 생성기를 만들면 다른 셀에서 난수를 뽑아도 영향을 덜 받습니다. 순서나 구현 버전이 바뀔 수 있으므로 선택 결과도 기록합니다.</p>
 <h2>그림과 표로 보기</h2>
 <table>
 <thead>
@@ -90,15 +90,15 @@
 <tbody>
 <tr>
 <td>바뀌는 값(state)</td>
-<td>세 행과 난수 시드</td>
+<td>세 줄과 난수 시드</td>
 </tr>
 <tr>
 <td>데이터의 모양(shape)</td>
-<td>세 행 두 열에서 두 ID를 선택</td>
+<td>세 줄 두 열에서 두 ID를 선택</td>
 </tr>
 <tr>
 <td>넣는 것과 나오는 것</td>
-<td>CSV는 측정표를, JSON은 선정 기록을 전달한다</td>
+<td>CSV는 측정표를, JSON은 선정 기록을 전달합니다</td>
 </tr>
 <tr>
 <td>내 연구에 맞게 바꿀 곳</td>
@@ -107,23 +107,23 @@
 </tbody>
 </table>
 <h2>따라 해 보기</h2>
-<p>위에서부터 같은 커널에서 실행한다. 아래 출력은 로컬에서 확인했다.</p>
+<p>위에서부터 같은 커널에서 실행합니다. 아래 출력은 로컬에서 확인했습니다.</p>
 <h3>1. 경로와 열의 자료형</h3>
-<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">statistics</span>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">statistics</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"007"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"008"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"009"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
-<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"plate.csv"</span>
-    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
-        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
-        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"signal"</span><span class="p">])</span>
-        <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-        <span class="n">records</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">src</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"내_기록"</span><span class="p">)</span>
+<span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>              <span class="c1"># 이미 있으면 그대로 쓴다</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"plate.csv"</span>
+<span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">out</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"signal"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">src</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">]</span>
 <span class="k">assert</span> <span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"007"</span>
 </code></pre></div>
@@ -132,7 +132,7 @@
 </code></pre></div>
 
 <ul>
-<li>writer가 헤더와 행을 기록한다. DictReader는 헤더를 키로 쓴다. 숫자로 쓸 열만 변환한다.</li>
+<li>writer가 헤더와 줄을 기록합니다. DictReader는 헤더를 키로 씁니다. 숫자로 쓸 열만 변환합니다.</li>
 </ul>
 <h3>2. 시각과 요약값</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">start</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="s2">"2027-01-02T09:00:00+09:00"</span><span class="p">)</span>
@@ -148,39 +148,44 @@
 </code></pre></div>
 
 <ul>
-<li>total_seconds는 날짜를 넘긴 시간도 반영한다. 표본표준편차는 표본분산의 제곱근이다.</li>
+<li>total_seconds는 날짜를 넘긴 시간도 반영합니다. 표본표준편차는 표본분산의 제곱근입니다.</li>
 </ul>
 <h3>3. 선택한 ID를 다시 읽기</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">]</span>
 <span class="n">picked</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">report</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"시작"</span><span class="p">:</span> <span class="n">start</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="s2">"seed"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ids"</span><span class="p">:</span> <span class="n">picked</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">:</span> <span class="n">avg</span><span class="p">}</span>
+<span class="n">picked_mean</span> <span class="o">=</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"signal"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">picked</span><span class="p">)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"시작"</span><span class="p">:</span> <span class="n">start</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="s2">"seed"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ids"</span><span class="p">:</span> <span class="n">picked</span><span class="p">,</span> <span class="s2">"all_mean"</span><span class="p">:</span> <span class="n">avg</span><span class="p">,</span> <span class="s2">"picked_mean"</span><span class="p">:</span> <span class="n">picked_mean</span><span class="p">}</span>
 <span class="n">text</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">restored</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"report.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"report.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">restored</span> <span class="o">==</span> <span class="n">report</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">picked</span><span class="p">))</span> <span class="o">==</span> <span class="mi">2</span>
 </code></pre></div>
 
-<div class="codehilite"><pre><span></span><code>{"시작": "2027-01-02T09:00:00+09:00", "seed": 0, "ids": ["008", "009"], "mean": 4.0}
+<div class="codehilite"><pre><span></span><code>{"시작": "2027-01-02T09:00:00+09:00", "seed": 0, "ids": ["008", "009"], "all_mean": 4.0, "picked_mean": 5.0}
 </code></pre></div>
 
 <ul>
-<li>sample은 복원 없이 뽑는다. JSON에 기록할 날짜는 문자열로 변환한다. allow_nan=False는 비정상적인 수치를 그대로 내보내지 않게 한다.</li>
+<li>평균이 두 개입니다. <code>all_mean</code>은 세 시료 모두의 평균 4, <code>picked_mean</code>은 고른 008과 009의 평균 (4 + 6) ÷ 2 = 5입니다. 어느 평균인지 이름으로 구분해 남깁니다.</li>
+<li><code>write_text</code>로 <code>report.json</code>을 저장하고 <code>read_text</code>로 다시 읽어 같은지 확인했습니다.</li>
+<li>Colab에서는 왼쪽 파일 창에서 <code>내_기록</code> 폴더의 두 파일을 내려받습니다. 연결이 끊기면 Colab에 있던 파일은 지워집니다. 다음 날에는 내려받은 파일을 다시 올려서 읽습니다.</li>
+<li>sample은 복원 없이 뽑습니다. JSON에 기록할 날짜는 문자열로 변환합니다. allow_nan=False는 비정상적인 수치를 그대로 내보내지 않게 합니다.</li>
 </ul>
 <h2>자주 하는 실수</h2>
-<p>ID를 int로 변환하면 007과 7이 구분되지 않는다. 결측을 무조건 0으로 넣으면 평균이 바뀐다.</p>
+<p>ID를 int로 변환하면 007과 7이 구분되지 않습니다. 결측을 무조건 0으로 넣으면 평균이 바뀝니다.</p>
 <h2>연습문제</h2>
 <ol>
-<li>평균과 중앙값은 같은가?</li>
-<li>시작과 종료의 차이는 몇 분인가?</li>
-<li>int(records[0]["id"])로 ID가 바뀐다. 보존하도록 고쳐라.</li>
-<li>측정 단위를 기록하고 JSON으로 다시 읽어라.</li>
+<li>평균과 중앙값은 같은가요?</li>
+<li>시작과 종료의 차이는 몇 분인가요?</li>
+<li>int(records[0]["id"])로 ID가 바뀝니다. 보존하도록 고치세요.</li>
+<li>측정 단위를 기록하고 JSON으로 다시 읽으세요.</li>
 </ol>
 <h2>오늘 배운 것 정리</h2>
 <ul>
-<li>writer가 헤더와 행을 기록한다.</li>
-<li>total_seconds는 날짜를 넘긴 시간도 반영한다.</li>
-<li>sample은 복원 없이 뽑는다.</li>
-<li>다음 강의 · 보충 3강에서 저장 길이를 확인한다.</li>
+<li>writer가 헤더와 줄을 기록합니다.</li>
+<li>total_seconds는 날짜를 넘긴 시간도 반영합니다.</li>
+<li>sample은 복원 없이 뽑습니다.</li>
+<li>다음 강의 · 보충 3강에서 저장 길이를 확인합니다.</li>
 </ul>
 <h2>더 읽어 보기</h2>
 <ul>
@@ -190,4 +195,4 @@
 <li><a href="https://docs.python.org/3/library/random.html">random</a> · 독립 난수와 표본 추출</li>
 </ul>
 <h2>출처</h2>
-<p>위 공개 문서를 참고했다. 측정값은 모두 가상 데이터다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>
+<p>위 공개 문서를 참고했습니다. 측정값은 모두 가상 데이터입니다.</p><p class="done">정답은 실습이 열린 날부터 7일쯤 뒤에 열립니다. 그 전에 스스로 풀고 내 답을 저장해 두세요.</p><p class="report">틀린 내용이나 열리지 않는 단추를 찾으면 <a href="mailto:omicstrace@gmail.com">omicstrace@gmail.com</a>으로 알려 주세요. 어느 페이지인지 함께 적어 주시면 됩니다.<br>이 사이트는 어떤 페이지를 많이 보는지 알기 위해 구글 애널리틱스로 접속을 집계합니다. 이때 쿠키를 씁니다. <a href="https://omicstrace.com/privacy/">개인정보 안내</a></p></div></body></html>

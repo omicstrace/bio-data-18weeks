@@ -36,7 +36,7 @@
 <p>1주에는 읽지 않아도 됩니다. 10주까지 마친 뒤에 보세요. 1주에 볼 예는 1주 1강의 세 줄짜리 코드입니다.</p>
 <ul>
 <li>읽은 코드: 1주 1강 "나중에 다시 볼 코드"</li>
-<li>이 코드가 하는 일 한 줄: 합성 발현 행렬로 표본이 control인지 treated인지 맞히는 직선 모델을 100번 고쳐 가며 학습합니다.</li>
+<li>이 코드가 하는 일 한 줄: 합성 발현 행렬로 표본이 대조군(control)인지 처리군(treated)인지 맞히는 직선 모델을 100번 고쳐 가며 학습합니다.</li>
 <li>데이터가 지나는 길</li>
 <li>원자료: <code>expression_log.csv</code>(표본 60 × 유전자 200의 log 발현량), <code>samples.csv</code>의 <code>label</code> 열 (① 덩어리)</li>
 <li>표현: NumPy 배열 <code>X</code>, 정수 목록 <code>y</code> → PyTorch tensor (② 앞 두 줄)</li>
@@ -58,7 +58,7 @@
 <td>③, ④</td>
 </tr>
 <tr>
-<td>② shape</td>
+<td>② 모양</td>
 <td><code>X (60, 200)</code> = (표본, 유전자). <code>y (60,)</code> = 표본별 정답 0/1. <code>logits (60, 2)</code> = (표본, 종류별 점수). <code>loss ()</code> = 숫자 하나. <code>pred (60,)</code> = 표본별 예측</td>
 <td>②, ④ 앞 두 줄, ⑤</td>
 </tr>

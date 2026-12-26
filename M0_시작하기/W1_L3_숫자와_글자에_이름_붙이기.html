@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주 3강. 숫자와 글자에 이름 붙이기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>1주 3강. 숫자와 글자에 이름 붙이기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/W1_L3_%EC%88%AB%EC%9E%90%EC%99%80_%EA%B8%80%EC%9E%90%EC%97%90_%EC%9D%B4%EB%A6%84_%EB%B6%99%EC%9D%B4%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누르세요. 받은 week01.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
-<p><strong>배우는 말</strong> · 값, 변수</p>
+<p><strong>배우는 말</strong> · 값(value), 변수(variable)</p>
 <table>
 <thead>
 <tr>
@@ -123,6 +123,7 @@
 <li>숫자로 시작할 수 없습니다.</li>
 <li>대문자와 소문자를 다른 글자로 봅니다. <code>seq</code>와 <code>Seq</code>는 다른 이름입니다.</li>
 </ul>
+<p>피할 이름도 있습니다. <code>print</code>, <code>list</code>, <code>len</code>, <code>sum</code>처럼 Python이 이미 쓰는 이름입니다. <code>print = 3</code>을 실행하면 그 뒤로 <code>print(…)</code>가 <code>TypeError</code>를 냅니다. 실수로 썼다면 그 줄을 지우고 세션(커널)을 다시 시작하세요.</p>
 <p>숫자에도 이름을 붙입니다.</p>
 <div class="codehilite"><pre><span></span><code><span class="n">n_reads</span> <span class="o">=</span> <span class="mi">1520</span>      <span class="c1"># 시퀀서가 읽은 조각 수</span>
 <span class="n">gc_cutoff</span> <span class="o">=</span> <span class="mf">0.5</span>     <span class="c1"># GC 함량 기준</span>
@@ -249,7 +250,7 @@
 <h2>따라 해 보기</h2>
 <p><code>W1_L3_숫자와_글자에_이름_붙이기_실습.ipynb</code> (코드 셀 15개, 약 13분)</p>
 <ol>
-<li>노트북을 여세요. 내 컴퓨터에서 한다면 커널이 <code>.venv</code>인지 확인합니다.</li>
+<li>노트북을 여세요. Colab이면 맨 위 준비 셀을 실행해 "준비 완료"를 봅니다. 내 컴퓨터라면 커널이 <code>.venv</code>인지 확인합니다.</li>
 <li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교하세요. 특히 1절의 <code>(2 + 1) / 8</code>과 <code>2 + 1 / 8</code>은 손으로 먼저 계산해 보세요.</li>
 <li>하나 바꿔 보기: 2절의 <code>n_reads = 1520</code>을 다른 숫자로 바꾸고 <strong>맨 위부터 다시 실행</strong>하세요. <code>n_reads</code>에 2000을 넣기 전까지, 계산 결과가 어떻게 바뀌는지 보세요.</li>
 <li>연습문제를 푸세요. 정답이 열리면 정답 노트북과 비교하세요.</li>
@@ -259,7 +260,7 @@
 <ol>
 <li><strong>오류의 마지막 줄을 읽으세요.</strong> <code>오류 이름: 설명</code> 꼴입니다.</li>
 <li><strong>아래 "자주 하는 실수" 표에서 같은 오류 이름을 찾으세요.</strong></li>
-<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀부터 이어서 실행하세요.</li>
+<li><strong>처음부터 다시 실행하세요.</strong> 커널을 다시 시작하고 맨 위 셀부터 차례로 실행합니다. Colab은 메뉴 <strong>런타임 → 세션 다시 시작 및 모두 실행</strong>, VS Code는 <code>Restart</code>를 누른 뒤 <code>Run All</code>입니다. 뒤의 셀은 앞 셀에서 붙인 이름을 쓰므로, 중간 셀만 실행하면 <code>NameError</code>가 납니다. 강의에는 <strong>일부러 오류를 내는 셀</strong>이 있습니다. 거기서 멈추면 정상이니, 그 아래 셀을 누르고 이어서 실행하세요(Colab은 <strong>런타임 → 셀 및 하위 셀 실행</strong>).</li>
 <li><strong>그래도 안 되면 1주 2강으로 돌아가세요.</strong> 셀 실행과 커널 고르기를 다시 확인하세요.</li>
 </ol>
 <h2>자주 하는 실수</h2>
@@ -308,27 +309,27 @@
 <h2>연습문제</h2>
 <p>먼저 가볍게 몸을 풉니다. 모두 한 줄만 바꾸면 됩니다. 노트북의 연습문제 칸에 시작 코드가 들어 있습니다.</p>
 <ul>
-<li><strong>워밍업 1.</strong> 첫 줄의 <code>1520</code>을 <code>3000</code>으로 바꿔 실행하세요. 출력이 어떻게 바뀌나요?</li>
+<li><strong>준비 문제 1.</strong> 첫 줄의 <code>1520</code>을 <code>3000</code>으로 바꿔 실행하세요. 출력이 어떻게 바뀌나요?</li>
 </ul>
 <div class="codehilite"><pre><span></span><code><span class="n">n_reads</span> <span class="o">=</span> <span class="mi">1520</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">n_reads</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
 </code></pre></div>
 
 <ul>
-<li><strong>워밍업 2.</strong> 계산이 <code>0.375</code>가 나오도록 <code>2 + 1</code>에 괄호를 쳐서 실행하세요.</li>
+<li><strong>준비 문제 2.</strong> 계산이 <code>0.375</code>가 나오도록 <code>2 + 1</code>에 괄호를 쳐서 실행하세요.</li>
 </ul>
 <div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span>
 </code></pre></div>
 
 <ul>
-<li><strong>워밍업 3.</strong> 첫 줄의 서열을 <code>"GGATCC"</code>로 바꿔 실행하세요.</li>
+<li><strong>준비 문제 3.</strong> 첫 줄의 서열을 <code>"GGATCC"</code>로 바꿔 실행하세요.</li>
 </ul>
 <div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
 </code></pre></div>
 
 <ul>
-<li><strong>워밍업 4 (일부러 오류 내기).</strong> 마지막 줄의 <code>seq</code>를 <code>Seq</code>로 바꿔 실행하세요. 오류의 마지막 줄을 읽으세요. 그다음 다시 고치세요.</li>
+<li><strong>준비 문제 4 (일부러 오류 내기).</strong> 마지막 줄의 <code>seq</code>를 <code>Seq</code>로 바꿔 실행하세요. 오류의 마지막 줄을 읽으세요. 그다음 다시 고치세요.</li>
 </ul>
 <div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>

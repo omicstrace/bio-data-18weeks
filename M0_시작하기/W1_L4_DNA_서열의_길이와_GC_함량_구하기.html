@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주 4강. DNA 서열의 길이와 GC 함량 구하기</title><link rel="stylesheet" href="../style.css"><script>if(location.hostname==="study.omicstrace.com"){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-KFKY7R1VPB";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-KFKY7R1VPB",{allow_google_signals:false,allow_ad_personalization_signals:false})}</script></head><body><nav class="top"><a href="../index.html">🏠 전체 목차</a><a href="../공통/용어집.html">용어집</a><a href="../공통/자주_보는_표기.html">자주 나오는 표기</a><a href="../공통/환경설치.html">실습 준비하기</a></nav><div class="wrap"><h1>1주 4강. DNA 서열의 길이와 GC 함량 구하기</h1><p><a class="nb" href="https://colab.research.google.com/github/omicstrace/bio-data-18weeks/blob/main/M0_%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/W1_L4_DNA_%EC%84%9C%EC%97%B4%EC%9D%98_%EA%B8%B8%EC%9D%B4%EC%99%80_GC_%ED%95%A8%EB%9F%89_%EA%B5%AC%ED%95%98%EA%B8%B0_%EC%8B%A4%EC%8A%B5.ipynb" target="_blank">Colab에서 실습하기</a><br>노트북이 열리면 먼저 <strong>파일 → Drive에 사본 저장</strong>을 누르고, 새로 열린 사본에서 실습하세요.</p><details><summary>자료를 자동으로 받지 못했나요?</summary><p>첫 셀이 파일을 고르라고 하면 <a href="../zip/week01.zip">1주 ZIP 받기</a>를 누르세요. 받은 week01.zip을 압축을 풀지 않은 채 고르면 됩니다. 내 컴퓨터에서 실습할 때도 이 ZIP을 씁니다.</p></details>
-<p><strong>배우는 말</strong> · 문자열</p>
+<p><strong>배우는 말</strong> · 문자열(string)</p>
 <table>
 <thead>
 <tr>
@@ -315,7 +315,7 @@ GC 함량: 0.7
 <h2>따라 해 보기</h2>
 <p><code>W1_L4_DNA_서열의_길이와_GC_함량_구하기_실습.ipynb</code> (코드 셀 18개, 약 15분)</p>
 <ol>
-<li>노트북을 여세요. 내 컴퓨터에서 한다면 커널이 <code>.venv</code>인지 확인합니다.</li>
+<li>노트북을 여세요. Colab이면 맨 위 준비 셀을 실행해 "준비 완료"를 봅니다. 내 컴퓨터라면 커널이 <code>.venv</code>인지 확인합니다.</li>
 <li>코드 셀마다 "짐작 적기" 칸에 예상 출력을 먼저 적고, 실행해서 비교하세요. 특히 1절(번호와 자르기)은 번호표를 보면서 먼저 맞혀 보세요.</li>
 <li>하나 바꿔 보기: 0절의 <code>seq = "ATGCGTTA"</code>를 내가 아는 서열로 바꾸고, <strong>맨 위부터 다시 실행</strong>하세요. 2절의 GC 함량이 따라 바뀌는지 보세요.</li>
 <li>연습문제를 푸세요. 정답이 열리면 정답 노트북과 비교하세요.</li>
@@ -369,7 +369,7 @@ GC 함량: 0.7
 <h2>연습문제</h2>
 <p>먼저 가볍게 몸을 풉니다. 모두 한 줄만 바꾸면 됩니다. 노트북의 연습문제 칸에 시작 코드가 들어 있습니다.</p>
 <ul>
-<li><strong>워밍업 1.</strong> 아래 코드의 첫 줄 서열을 <code>"GGGCCCAT"</code>로 바꿔 실행하세요. GC 함량이 얼마로 바뀌나요?</li>
+<li><strong>준비 문제 1.</strong> 아래 코드의 첫 줄 서열을 <code>"GGGCCCAT"</code>로 바꿔 실행하세요. GC 함량이 얼마로 바뀌나요?</li>
 </ul>
 <div class="codehilite"><pre><span></span><code><span class="n">seq</span> <span class="o">=</span> <span class="s2">"ATGCGTTA"</span>
 <span class="n">gc</span> <span class="o">=</span> <span class="p">(</span><span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"G"</span><span class="p">)</span> <span class="o">+</span> <span class="n">seq</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"C"</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span>
@@ -377,9 +377,9 @@ GC 함량: 0.7
 </code></pre></div>
 
 <ul>
-<li><strong>워밍업 2.</strong> <code>print(seq[2:5])</code>의 숫자를 바꿔 처음 세 글자 <code>ATG</code>가 나오게 하세요.</li>
-<li><strong>워밍업 3.</strong> <code>print(seq.count("G"))</code>의 <code>"G"</code>를 <code>"T"</code>로 바꿔 T의 개수를 세어 보세요.</li>
-<li><strong>워밍업 4.</strong> <code>print(f"GC 함량: {gc2:.2f}")</code>의 <code>:.2f</code>를 <code>:.3f</code>로 바꿔 실행하세요.</li>
+<li><strong>준비 문제 2.</strong> <code>print(seq[2:5])</code>의 숫자를 바꿔 처음 세 글자 <code>ATG</code>가 나오게 하세요.</li>
+<li><strong>준비 문제 3.</strong> <code>print(seq.count("G"))</code>의 <code>"G"</code>를 <code>"T"</code>로 바꿔 T의 개수를 세어 보세요.</li>
+<li><strong>준비 문제 4.</strong> <code>print(f"GC 함량: {gc2:.2f}")</code>의 <code>:.2f</code>를 <code>:.3f</code>로 바꿔 실행하세요.</li>
 </ul>
 <p>이제 본 문제입니다.</p>
 <ol>
@@ -415,7 +415,7 @@ GC 함량: 0.7
 <ol start="4">
 <li>(내 데이터에 적용) 내 실험에서 글자로 적는 정보 하나(프라이머, 바코드, 시료 이름 등)를 골라 아래를 하세요.
    ① 문자열로 적어 이름을 붙이세요 ② 길이, 처음 세 글자, 마지막 글자를 찍으세요 ③ 궁금한 글자 하나가 몇 번 나오는지 세어 보세요 ④ f-string으로 결과를 한 문장으로 찍으세요.
-   내 데이터가 없으면 <code>공통/data/sequences.fasta</code>를 열어 둘째 줄의 서열을 복사해 쓰세요.</li>
+   내 데이터가 없으면 이 서열을 복사해 쓰세요. <code>공통/data/sequences.fasta</code>의 첫 서열입니다. <code>TAATTTGAGCCGTCTGGATACCCTCTTCACGATTACTCGCGCCATCAAAAGAAACCAGTC</code></li>
 </ol>
 <h2>오늘 배운 것 정리</h2>
 <ul>
